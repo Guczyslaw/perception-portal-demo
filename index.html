@@ -151,7 +151,10 @@ const CH=[
 ].map(a=>({id:a[0],title:a[1],type:a[2],track:a[3],region:a[4],unit:a[5]}));
 
 const ACCOUNTS=[
- {id:'ceo',tag:'C-Suite',name:'Co-CEO',level:'csuite',position:'Co-CEO'},
+ {id:'ceo',tag:'C-Suite',name:'Co-CEO',level:'csuite',csrole:'ceo',position:'Co-CEO'},
+ {id:'coo',tag:'C-Suite',name:'Chief Operating Officer',level:'csuite',csrole:'coo',position:'Chief Operating Officer'},
+ {id:'cso',tag:'C-Suite',name:'Chief Strategy Officer',level:'csuite',csrole:'cso',position:'Chief Strategy Officer'},
+ {id:'cos',tag:'C-Suite',name:'Chief of Staff',level:'csuite',csrole:'cos',position:'Chief of Staff'},
  {id:'cm',tag:'Executive',name:'Chapter Management lead',level:'executive',department:'chapter_management',position:'Team lead'},
  {id:'fr',tag:'Executive',name:'Fundraising lead',level:'executive',department:'fundraising',position:'Department head'},
  {id:'pt',tag:'Executive',name:'Partnerships lead',level:'executive',department:'partnerships',position:'Department head'},
@@ -178,7 +181,7 @@ const HUBS=[
  {t:'C-Suite',who:'C-Suite only',ok:p=>p.level==='csuite',docs:[['XLS','Global Internal Directory'],['XLS','Chapter Logs'],['XLS','Regional Directors'],['XLS','New School Chapter Applications'],['XLS','C-Suite To-Do List']]}
 ];
 ACCOUNTS.forEach(a=>{if(!a.region&&a.unit){const c=CH.find(c=>c.track===a.track&&c.unit===a.unit);if(c)a.region=c.region}}); // every state, country and chapter account knows its region
-const CARD={cm:'Executive team',ne:'Regional VP',ma:'State / Country President',cp:'Chapter President'};
+const CARD={ceo:'C-Suite',cm:'Executive team',ne:'Regional VP',ma:'State / Country President',cp:'Chapter President'};
 const FRONT=['ceo','cm','ne','ma','cp']; // one sign-in card per level
 function chain(p){return p.level!=='executive'||p.department==='chapter_management'}
 
@@ -252,6 +255,7 @@ try{const s=JSON.parse(sessionStorage.getItem('pfdemo2')||'null'),obj=x=>!!x&&ty
  Object.keys(MINE.meet).forEach(k=>{const m=MINE.meet[k];if(m&&typeof m==='object'&&zoomOk(m.link)&&k.length<120)MINE.meet[k]={link:m.link,time:str(m.time,40)};else delete MINE.meet[k]});
  const TAG={csuite:'C-Suite',executive:'Executive',regional:'Regional',state_country:'State / Country',local:'Local chapter'};
  MINE.added=MINE.added.map(a=>{const o={id:a.id,added:true,name:a.name.slice(0,80),level:a.level,tag:TAG[a.level],position:str(a.position,40)||'President'};
+  if(a.level==='csuite')o.csrole=['ceo','coo','cso','cos'].includes(a.csrole)?a.csrole:'ceo';
   if(a.level==='executive')o.department=a.department;
   if(a.level==='regional'){o.track=a.track;o.region=a.region||''}
   if(a.level==='state_country'){o.track=a.track;o.unit=a.unit;o.region=a.region}
@@ -319,27 +323,33 @@ function scopeLabel(p){switch(p.level){
 function status(r){if(!r)return['Missing','p-miss'];if(r.daysLate>=2)return['Flagged late','p-flag'];if(r.daysLate>0)return['Late','p-late'];return['On time','p-ok']}
 
 // ---------- state & views ----------
-let S={pick:null,me:null,view:'',month:MONTHS[0].v,open:null,msg:null,openUp:null,photo:null,editMeet:null,pf:{level:'local'}};
+let S={pick:null,dept:null,me:null,view:'',month:MONTHS[0].v,open:null,msg:null,openUp:null,photo:null,editMeet:null,pf:{level:'local'}};
 function pages(p){const a=[];
  if(p.level==='local')a.push(['report','Monthly report']);
  if(p.level!=='local'&&chain(p))a.push(['dash','Reports dashboard']);
  if(p.level==='executive'&&DD[p.department])a.push(['dept',DD[p.department].name+' dashboard']);
+ if(canDepts(p))a.push(['dept','Departments']);
  if(upKind(p))a.push(['up',upKind(p)==='u'?(p.track==='US'?'State report':'Country report'):'Regional report']);
  a.push(['meet','Meetings']);
  a.push(['hubs','Resources']);
- if(p.level==='csuite')a.push(['people','People & roles']);return a}
+ if(p.level==='csuite')a.push(['people','People & roles']);
+ if(csr(p)==='coo')a.sort((x,y)=>(y[0]==='dept')-(x[0]==='dept'));return a}
 function go(v){S.view=v;S.open=null;S.msg=null;S.editMeet=null;S.openUp=null;S.photo=null;render();window.scrollTo(0,0)}
 function login(id){const a=ACCOUNTS.find(a=>a.id===id);if(!a)return;S.pick=null;S.me=a;go(pages(a)[0][0])}
 function logout(){S.me=null;render()}
 
 function render(){
+ if(!S.me&&S.pick==='csuite'){$('#app').innerHTML=`<main><span class="tag">C-Suite</span><h1>Which role?</h1>
+ <p class="sub">All four see every chapter and report. What differs is what each one runs.</p>
+ <div class="grid">${[['ceo','Co-CEO','Everything, including all four departments'],['coo','Chief Operating Officer','Day-to-day operations and the four departments'],['cso','Chief Strategy Officer','Chapter network growth; receives regional reports; hosts the Executive Leadership Council'],['cos','Chief of Staff','Deadlines, escalations and compliance; receives regional reports']].map(d=>`<button class="acct" data-act="login" data-arg="${d[0]}"><span class="tag">C-Suite</span><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
+ <p style="margin-top:28px"><button class="sbtn" data-act="pickBack">Back</button></p></main>`;return}
  if(!S.me&&S.pick==='exec'){$('#app').innerHTML=`<main><span class="tag">Executive team</span><h1>Which department?</h1>
  <p class="sub">Each department has its own dashboard, resources and team meeting.</p>
  <div class="grid">${[['cm','Chapter Management','Sees every chapter and every report'],['fr','Fundraising','Funds raised, spent and held by chapters'],['pt','Partnerships','New partnerships and advocacy work'],['sm','Social Media','Posts and follower counts']].map(d=>`<button class="acct" data-act="login" data-arg="${d[0]}"><span class="tag">Department</span><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
  <p style="margin-top:28px"><button class="sbtn" data-act="pickBack">Back</button></p></main>`;return}
  if(!S.me){$('#app').innerHTML=`<main><span class="tag">Leadership portal</span><h1>Sign in</h1>
  <p class="sub">On the real site this screen is a normal email sign-in. In this demo, pick an account to see what that person would see.</p>
- <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':'login'}" data-arg="${a.id}"><span class="tag">${esc(a.tag)}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
+ <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':a.id==='ceo'?'pickCsuite':'login'}" data-arg="${a.id}"><span class="tag">${esc(a.tag)}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
  const p=S.me,pg=pages(p);if(!pg.some(x=>x[0]===S.view))S.view=pg[0][0];
  const body={hubs,report,dash,people,up:upReport,meet:meetings,dept}[S.view]();
  $('#app').innerHTML=`<header><div class="logo">perception foundation.</div>
@@ -458,14 +468,14 @@ function recipientFor(p){
  if(p.level==='state_country')return'Regional VP, '+p.region;
  return p.track==='US'?'U.S. National President':'International President'}
 function sentLine(r,to){return `<p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')} and sent to the ${esc(to)}. ${r.reviewed?'Reviewed'+(r.reviewedBy?' by '+esc(r.reviewedBy):'')+(r.reviewedAt?' on '+esc(r.reviewedAt):'')+'.':'Waiting for their review.'} Submitting again replaces it.</p>`}
-function inboxItems(p){const out=[],top=p.level==='csuite'||(p.level==='executive'&&p.department==='chapter_management');
+function inboxItems(p){const out=[],top=getsRegional(p);
  const add=(kind,store,key,name,m)=>{const r=store[key];if(r&&!r.reviewed)out.push({kind,key,name,m,r})};
  MONTHS.forEach(m=>{
   if(p.level==='state_country')CH.filter(c=>c.track===p.track&&c.unit===p.unit).forEach(c=>add('c',REP,c.id+'|'+m.v,c.title,m));
   if(p.level==='regional'&&p.region)UNITS.filter(u=>u.track===p.track&&u.region===p.region).forEach(u=>add('u',UREP,u.track+'|'+u.unit+'|'+m.v,u.unit,m));
   if((p.level==='regional'&&!p.region)||top)REGIONS.filter(g=>top||g.track===p.track).forEach(g=>add('r',RREP,g.track+'|'+g.region+'|'+m.v,g.region+' region',m))});
  return out}
-function inboxCard(p){if(p.level==='executive'&&p.department!=='chapter_management')return'';const it=inboxItems(p),what=p.level==='state_country'?'chapter':(p.level==='regional'&&p.region?'state and country':'regional');
+function inboxCard(p){if((p.level==='executive'||p.level==='csuite')&&!getsRegional(p))return'';const it=inboxItems(p),what=p.level==='state_country'?'chapter':(p.level==='regional'&&p.region?'state and country':'regional');
  return `<div class="card"><h3>Sent to you</h3><p class="sub">${it.length?('These '+what+' reports were submitted to you and are waiting for your review.'):('No '+what+' reports are waiting for your review.')}</p>
  ${it.map(x=>{const st=status(x.r);return `<div class="inrow"><b>${esc(x.name)}</b><span>${x.m.l}</span><span class="pill ${st[1]}">${st[0]}</span><span class="grow">from ${esc(x.r.submittedBy)}, ${x.r.submittedAt.toLocaleDateString('en-US')}</span><button class="sbtn" data-act="openIn" data-arg="${esc(x.kind+'|'+x.key)}">Open</button><button class="sbtn dark" data-act="review" data-arg="${esc(x.kind+'|'+x.key)}">Mark reviewed</button></div>`}).join('')}</div>`}
 document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;if(a!=='review'&&a!=='openIn')return;if(!S.me||!inboxItems(S.me).some(x=>x.kind+'|'+x.key===v))return;
@@ -476,14 +486,14 @@ document.addEventListener('click',function(e){const el=e.target.closest&&e.targe
 const MT={officer:{t:'Chapter Officer Meeting',n:1,wd:2,host:'Chapter President',att:'Chapter President, Vice Presidents, Secretary, Treasurer'},
  council:{t:'Presidents Council',n:2,wd:3,host:'State or Country President',att:'All Chapter Presidents in the state or country'},
  regional:{t:'Regional Leadership Meeting',n:3,wd:4,host:'Regional VP',att:'All State and Country Presidents in the region'},
- exec:{t:'Executive Leadership Council',n:4,wd:4,host:'Head of U.S. or International Operations',att:'Regional VPs and Executive Presidents'},
+ exec:{t:'Executive Leadership Council',n:4,wd:4,host:'Chief Strategy Officer',att:'Regional VPs, National and International Presidents, C-Suite'},
  dept:{t:'Department team meeting',n:1,wd:1,host:'Department head',att:'Everyone on the department team'}};
 function meetingsFor(p){const a=[],add=(type,id,label,edit)=>a.push({type,key:type+':'+id,label,edit:!!edit}),trk=t=>t==='US'?'U.S.':'International',dn=d=>(DEPTS.find(x=>x[0]===d)||[0,d])[1];
  if(p.level==='local'){add('officer',p.chapterId,CH.find(c=>c.id===p.chapterId).title,p.position==='President');if(p.position==='President')add('council',p.track+'|'+p.unit,p.unit)}
  if(p.level==='state_country'){add('council',p.track+'|'+p.unit,p.unit,true);add('regional',p.track+'|'+p.region,p.region+' region')}
  if(p.level==='regional'){if(p.region)add('regional',p.track+'|'+p.region,p.region+' region',true);add('exec',p.track,trk(p.track))}
  if(p.level==='executive'){add('dept',p.department,dn(p.department),true);if(p.department==='chapter_management'){add('exec','US','U.S.');add('exec','INTL','International')}}
- if(p.level==='csuite'){add('exec','US','U.S.',true);add('exec','INTL','International',true);DEPTS.forEach(d=>add('dept',d[0],d[1]))}
+ if(p.level==='csuite'){const host=csr(p)==='cso';add('exec','US','U.S.',host);add('exec','INTL','International',host);if(canDepts(p))DEPTS.forEach(d=>add('dept',d[0],d[1]))}
  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  a.forEach(m=>{const T=MT[m.type],occ=(y,mo)=>{const d=new Date(y,mo,1);d.setDate(1+((T.wd-d.getDay()+7)%7)+7*(T.n-1));return d};
   let d=occ(today.getFullYear(),today.getMonth());if(d<today)d=occ(today.getFullYear(),today.getMonth()+1);
@@ -502,20 +512,24 @@ function meetings(){const p=S.me,ms=meetingsFor(p);
  ${ed?`<div class="form" style="margin-top:22px"><div class="wide"><label for="mLink">Zoom link</label><input id="mLink" value="${m.sample?'':esc(m.link)}" placeholder="https://zoom.us/j/..."></div><div><label for="mTime">Time</label><input id="mTime" value="${esc(m.time)}"></div></div>
  <div class="row" style="margin-top:18px"><button class="btn" data-act="saveMeet" data-arg="${esc(m.key)}">Save</button><button class="sbtn" data-act="editMeet" data-arg="">Cancel</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div>`:''}</div>`}).join('')}`}
 document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;
- if(a==='pickExec'){S.pick='exec';render();window.scrollTo(0,0)}else if(a==='pickBack'){S.pick=null;render()}
+ if(a==='pickExec'||a==='pickCsuite'){S.pick=a==='pickExec'?'exec':'csuite';render();window.scrollTo(0,0)}else if(a==='setDept'){if(DD[v]&&canDepts(S.me)){S.dept=v;render()}}else if(a==='pickBack'){S.pick=null;render()}
  if(a==='joinDemo')toast('The live portal opens the Zoom meeting here. This demo link is a placeholder.');
  else if(a==='copyLink'){const done=()=>toast('Link copied.');try{navigator.clipboard.writeText(v).then(done,()=>toast('Copy the link shown next to the button.'))}catch(x){toast('Copy the link shown next to the button.')}}
  else if(a==='editMeet'){if(v&&!meetingsFor(S.me).some(m=>m.key===v&&m.edit))return;S.editMeet=v||null;S.msg=null;render()}
  else if(a==='saveMeet'){if(!meetingsFor(S.me).some(m=>m.key===v&&m.edit))return;const link=$('#mLink').value.trim(),time=$('#mTime').value.trim().slice(0,40);
   if(!zoomOk(link)){S.msg=['err','Paste the full Zoom link. It must start with https:// and be on zoom.us.'];render();$('#mLink').value=link;$('#mTime').value=time;return}
   MINE.meet[v]={link,time:time||'7:00 PM Eastern'};persist();S.editMeet=null;S.msg=null;render();toast('Saved. Everyone who attends this meeting now sees the new link.')}});
+function csr(p){return p&&p.level==='csuite'?(['ceo','coo','cso','cos'].includes(p.csrole)?p.csrole:'ceo'):null}
+function canDepts(p){return csr(p)==='ceo'||csr(p)==='coo'}        // departments report to the COO
+function getsRegional(p){return csr(p)==='cso'||csr(p)==='cos'||(!!p&&p.level==='executive'&&p.department==='chapter_management')} // regional reports go to the CSO and Chief of Staff
 // ---------- department dashboards: each department sees only the figures it works with ----------
 const DD={fundraising:{name:'Fundraising',tiles:[['Funds raised','fundsRaised','$'],['Funds spent','fundsSpent','$'],['Combined chapter balance','balance','$']],count:['Chapters that raised money','fundsRaised'],bar:['Funds raised by region','fundsRaised','$'],cols:[['Raised','fundsRaised','$'],['Spent','fundsSpent','$'],['Balance','balance','$']]},
  partnerships:{name:'Partnerships',tiles:[['New community partnerships','newPartnerships',''],['Advocacy initiatives','advocacyInitiatives','']],count:['Chapters with a new partnership','newPartnerships'],bar:['New partnerships by region','newPartnerships',''],cols:[['New partnerships','newPartnerships',''],['Advocacy initiatives','advocacyInitiatives','']]},
  social_media:{name:'Social Media',tiles:[['Posts published','socialPosts',''],['Followers across chapters','followers','']],count:['Chapters that posted','socialPosts'],bar:['Followers by region','followers',''],cols:[['Posts','socialPosts',''],['Followers','followers','']]}};
-function dept(){const p=S.me,D=DD[p.department],rows=CH.map(c=>({c,r:REP[c.id+'|'+S.month]})),rep=rows.filter(x=>x.r),nf=(v,u)=>(u||'')+Number(v).toLocaleString('en-US');
+function dept(){const p=S.me,cs=p.level==='csuite',dk=cs?(DD[S.dept]?S.dept:'fundraising'):p.department,D=DD[dk],rows=CH.map(c=>({c,r:REP[c.id+'|'+S.month]})),rep=rows.filter(x=>x.r),nf=(v,u)=>(u||'')+Number(v).toLocaleString('en-US');
  const G={};rep.forEach(x=>{G[x.c.region]=(G[x.c.region]||0)+x.r[D.bar[1]]});const gs=Object.entries(G).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),max=Math.max(1,...gs.map(g=>g[1]));
- return `<h1>${D.name} dashboard</h1><p class="sub">Taken from the monthly chapter reports. Only the figures the ${D.name} team works with are shown.</p>
+ return `${cs?'<span class="tag">Departments</span>':''}<h1>${D.name} dashboard</h1><p class="sub">Taken from the monthly chapter reports. Only the figures the ${D.name} team works with are shown.</p>
+ ${cs?`<div class="row" style="margin-top:22px">${Object.keys(DD).map(k=>`<button class="sbtn${k===dk?' dark':''}" data-act="setDept" data-arg="${k}">${DD[k].name}</button>`).join('')}<span class="lock" style="margin:0">Chapter Management works from the Reports dashboard.</span></div>`:''}
  <div class="card"><div class="row"><label style="margin:0">Month</label>${monthSel()}<b>${rep.length} of ${rows.length} chapters have reported</b></div></div>
  <div class="tiles">${D.tiles.map(([l,k,u])=>`<div class="tile"><b>${nf(rep.reduce((s,x)=>s+x.r[k],0),u)}</b><span>${l}</span></div>`).join('')}<div class="tile"><b>${rep.filter(x=>x.r[D.count[1]]>0).length}</b><span>${D.count[0]}</span></div></div>
  <div class="charts"><div class="chart" style="max-width:560px"><div class="ctitle">${D.bar[0]}</div><div class="rb">${gs.map(g=>`<div class="rn" title="${esc(g[0])}">${esc(g[0])}</div><div class="bt mark" tabindex="0" data-tip="${esc(g[0])}: ${nf(g[1],D.bar[2])}"><i style="width:${(100*g[1]/max).toFixed(1)}%"></i><span>${nf(g[1],D.bar[2])}</span></div>`).join('')}</div><p class="cnote">Counts only chapters that have reported this month.</p></div></div>
@@ -533,11 +547,13 @@ function streakNote(cid){let i=MONTHS.findIndex(x=>x.v===S.month),k=0;while(MONT
 function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4200)}
 // ---------- people & roles ----------
 const LV={csuite:'C-Suite',executive:'Executive',regional:'Regional',state_country:'State / Country',local:'Local chapter'};
+const CSR=[['ceo','Co-CEO'],['coo','Chief Operating Officer'],['cso','Chief Strategy Officer'],['cos','Chief of Staff']];
 const DEPTS=[['chapter_management','Chapter Management'],['fundraising','Fundraising'],['partnerships','Partnerships'],['social_media','Social Media']];
 const POS=['President','VP of Membership','VP of Programs','VP of Advocacy','Secretary','Treasurer'].map(x=>[x,x]);
 function people(){const f=S.pf,opt=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`).join('');
  const sel=(label,arr)=>`<div><label for="pfPlace">${label}</label><select id="pfPlace">${opt(arr)}</select></div>`;
  let place='';
+ if(f.level==='csuite')place=sel('Role',CSR);
  if(f.level==='executive')place=sel('Department',DEPTS);
  if(f.level==='regional')place=sel('Scope',[['US|','All U.S. chapters (National President)'],['INTL|','All international chapters (International President)']].concat(REGIONS.map(g=>[g.track+'|'+g.region,(g.track==='US'?'U.S. · ':'International · ')+g.region])));
  if(f.level==='state_country')place=sel('State or country',UNITS.map(u=>[u.track+'|'+u.unit,u.unit]));
@@ -555,7 +571,7 @@ function addPerson(){if(!S.me||S.me.level!=='csuite')return;const name=$('#pfNam
  if(MINE.added.length>=50){S.msg=['err','This demo holds up to 50 added people.'];return render()}
  if(!LV[level])return;
  const a={id:'x'+Date.now()+Math.floor(Math.random()*1000),tag:LV[level],name,level,added:true,position:POS.some(x=>x[0]===pos)?pos:'President'};
- if(level==='csuite')a.position='C-Suite';
+ if(level==='csuite'){a.csrole=CSR.some(x=>x[0]===pl)?pl:'ceo';a.position=CSR.find(x=>x[0]===a.csrole)[1]}
  if(level==='executive'){a.department=pl;a.position='Team member'}
  if(level==='regional'){const t=pl.split('|');a.track=t[0];a.region=t[1];a.position=t[1]?'Regional VP':(t[0]==='US'?'National President':'International President')}
  if(level==='state_country'){const t=pl.split('|'),u=UNITS.find(x=>x.track===t[0]&&x.unit===t[1]);a.track=t[0];a.unit=t[1];a.region=u?u.region:''}
