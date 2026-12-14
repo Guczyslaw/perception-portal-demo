@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Perception Portal Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -109,6 +111,7 @@ td.act{text-align:right;white-space:nowrap;padding-right:0}
 .next{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:var(--btn);border-radius:16px;padding:14px 20px;margin-bottom:44px;font-size:15px}.next b{font-weight:500}.next .grow{flex:1;min-width:180px;color:var(--mute)}
 a.btn,a.sbtn{text-decoration:none;display:inline-block}
 .mlink{font:400 13px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);word-break:break-all}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,tr.click:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -117,7 +120,7 @@ a.btn,a.sbtn{text-decoration:none;display:inline-block}
 <script>
 window.onerror=function(m){document.title='ERR '+m};
 const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- sample data ----------
 const CH=[
@@ -224,8 +227,36 @@ let UREP={},RREP={};
   RREP[g.track+'|'+g.region+'|'+m.v]={topUnit:pick(UNITS.filter(u=>u.region===g.region)).unit+': every chapter reported on time',under:'None this month',atRisk:'None',trends:pick(['Recruitment picked up after the start of term','Event attendance dipped around exams','More chapters are distributing kits through libraries']),expansion:pick(['None active','Exploring one new location; first call scheduled']),launched:'None',development:'Monthly check-in held with all presidents',summary:pick(SUM),decisions:pick(['None','None','Approval for a regional kit drive']),submittedBy:'Regional VP',submittedAt:new Date(dueDate(m.v,15).getTime()-864e5),daysLate:r()<0.8?0:1+Math.floor(r()*3),reviewed:mi>0}}))})();
 // what this browser tab has added on top of the sample data
 let MINE={rep:{},urep:{},rrep:{},remind:{},added:[],meet:{}};
-try{const s=JSON.parse(sessionStorage.getItem('pfdemo2')||'null');if(s)MINE=Object.assign(MINE,s)}catch(e){}
-[[MINE.rep,REP],[MINE.urep,UREP],[MINE.rrep,RREP]].forEach(([a,b])=>{for(const k in a){a[k].submittedAt=new Date(a[k].submittedAt);b[k]=a[k]}});
+function zoomOk(s){try{const u=new URL(s);return typeof s==='string'&&s.length<300&&!/\s/.test(s)&&u.protocol==='https:'&&(u.hostname==='zoom.us'||u.hostname.endsWith('.zoom.us'))}catch(e){return false}}
+function okAcct(a){if(!a||typeof a!=='object'||a.added!==true||typeof a.name!=='string'||typeof a.id!=='string'||!/^x\d+$/.test(a.id))return false;
+ if(a.level==='csuite')return true;
+ if(a.level==='executive')return['chapter_management','fundraising','partnerships','social_media'].includes(a.department);
+ if(a.level==='regional')return(a.track==='US'||a.track==='INTL')&&(!a.region||REGIONS.some(g=>g.track===a.track&&g.region===a.region));
+ if(a.level==='state_country')return UNITS.some(u=>u.track===a.track&&u.unit===a.unit&&u.region===a.region);
+ if(a.level==='local')return CH.some(c=>c.id===a.chapterId&&c.track===a.track&&c.unit===a.unit);
+ return false}
+try{const s=JSON.parse(sessionStorage.getItem('pfdemo2')||'null'),obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+ if(obj(s)){['rep','urep','rrep','remind','meet'].forEach(k=>{if(obj(s[k]))MINE[k]=s[k]});if(Array.isArray(s.added))MINE.added=s.added.filter(okAcct).slice(0,50)}}catch(e){}
+// Saved data is rebuilt field by field: numbers become numbers, text becomes capped text, anything else is dropped.
+(function(){const str=(x,n)=>typeof x==='string'?x.slice(0,n):'',num=x=>{const v=Number(x);return Number.isFinite(v)&&v>=0&&v<=10000000?v:0};
+ const clean=(r,nums,texts)=>{if(!r||typeof r!=='object')return null;const o={};nums.forEach(k=>o[k[0]]=num(r[k[0]]));texts.forEach(k=>o[k[0]]=str(r[k[0]],2000));
+  o.submittedBy=str(r.submittedBy,80);o.submittedAt=new Date(r.submittedAt);if(isNaN(o.submittedAt))o.submittedAt=new Date();o.daysLate=Math.min(400,Math.floor(num(r.daysLate)));
+  o.reviewed=r.reviewed===true;if(o.reviewed){o.reviewedBy=str(r.reviewedBy,80);o.reviewedAt=str(r.reviewedAt,20)}
+  if(typeof r.photo==='string'&&r.photo.length<400000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.photo))o.photo=r.photo;return o};
+ const load=(saved,store,keyOk,nums,texts)=>{Object.keys(saved).forEach(k=>{const o=keyOk(k)?clean(saved[k],nums,texts):null;if(o){saved[k]=o;store[k]=o}else delete saved[k]})};
+ const month=m=>MONTHS.some(x=>x.v===m);
+ load(MINE.rep,REP,k=>{const a=k.split('|');return a.length===2&&CH.some(c=>c.id===a[0])&&month(a[1])},NUM,TEXT);
+ load(MINE.urep,UREP,k=>{const a=k.split('|');return a.length===3&&UNITS.some(u=>u.track===a[0]&&u.unit===a[1])&&month(a[2])},[],UTEXT);
+ load(MINE.rrep,RREP,k=>{const a=k.split('|');return a.length===3&&REGIONS.some(g=>g.track===a[0]&&g.region===a[1])&&month(a[2])},[],RTEXT);
+ Object.keys(MINE.remind).forEach(k=>{if(typeof MINE.remind[k]==='string'&&k.length<120)MINE.remind[k]=MINE.remind[k].slice(0,12);else delete MINE.remind[k]});
+ Object.keys(MINE.meet).forEach(k=>{const m=MINE.meet[k];if(m&&typeof m==='object'&&zoomOk(m.link)&&k.length<120)MINE.meet[k]={link:m.link,time:str(m.time,40)};else delete MINE.meet[k]});
+ const TAG={csuite:'C-Suite',executive:'Executive',regional:'Regional',state_country:'State / Country',local:'Local chapter'};
+ MINE.added=MINE.added.map(a=>{const o={id:a.id,added:true,name:a.name.slice(0,80),level:a.level,tag:TAG[a.level],position:str(a.position,40)||'President'};
+  if(a.level==='executive')o.department=a.department;
+  if(a.level==='regional'){o.track=a.track;o.region=a.region||''}
+  if(a.level==='state_country'){o.track=a.track;o.unit=a.unit;o.region=a.region}
+  if(a.level==='local'){const c=CH.find(c=>c.id===a.chapterId);o.chapterId=c.id;o.track=c.track;o.unit=c.unit;o.region=c.region}
+  return o}).filter(a=>!ACCOUNTS.some(b=>b.id===a.id))})();
 MINE.added.forEach(a=>ACCOUNTS.push(a));
 function persist(){try{sessionStorage.setItem('pfdemo2',JSON.stringify(MINE))}catch(e){}}
 function saveMine(k,v){MINE.rep[k]=v;persist()}
@@ -248,13 +279,14 @@ function upReport(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p
  <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${st[1]}">${st[0]}</span></div>
  ${r?sentLine(r,recipientFor(p)):''}</div>
  <div class="card"><h3>Calculated from the reports below you</h3><p class="sub">These figures are added up automatically, so nothing is retyped.</p>${calcList(kind,p.track,name,S.month)}</div>
- <div class="card"><h3>Your assessment</h3><div class="form">${M.text.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
+ <div class="card"><h3>Your assessment</h3><div class="form">${M.text.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}" maxlength="2000">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
  <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="verified" style="width:auto"> I reviewed every report this summary is built from</label>
  <div class="row" style="margin-top:12px"><button class="btn" data-act="submitUp">Submit report</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div></div>`}
 function submitUp(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p.unit:p.region,key=p.track+'|'+name+'|'+S.month,item={},keep={};
+ if(!kind)return;
  for(const [k]of M.text)keep[k]=$('#'+k).value;
  const fail=t=>{S.msg=['err',t];render();for(const k in keep)$('#'+k).value=keep[k]};
- for(const [k,l]of M.text){const v=keep[k].trim();if(!v)return fail('"'+l+'" is required. Write "None" if it does not apply.');item[k]=v}
+ for(const [k,l]of M.text){const v=keep[k].trim();if(!v)return fail('"'+l+'" is required. Write "None" if it does not apply.');item[k]=v.slice(0,2000)}
  if(!$('#verified').checked)return fail('Tick the review box before submitting.');
  const prev=M.store[key],now=new Date();item.submittedBy=p.name;item.submittedAt=prev?prev.submittedAt:now;item.daysLate=prev?prev.daysLate:lateDays(S.month,now,M.day);
  M.store[key]=item;MINE[M.mine][key]=item;persist();
@@ -262,13 +294,13 @@ function submitUp(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p
 function upTables(p){const m=S.month,national=p.level==='regional'&&!p.region,top=p.level==='csuite'||(p.level==='executive'&&p.department==='chapter_management');
  const tbl=(title,kind,list)=>!list.length?'':`<div class="row sec"><div class="ctitle" style="margin:0">${title}</div></div><div class="card scroll tight"><table><thead><tr><th>${kind==='u'?'State / Country':'Region'}</th><th>${kind==='u'?'Region':'Track'}</th><th>Report</th><th>Summary</th><th>${kind==='u'?'Support needed':'Decisions needed'}</th><th></th></tr></thead><tbody>
  ${list.map(x=>{const name=kind==='u'?x.unit:x.region,key=x.track+'|'+name+'|'+m,r=(kind==='u'?UREP:RREP)[key],st=status(r),rk=kind+'|'+key,need=r?(kind==='u'?r.support:r.decisions):'';
-  return `<tr class="${r?'click':''}" ${r?`data-act="openUp" data-arg="${esc(rk)}"`:''}><td><b>${esc(name)}</b></td><td>${esc(kind==='u'?x.region:(x.track==='US'?'U.S.':'International'))}</td><td><span class="pill ${st[1]}">${st[0]}</span></td><td>${r?esc(r.summary):''}</td><td>${need&&need!=='None'?esc(need):''}</td><td class="act">${r?'':remindCell(rk,name)}</td></tr>`}).join('')}
+  return `<tr class="${r?'click':''}" ${r?`tabindex="0" data-act="openUp" data-arg="${esc(rk)}"`:''}><td><b>${esc(name)}</b></td><td>${esc(kind==='u'?x.region:(x.track==='US'?'U.S.':'International'))}</td><td><span class="pill ${st[1]}">${st[0]}</span></td><td>${r?esc(r.summary):''}</td><td>${need&&need!=='None'?esc(need):''}</td><td class="act">${r?'':remindCell(rk,name)}</td></tr>`}).join('')}
  </tbody></table></div>`;
  let out='';
  if(national||top)out+=tbl('Regional reports (due Day 15)','r',REGIONS.filter(g=>top||g.track===p.track));
  if(p.level==='regional'||top)out+=tbl('State and country reports (due Day 10)','u',UNITS.filter(u=>top||(u.track===p.track&&(!p.region||u.region===p.region))));
  let det='';if(S.openUp){const [kind,track,name,mm]=S.openUp.split('|'),r=(kind==='u'?UREP:RREP)[track+'|'+name+'|'+mm];
-  if(r&&mm===m)det=`<div class="card"><h3>${esc(name)}: ${kind==='u'?'state / country':'regional'} report</h3><p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}</p>${calcList(kind,track,name,mm)}${(kind==='u'?UTEXT:RTEXT).map(([k,l])=>`<p><span class="lock">${l}</span><br>${esc(r[k])}</p>`).join('')}</div>`}
+  if(r&&mm===m&&canSeeUp(p,kind,track,name))det=`<div class="card"><h3>${esc(name)}: ${kind==='u'?'state / country':'regional'} report</h3><p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}</p>${calcList(kind,track,name,mm)}${(kind==='u'?UTEXT:RTEXT).map(([k,l])=>`<p><span class="lock">${l}</span><br>${esc(r[k])}</p>`).join('')}</div>`}
  return out+`<div id="detailUp">${det}</div>`}
 
 // ---------- the same access rule the real site would enforce on the server ----------
@@ -297,7 +329,7 @@ function pages(p){const a=[];
  a.push(['hubs','Resources']);
  if(p.level==='csuite')a.push(['people','People & roles']);return a}
 function go(v){S.view=v;S.open=null;S.msg=null;S.editMeet=null;S.openUp=null;S.photo=null;render();window.scrollTo(0,0)}
-function login(id){S.pick=null;S.me=ACCOUNTS.find(a=>a.id===id);go(pages(S.me)[0][0])}
+function login(id){const a=ACCOUNTS.find(a=>a.id===id);if(!a)return;S.pick=null;S.me=a;go(pages(a)[0][0])}
 function logout(){S.me=null;render()}
 
 function render(){
@@ -307,7 +339,7 @@ function render(){
  <p style="margin-top:28px"><button class="sbtn" data-act="pickBack">Back</button></p></main>`;return}
  if(!S.me){$('#app').innerHTML=`<main><span class="tag">Leadership portal</span><h1>Sign in</h1>
  <p class="sub">On the real site this screen is a normal email sign-in. In this demo, pick an account to see what that person would see.</p>
- <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':'login'}" data-arg="${a.id}"><span class="tag">${a.tag}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
+ <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':'login'}" data-arg="${a.id}"><span class="tag">${esc(a.tag)}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
  const p=S.me,pg=pages(p);if(!pg.some(x=>x[0]===S.view))S.view=pg[0][0];
  const body={hubs,report,dash,people,up:upReport,meet:meetings,dept}[S.view]();
  $('#app').innerHTML=`<header><div class="logo">perception foundation.</div>
@@ -322,22 +354,23 @@ function hubs(){const p=S.me,mine=HUBS.filter(h=>h.ok(p)),hidden=HUBS.length-min
 function monthSel(){return `<select style="width:auto" data-act="month">${MONTHS.map(m=>`<option value="${m.v}" ${m.v===S.month?'selected':''}>${m.l}</option>`).join('')}</select>`}
 
 function report(){const p=S.me,c=CH.find(x=>x.id===p.chapterId),r=REP[c.id+'|'+S.month],pres=p.position==='President';
- const f=([k,l])=>`<div><label for="${k}">${l}</label><input id="${k}" type="number" min="0" value="${r?r[k]:''}"></div>`;
+ const f=([k,l])=>`<div><label for="${k}">${l}</label><input id="${k}" type="number" min="0" max="10000000" value="${r?esc(r[k]):''}"></div>`;
  return `<h1>Monthly Chapter Impact Report</h1><p class="sub">${esc(c.title)} · ${esc(c.unit)} · goes to the State President</p>
  <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${status(r)[1]}">${status(r)[0]}</span></div>
  ${r?sentLine(r,recipientFor(p)):''}</div>
  ${SECTIONS.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="form">${s[1].map(f).join('')}</div></div>`).join('')}
  <div class="card"><h3>Photo or documentation</h3><p class="sub">At least one photo from an event or meeting is expected each month.</p><div class="row" style="margin-top:16px"><label class="filebtn" for="photo">Choose a photo</label><input id="photo" type="file" accept="image/*" data-act="photo" class="vh"><img id="photoPrev" class="thumb" alt="Chosen photo" ${(S.photo||(r&&r.photo))?`src="${S.photo||r.photo}"`:'hidden'}></div></div>
- <div class="card"><h3>Narrative & support</h3><div class="form">${TEXT.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
+ <div class="card"><h3>Narrative & support</h3><div class="form">${TEXT.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}" maxlength="2000">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
  <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="verified" style="width:auto"> All data was verified by the responsible officer</label>
  <div class="row" style="margin-top:12px"><button class="btn" data-act="submit" ${pres?'':'disabled'}>Submit report</button>
  <span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):(pres?'':'Only the Chapter President can submit the final report.')}</span></div></div>`}
 
-function submitReport(){const p=S.me,item={},keep={};
+function submitReport(){const p=S.me,item={},keep={};if(!p||p.level!=='local'||p.position!=='President')return;
  for(const [k]of NUM)keep[k]=$('#'+k).value;for(const [k]of TEXT)keep[k]=$('#'+k).value;
  const fail=t=>{S.msg=['err',t];render();for(const k in keep)$('#'+k).value=keep[k]};
- for(const [k,l]of NUM){const v=$('#'+k).value;if(v===''||!(Number(v)>=0))return fail('"'+l+'" needs a number, 0 or more.');item[k]=Number(v)}
- for(const [k,l]of TEXT){const v=$('#'+k).value.trim();if(!v)return fail('"'+l.split(' (')[0]+'" is required.');item[k]=v}
+ for(const [k,l]of NUM){const v=$('#'+k).value.trim(),x=Number(v);if(v===''||!Number.isFinite(x)||x<0)return fail('"'+l+'" needs a number, 0 or more.');if(x>10000000)return fail('"'+l+'" looks too large. Check the figure.');if(!/\$/.test(l)&&!Number.isInteger(x))return fail('"'+l+'" needs a whole number.');item[k]=x}
+ if(item.activeMembers>item.totalMembers)return fail('Active members cannot be more than total members on the roster.');
+ for(const [k,l]of TEXT){const v=$('#'+k).value.trim();if(!v)return fail('"'+l.split(' (')[0]+'" is required.');item[k]=v.slice(0,2000)}
  if(!$('#verified').checked)return fail('Tick the verification box before submitting.');
  const key=p.chapterId+'|'+S.month,prev=REP[key],now=new Date();
  item.submittedBy=p.name;item.submittedAt=prev?prev.submittedAt:now;item.daysLate=prev?prev.daysLate:lateDays(S.month,now);
@@ -362,7 +395,7 @@ function dash(){const p=S.me,d=dashData(S.month),n=x=>x==null?'':Number(x).toLoc
  ${charts(d)}
  <div class="row sec"><div class="ctitle" style="margin:0">Chapter reports (due Day 5)</div>${d.rows.some(x=>!x.r&&!MINE.remind['c|'+x.c.id+'|'+S.month])?'<button class="sbtn" data-act="remindAll">Remind all missing</button>':''}</div>
  <div class="card scroll tight"><table><thead><tr><th>Chapter</th><th>State / Country</th><th>Region</th><th>Report</th><th class="n">Members</th><th class="n">Events</th><th class="n">Kits</th><th class="n">Raised</th><th>Support needed</th><th></th></tr></thead><tbody>
- ${d.rows.map(({c,r})=>{const st=status(r);return `<tr class="${r?'click':''}" ${r?`data-act="open" data-arg="${c.id}"`:''}>
+ ${d.rows.map(({c,r})=>{const st=status(r);return `<tr class="${r?'click':''}" ${r?`tabindex="0" data-act="open" data-arg="${c.id}"`:''}>
  <td><b>${esc(c.title)}</b></td><td>${esc(c.unit)}</td><td>${esc(c.region)}</td><td><span class="pill ${st[1]}">${st[0]}</span>${r?'':streakNote(c.id)}</td>
  <td class="n">${r?n(r.totalMembers):''}</td><td class="n">${r?n(r.eventsHeld):''}</td><td class="n">${r?n(r.kitsDistributed):''}</td><td class="n">${r?'$'+n(r.fundsRaised):''}</td><td>${r&&r.supportNeeded!=='None'?esc(r.supportNeeded):''}</td><td class="act">${r?'':remindCell('c|'+c.id+'|'+S.month,c.title)}</td></tr>`}).join('')}
  </tbody></table></div>
@@ -435,7 +468,7 @@ function inboxItems(p){const out=[],top=p.level==='csuite'||(p.level==='executiv
 function inboxCard(p){if(p.level==='executive'&&p.department!=='chapter_management')return'';const it=inboxItems(p),what=p.level==='state_country'?'chapter':(p.level==='regional'&&p.region?'state and country':'regional');
  return `<div class="card"><h3>Sent to you</h3><p class="sub">${it.length?('These '+what+' reports were submitted to you and are waiting for your review.'):('No '+what+' reports are waiting for your review.')}</p>
  ${it.map(x=>{const st=status(x.r);return `<div class="inrow"><b>${esc(x.name)}</b><span>${x.m.l}</span><span class="pill ${st[1]}">${st[0]}</span><span class="grow">from ${esc(x.r.submittedBy)}, ${x.r.submittedAt.toLocaleDateString('en-US')}</span><button class="sbtn" data-act="openIn" data-arg="${esc(x.kind+'|'+x.key)}">Open</button><button class="sbtn dark" data-act="review" data-arg="${esc(x.kind+'|'+x.key)}">Mark reviewed</button></div>`}).join('')}</div>`}
-document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;if(a!=='review'&&a!=='openIn')return;
+document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;if(a!=='review'&&a!=='openIn')return;if(!S.me||!inboxItems(S.me).some(x=>x.kind+'|'+x.key===v))return;
  const kind=v[0],key=v.slice(2),store=kind==='c'?REP:kind==='u'?UREP:RREP,mine=kind==='c'?'rep':kind==='u'?'urep':'rrep',r=store[key],m=key.slice(key.lastIndexOf('|')+1);
  if(a==='review'){r.reviewed=true;r.reviewedBy=S.me.name;r.reviewedAt=new Date().toLocaleDateString('en-US');MINE[mine][key]=r;persist();render();toast('Marked as reviewed. The sender now sees that you received it.')}
  else{S.month=m;if(kind==='c'){S.open=key.split('|')[0];S.openUp=null}else{S.openUp=v;S.open=null}render();const d=$(kind==='c'?'#detail':'#detailUp');if(d)d.scrollIntoView({behavior:'smooth'})}});
@@ -455,9 +488,9 @@ function meetingsFor(p){const a=[],add=(type,id,label,edit)=>a.push({type,key:ty
  a.forEach(m=>{const T=MT[m.type],occ=(y,mo)=>{const d=new Date(y,mo,1);d.setDate(1+((T.wd-d.getDay()+7)%7)+7*(T.n-1));return d};
   let d=occ(today.getFullYear(),today.getMonth());if(d<today)d=occ(today.getFullYear(),today.getMonth()+1);
   const o=MINE.meet[m.key]||{};let h=0;for(const ch of m.key)h=(h*31+ch.charCodeAt(0))%9000000000;
-  m.date=d;m.when=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});m.time=o.time||'7:00 PM Eastern';m.link=o.link||('https://zoom.us/j/'+(1000000000+h));m.sample=!o.link});
+  m.date=d;m.when=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});const real=zoomOk(o.link);m.time=(typeof o.time==='string'&&o.time)?o.time.slice(0,40):'7:00 PM Eastern';m.link=real?o.link:('https://zoom.us/j/'+(1000000000+h));m.sample=!real});
  return a.sort((x,y)=>x.date-y.date)}
-function joinBtn(m,big){return m.sample?`<button class="${big?'btn':'sbtn dark'}" data-act="joinDemo">Join Zoom</button>`:`<a class="${big?'btn':'sbtn dark'}" href="${esc(m.link)}" target="_blank" rel="noopener">Join Zoom</a>`}
+function joinBtn(m,big){return m.sample?`<button class="${big?'btn':'sbtn dark'}" data-act="joinDemo">Join Zoom</button>`:`<a class="${big?'btn':'sbtn dark'}" href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">Join Zoom</a>`}
 function nextBar(p){if(S.view==='meet')return'';const m=meetingsFor(p)[0];if(!m)return'';
  return `<div class="next"><span class="tag" style="margin:0">Next meeting</span><b>${MT[m.type].t}</b><span class="grow">${esc(m.label)} · ${m.when} · ${esc(m.time)}</span>${joinBtn(m)}<button class="sbtn" data-act="go" data-arg="meet">All meetings</button></div>`}
 function meetings(){const p=S.me,ms=meetingsFor(p);
@@ -472,9 +505,9 @@ document.addEventListener('click',function(e){const el=e.target.closest&&e.targe
  if(a==='pickExec'){S.pick='exec';render();window.scrollTo(0,0)}else if(a==='pickBack'){S.pick=null;render()}
  if(a==='joinDemo')toast('The live portal opens the Zoom meeting here. This demo link is a placeholder.');
  else if(a==='copyLink'){const done=()=>toast('Link copied.');try{navigator.clipboard.writeText(v).then(done,()=>toast('Copy the link shown next to the button.'))}catch(x){toast('Copy the link shown next to the button.')}}
- else if(a==='editMeet'){S.editMeet=v||null;S.msg=null;render()}
- else if(a==='saveMeet'){const link=$('#mLink').value.trim(),time=$('#mTime').value.trim();
-  if(!/^https:\/\/\S+$/.test(link)){S.msg=['err','Paste the full Zoom link, starting with https://'];render();$('#mLink').value=link;$('#mTime').value=time;return}
+ else if(a==='editMeet'){if(v&&!meetingsFor(S.me).some(m=>m.key===v&&m.edit))return;S.editMeet=v||null;S.msg=null;render()}
+ else if(a==='saveMeet'){if(!meetingsFor(S.me).some(m=>m.key===v&&m.edit))return;const link=$('#mLink').value.trim(),time=$('#mTime').value.trim().slice(0,40);
+  if(!zoomOk(link)){S.msg=['err','Paste the full Zoom link. It must start with https:// and be on zoom.us.'];render();$('#mLink').value=link;$('#mTime').value=time;return}
   MINE.meet[v]={link,time:time||'7:00 PM Eastern'};persist();S.editMeet=null;S.msg=null;render();toast('Saved. Everyone who attends this meeting now sees the new link.')}});
 // ---------- department dashboards: each department sees only the figures it works with ----------
 const DD={fundraising:{name:'Fundraising',tiles:[['Funds raised','fundsRaised','$'],['Funds spent','fundsSpent','$'],['Combined chapter balance','balance','$']],count:['Chapters that raised money','fundsRaised'],bar:['Funds raised by region','fundsRaised','$'],cols:[['Raised','fundsRaised','$'],['Spent','fundsSpent','$'],['Balance','balance','$']]},
@@ -488,6 +521,10 @@ function dept(){const p=S.me,D=DD[p.department],rows=CH.map(c=>({c,r:REP[c.id+'|
  <div class="charts"><div class="chart" style="max-width:560px"><div class="ctitle">${D.bar[0]}</div><div class="rb">${gs.map(g=>`<div class="rn" title="${esc(g[0])}">${esc(g[0])}</div><div class="bt mark" tabindex="0" data-tip="${esc(g[0])}: ${nf(g[1],D.bar[2])}"><i style="width:${(100*g[1]/max).toFixed(1)}%"></i><span>${nf(g[1],D.bar[2])}</span></div>`).join('')}</div><p class="cnote">Counts only chapters that have reported this month.</p></div></div>
  <div class="row sec"><div class="ctitle" style="margin:0">By chapter</div></div><div class="card scroll tight"><table><thead><tr><th>Chapter</th><th>State / Country</th><th>Region</th>${D.cols.map(c=>`<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>
  ${rep.slice().sort((a,b)=>b.r[D.cols[0][1]]-a.r[D.cols[0][1]]||a.c.title.localeCompare(b.c.title)).map(({c,r})=>`<tr><td><b>${esc(c.title)}</b></td><td>${esc(c.unit)}</td><td>${esc(c.region)}</td>${D.cols.map(k=>`<td class="n">${nf(r[k[1]],k[2])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function canSeeUp(p,kind,track,name){if(!p)return false;if(p.level==='csuite'||(p.level==='executive'&&p.department==='chapter_management'))return true;
+ if(p.level!=='regional'||p.track!==track)return false;if(kind==='r')return !p.region;
+ const u=UNITS.find(x=>x.track===track&&x.unit===name);return !!u&&(!p.region||u.region===p.region)}
+function canRemind(p,rk){const a=String(rk).split('|');if(!p)return false;if(a[0]==='c'){const c=CH.find(x=>x.id===a[1]);return !!c&&p.level!=='local'&&chain(p)&&inScope(c,p)}return(a[0]==='u'||a[0]==='r')&&canSeeUp(p,a[0],a[1],a[2])}
 // ---------- reminders ----------
 function remindCell(rk,name){const d=MINE.remind[rk];return d?`<span class="lock" style="margin:0">Reminded ${esc(d)}</span>`:`<button class="sbtn" data-act="remind" data-arg="${esc(rk)}" data-name="${esc(name)}">Send reminder</button>`}
 function remind(rk){MINE.remind[rk]=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});persist()}
@@ -506,34 +543,39 @@ function people(){const f=S.pf,opt=(arr,sel)=>arr.map(([v,l])=>`<option value="$
  if(f.level==='state_country')place=sel('State or country',UNITS.map(u=>[u.track+'|'+u.unit,u.unit]));
  if(f.level==='local')place=sel('Chapter',CH.map(c=>[c.id,c.title]))+`<div><label for="pfPos">Position</label><select id="pfPos">${opt(POS)}</select></div>`;
  return `<h1>People & roles</h1><p class="sub">Give each person a level and a place. That pair decides which pages and which chapters they see.</p>
- <div class="card"><h3>Add a person</h3><div class="form"><div><label for="pfName">Name or title</label><input id="pfName" data-act="pf" data-f="name" value="${esc(f.name||'')}" placeholder="e.g. State President, Ohio"></div>
+ <div class="card"><h3>Add a person</h3><div class="form"><div><label for="pfName">Name or title</label><input id="pfName" maxlength="80" data-act="pf" data-f="name" value="${esc(f.name||'')}" placeholder="e.g. State President, Ohio"></div>
  <div><label for="pfLevel">Level</label><select id="pfLevel" data-act="pf" data-f="level">${opt(Object.entries(LV),f.level)}</select></div>${place}</div>
  <div class="row" style="margin-top:22px"><button class="btn" data-act="addPerson">Add person</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div></div>
  <div class="card scroll"><table><thead><tr><th>Person</th><th>Level</th><th>Position</th><th>Track</th><th>Region</th><th>State / Country</th><th>Chapter or department</th><th></th></tr></thead><tbody>
- ${ACCOUNTS.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${LV[a.level]}</td><td>${esc(a.position)}</td><td>${a.track||''}</td><td>${esc(a.region||'')}</td><td>${esc(a.unit||'')}</td><td>${esc(a.chapterId?CH.find(c=>c.id===a.chapterId).title:(a.department||'').replace('_',' '))}</td><td class="act">${a.added?`<button class="sbtn" data-act="rmPerson" data-arg="${a.id}">Remove</button>`:''}</td></tr>`).join('')}
+ ${ACCOUNTS.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${LV[a.level]}</td><td>${esc(a.position)}</td><td>${esc(a.track||'')}</td><td>${esc(a.region||'')}</td><td>${esc(a.unit||'')}</td><td>${esc(a.chapterId?CH.find(c=>c.id===a.chapterId).title:(a.department||'').replace('_',' '))}</td><td class="act">${a.added?`<button class="sbtn" data-act="rmPerson" data-arg="${a.id}">Remove</button>`:''}</td></tr>`).join('')}
  </tbody></table></div><p class="lock">People you add appear on the sign-in screen, so you can sign in as them and check what they see.</p>`}
-function addPerson(){const name=$('#pfName').value.trim(),level=$('#pfLevel').value,pl=$('#pfPlace')?$('#pfPlace').value:'',pos=$('#pfPos')?$('#pfPos').value:'';
+function addPerson(){if(!S.me||S.me.level!=='csuite')return;const name=$('#pfName').value.trim(),level=$('#pfLevel').value,pl=$('#pfPlace')?$('#pfPlace').value:'',pos=$('#pfPos')?$('#pfPos').value:'';
  if(!name){S.msg=['err','Enter a name or title first.'];return render()}
- const a={id:'x'+Date.now(),tag:LV[level],name,level,added:true,position:pos||'President'};
+ if(name.length>80){S.msg=['err','Keep the name under 80 characters.'];return render()}
+ if(MINE.added.length>=50){S.msg=['err','This demo holds up to 50 added people.'];return render()}
+ if(!LV[level])return;
+ const a={id:'x'+Date.now()+Math.floor(Math.random()*1000),tag:LV[level],name,level,added:true,position:POS.some(x=>x[0]===pos)?pos:'President'};
  if(level==='csuite')a.position='C-Suite';
  if(level==='executive'){a.department=pl;a.position='Team member'}
  if(level==='regional'){const t=pl.split('|');a.track=t[0];a.region=t[1];a.position=t[1]?'Regional VP':(t[0]==='US'?'National President':'International President')}
- if(level==='state_country'){const t=pl.split('|');a.track=t[0];a.unit=t[1];a.region=UNITS.find(x=>x.track===t[0]&&x.unit===t[1]).region}
- if(level==='local'){const c=CH.find(x=>x.id===pl);a.chapterId=c.id;a.track=c.track;a.unit=c.unit;a.region=c.region}
+ if(level==='state_country'){const t=pl.split('|'),u=UNITS.find(x=>x.track===t[0]&&x.unit===t[1]);a.track=t[0];a.unit=t[1];a.region=u?u.region:''}
+ if(level==='local'){const c=CH.find(x=>x.id===pl)||{};a.chapterId=c.id;a.track=c.track;a.unit=c.unit;a.region=c.region}
+ if(!okAcct(a)){S.msg=['err','Choose where this person belongs.'];return render()}
  ACCOUNTS.push(a);MINE.added.push(a);persist();S.pf={level:'local'};S.msg=['good','Added. "'+name+'" now appears on the sign-in screen.'];render()}
-function rmPerson(id){const i=ACCOUNTS.findIndex(a=>a.id===id&&a.added);if(i>=0)ACCOUNTS.splice(i,1);MINE.added=MINE.added.filter(a=>a.id!==id);persist();S.msg=null;render()}
+function rmPerson(id){if(!S.me||S.me.level!=='csuite')return;const i=ACCOUNTS.findIndex(a=>a.id===id&&a.added);if(i>=0)ACCOUNTS.splice(i,1);MINE.added=MINE.added.filter(a=>a.id!==id);persist();S.msg=null;render()}
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target;if(el&&el.getAttribute&&el.getAttribute('data-act')&&(el.tagName==='TR'||el.tagName==='rect')){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 // controls added with these features
 document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;
  if(a==='submitUp')submitUp();
- else if(a==='remind'){remind(v);render();toast('Reminder sent to the president of '+el.dataset.name+'. Simulated here: the demo sends no email.')}
- else if(a==='remindAll'){const rows=dashData(S.month).rows.filter(x=>!x.r&&!MINE.remind['c|'+x.c.id+'|'+S.month]);rows.forEach(x=>remind('c|'+x.c.id+'|'+S.month));render();toast(rows.length+' reminder'+(rows.length===1?'':'s')+' sent. Simulated here: the demo sends no email.')}
+ else if(a==='remind'){if(!canRemind(S.me,v))return;remind(v);render();toast('Reminder sent to the president of '+el.dataset.name+'. Simulated here: the demo sends no email.')}
+ else if(a==='remindAll'){if(S.me.level==='local'||!chain(S.me))return;const rows=dashData(S.month).rows.filter(x=>!x.r&&!MINE.remind['c|'+x.c.id+'|'+S.month]);rows.forEach(x=>remind('c|'+x.c.id+'|'+S.month));render();toast(rows.length+' reminder'+(rows.length===1?'':'s')+' sent. Simulated here: the demo sends no email.')}
  else if(a==='openUp'){S.openUp=v;render();const d=$('#detailUp');if(d)d.scrollIntoView({behavior:'smooth'})}
  else if(a==='doc')toast('The live portal opens "'+v+'" here. The demo holds no real documents.');
  else if(a==='addPerson')addPerson();else if(a==='rmPerson')rmPerson(v)});
 document.addEventListener('change',function(e){const d=e.target.dataset||{};
- if(d.act==='pf'){S.pf[d.f]=e.target.value;if(d.f==='level'){S.msg=null;render()}}
- if(d.act==='photo'){const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();
-  rd.onload=function(){const im=new Image();im.onload=function(){const k=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.photo=cv.toDataURL('image/jpeg',0.8);const pv=$('#photoPrev');if(pv){pv.src=S.photo;pv.hidden=false}};im.src=rd.result};rd.readAsDataURL(f)}});
+ if(d.act==='pf'&&(d.f==='name'||d.f==='level')){S.pf[d.f]=String(e.target.value).slice(0,80);if(d.f==='level'){S.msg=null;render()}}
+ if(d.act==='photo'){const f=e.target.files&&e.target.files[0];if(!f)return;if(!/^image\/(jpeg|png|gif|webp|heic|heif)$/.test(f.type)||f.size>15e6){toast('Choose a photo (JPEG or PNG) under 15 MB.');e.target.value='';return}const rd=new FileReader();
+  rd.onload=function(){const im=new Image();im.onload=function(){const k=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.photo=cv.toDataURL('image/jpeg',0.8);const pv=$('#photoPrev');if(pv){pv.src=S.photo;pv.hidden=false}};im.onerror=function(){toast('That file could not be read as an image.')};im.src=rd.result};rd.readAsDataURL(f)}});
 (function(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('as')){S.me=ACCOUNTS.find(a=>a.id===h.get('as'))||null;S.view=h.get('view')||''}render()})();
 </script>
 </body>
