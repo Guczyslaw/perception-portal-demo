@@ -103,6 +103,9 @@ td.act{text-align:right;white-space:nowrap;padding-right:0}
 .photo{max-width:100%;max-height:320px;border-radius:12px;margin-top:18px;display:block}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font:400 14px var(--body);padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;width:max-content;max-width:min(92vw,620px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.badge{display:inline-block;margin-left:8px;background:var(--bad);color:#fff;border-radius:99px;font-size:11px;line-height:1;padding:3px 7px;letter-spacing:0}
+.inrow{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.inrow:last-child{border:0}.inrow b{font-weight:500}.inrow .grow{flex:1;color:var(--mute);min-width:140px}
+.sbtn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.sbtn.dark:hover{background:var(--brand);border-color:var(--brand)}
 </style>
 </head>
 <body>
@@ -198,7 +201,7 @@ let REP={};
    advocacyInitiatives:Math.floor(r()*3),newPartnerships:Math.floor(r()*2),socialPosts:2+Math.floor(r()*12),followers:80+Math.floor(r()*900),
    fundsRaised:raised,fundsSpent:Math.round(raised*0.5),balance:100+Math.floor(r()*900),
    eventList:ev?'See event tracker':'No events this month',highlight:HIGH[Math.floor(r()*HIGH.length)],challenge:CHAL[Math.floor(r()*CHAL.length)],supportNeeded:SUPPORT[Math.floor(r()*SUPPORT.length)],
-   submittedBy:'Chapter President',submittedAt:d,daysLate:late}
+   submittedBy:'Chapter President',submittedAt:d,daysLate:late,reviewed:mi>0}
 }))})();
 // ---------- state/country (Day 10) and regional (Day 15) reports ----------
 const UTEXT=[['actionTaken','Non-compliant chapters: action taken'],['struggling','Inactive or struggling chapters'],['topChapter','Top-performing chapter this month'],['atRisk','Chapters at risk of losing active status'],['recruitment','New chapter recruitment update'],['launched','New chapters launched this month'],['summary',"President's strategic summary"],['support','Support needed from regional leadership']];
@@ -209,9 +212,9 @@ let UREP={},RREP={};
 (function(){const r=rng(77),pick=a=>a[Math.floor(r()*a.length)];
  const SUM=['Reporting is steady and two chapters are planning a joint event next month.','Membership grew after school club fairs; retention is the focus now.','A quieter month because of exams; activity should recover next cycle.','New officer teams are settling in and report quality is improving.'];
  UNITS.forEach(u=>MONTHS.forEach((m,mi)=>{const skip=r();if(mi===0?(u.unit==='Massachusetts'||skip<0.5):skip<0.1)return;
-  UREP[u.track+'|'+u.unit+'|'+m.v]={actionTaken:'Messaged the presidents of missing chapters and set up a call.',struggling:'None this month',topChapter:pick(CH.filter(c=>c.unit===u.unit)).title+': strongest event turnout',atRisk:'None',recruitment:pick(['None in progress','One school in early talks','Two prospective chapters being onboarded']),launched:'None',summary:pick(SUM),support:pick(['None','None','Officer training session','Template for sponsor outreach']),submittedBy:(u.track==='US'?'State':'Country')+' President',submittedAt:new Date(dueDate(m.v,10).getTime()-864e5),daysLate:r()<0.8?0:1+Math.floor(r()*3)}}));
+  UREP[u.track+'|'+u.unit+'|'+m.v]={actionTaken:'Messaged the presidents of missing chapters and set up a call.',struggling:'None this month',topChapter:pick(CH.filter(c=>c.unit===u.unit)).title+': strongest event turnout',atRisk:'None',recruitment:pick(['None in progress','One school in early talks','Two prospective chapters being onboarded']),launched:'None',summary:pick(SUM),support:pick(['None','None','Officer training session','Template for sponsor outreach']),submittedBy:(u.track==='US'?'State':'Country')+' President',submittedAt:new Date(dueDate(m.v,10).getTime()-864e5),daysLate:r()<0.8?0:1+Math.floor(r()*3),reviewed:mi>0}}));
  REGIONS.forEach(g=>MONTHS.forEach((m,mi)=>{const skip=r();if(mi===0?(g.region==='Northeast'||skip<0.5):skip<0.1)return;
-  RREP[g.track+'|'+g.region+'|'+m.v]={topUnit:pick(UNITS.filter(u=>u.region===g.region)).unit+': every chapter reported on time',under:'None this month',atRisk:'None',trends:pick(['Recruitment picked up after the start of term','Event attendance dipped around exams','More chapters are distributing kits through libraries']),expansion:pick(['None active','Exploring one new location; first call scheduled']),launched:'None',development:'Monthly check-in held with all presidents',summary:pick(SUM),decisions:pick(['None','None','Approval for a regional kit drive']),submittedBy:'Regional VP',submittedAt:new Date(dueDate(m.v,15).getTime()-864e5),daysLate:r()<0.8?0:1+Math.floor(r()*3)}}))})();
+  RREP[g.track+'|'+g.region+'|'+m.v]={topUnit:pick(UNITS.filter(u=>u.region===g.region)).unit+': every chapter reported on time',under:'None this month',atRisk:'None',trends:pick(['Recruitment picked up after the start of term','Event attendance dipped around exams','More chapters are distributing kits through libraries']),expansion:pick(['None active','Exploring one new location; first call scheduled']),launched:'None',development:'Monthly check-in held with all presidents',summary:pick(SUM),decisions:pick(['None','None','Approval for a regional kit drive']),submittedBy:'Regional VP',submittedAt:new Date(dueDate(m.v,15).getTime()-864e5),daysLate:r()<0.8?0:1+Math.floor(r()*3),reviewed:mi>0}}))})();
 // what this browser tab has added on top of the sample data
 let MINE={rep:{},urep:{},rrep:{},remind:{},added:[]};
 try{const s=JSON.parse(sessionStorage.getItem('pfdemo2')||'null');if(s)MINE=Object.assign(MINE,s)}catch(e){}
@@ -236,7 +239,7 @@ function calcList(kind,track,name,m){return `<dl class="calc">${upCalc(kind,trac
 function upReport(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p.unit:p.region,r=M.store[p.track+'|'+name+'|'+S.month],st=status(r);
  return `<h1>${kind==='u'?(p.track==='US'?'State':'Country'):'Regional'} report</h1><p class="sub">${esc(name)} · due Day ${M.day} of the following month · goes to ${M.to}</p>
  <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${st[1]}">${st[0]}</span></div>
- ${r?`<p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}. Submitting again replaces it.</p>`:''}</div>
+ ${r?sentLine(r,recipientFor(p)):''}</div>
  <div class="card"><h3>Calculated from the reports below you</h3><p class="sub">These figures are added up automatically, so nothing is retyped.</p>${calcList(kind,p.track,name,S.month)}</div>
  <div class="card"><h3>Your assessment</h3><div class="form">${M.text.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
  <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="verified" style="width:auto"> I reviewed every report this summary is built from</label>
@@ -248,7 +251,7 @@ function submitUp(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p
  if(!$('#verified').checked)return fail('Tick the review box before submitting.');
  const prev=M.store[key],now=new Date();item.submittedBy=p.name;item.submittedAt=prev?prev.submittedAt:now;item.daysLate=prev?prev.daysLate:lateDays(S.month,now,M.day);
  M.store[key]=item;MINE[M.mine][key]=item;persist();
- S.msg=['good',item.daysLate?('Submitted, '+item.daysLate+' day(s) after the Day '+M.day+' deadline.'):'Submitted on time.'];render()}
+ S.msg=['good',(item.daysLate?('Submitted, '+item.daysLate+' day(s) after the Day '+M.day+' deadline.'):'Submitted on time.')+' Sent to the '+recipientFor(p)+'.'];render()}
 function upTables(p){const m=S.month,national=p.level==='regional'&&!p.region,top=p.level==='csuite'||(p.level==='executive'&&p.department==='chapter_management');
  const tbl=(title,kind,list)=>!list.length?'':`<div class="row sec"><div class="ctitle" style="margin:0">${title}</div></div><div class="card scroll tight"><table><thead><tr><th>${kind==='u'?'State / Country':'Region'}</th><th>${kind==='u'?'Region':'Track'}</th><th>Report</th><th>Summary</th><th>${kind==='u'?'Support needed':'Decisions needed'}</th><th></th></tr></thead><tbody>
  ${list.map(x=>{const name=kind==='u'?x.unit:x.region,key=x.track+'|'+name+'|'+m,r=(kind==='u'?UREP:RREP)[key],st=status(r),rk=kind+'|'+key,need=r?(kind==='u'?r.support:r.decisions):'';
@@ -295,7 +298,7 @@ function render(){
  const p=S.me,pg=pages(p);if(!pg.some(x=>x[0]===S.view))S.view=pg[0][0];
  const body={hubs,report,dash,people,up:upReport}[S.view]();
  $('#app').innerHTML=`<header><div class="logo">perception foundation.</div>
- <nav>${pg.map(x=>`<button class="${x[0]===S.view?'on':''}" data-act="go" data-arg="${x[0]}">${x[1]}</button>`).join('')}</nav>
+ <nav>${pg.map(x=>`<button class="${x[0]===S.view?'on':''}" data-act="go" data-arg="${x[0]}">${x[1]}${x[0]==='dash'&&inboxItems(p).length?`<span class="badge">${inboxItems(p).length}</span>`:''}</button>`).join('')}</nav>
  <div class="who"><b>${esc(p.name)}</b><button class="link" data-act="logout">Switch account</button></div></header><main>${body}</main>`}
 
 function hubs(){const p=S.me,mine=HUBS.filter(h=>h.ok(p)),hidden=HUBS.length-mine.length;
@@ -309,7 +312,7 @@ function report(){const p=S.me,c=CH.find(x=>x.id===p.chapterId),r=REP[c.id+'|'+S
  const f=([k,l])=>`<div><label for="${k}">${l}</label><input id="${k}" type="number" min="0" value="${r?r[k]:''}"></div>`;
  return `<h1>Monthly Chapter Impact Report</h1><p class="sub">${esc(c.title)} · ${esc(c.unit)} · goes to the State President</p>
  <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${status(r)[1]}">${status(r)[0]}</span></div>
- ${r?`<p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}. Submitting again replaces it.</p>`:''}</div>
+ ${r?sentLine(r,recipientFor(p)):''}</div>
  ${SECTIONS.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="form">${s[1].map(f).join('')}</div></div>`).join('')}
  <div class="card"><h3>Photo or documentation</h3><p class="sub">At least one photo from an event or meeting is expected each month.</p><div class="row" style="margin-top:16px"><label class="filebtn" for="photo">Choose a photo</label><input id="photo" type="file" accept="image/*" data-act="photo" class="vh"><img id="photoPrev" class="thumb" alt="Chosen photo" ${(S.photo||(r&&r.photo))?`src="${S.photo||r.photo}"`:'hidden'}></div></div>
  <div class="card"><h3>Narrative & support</h3><div class="form">${TEXT.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
@@ -327,7 +330,7 @@ function submitReport(){const p=S.me,item={},keep={};
  item.submittedBy=p.name;item.submittedAt=prev?prev.submittedAt:now;item.daysLate=prev?prev.daysLate:lateDays(S.month,now);
  item.photo=S.photo||(prev&&prev.photo)||null;S.photo=null;
  REP[key]=item;saveMine(key,item);
- S.msg=['good',item.daysLate?('Submitted, '+item.daysLate+' day(s) after the Day 5 deadline.'):'Submitted on time.'];render()}
+ S.msg=['good',(item.daysLate?('Submitted, '+item.daysLate+' day(s) after the Day 5 deadline.'):'Submitted on time.')+' Sent to the '+recipientFor(p)+'.'];render()}
 
 function dashData(m){const p=S.me,rows=CH.filter(c=>inScope(c,p)).map(c=>({c,r:REP[c.id+'|'+m]}));
  rows.sort((a,b)=>a.c.unit.localeCompare(b.c.unit)||a.c.title.localeCompare(b.c.title));
@@ -337,6 +340,7 @@ function dashData(m){const p=S.me,rows=CH.filter(c=>inScope(c,p)).map(c=>({c,r:R
 function dash(){const p=S.me,d=dashData(S.month),n=x=>x==null?'':Number(x).toLocaleString('en-US');
  const open=S.open&&d.rows.find(x=>x.c.id===S.open);
  return `<h1>Reports dashboard</h1><p class="sub">Showing ${esc(scopeLabel(p))}. Chapters outside your scope never reach this page.</p>
+ ${inboxCard(p)}
  <div class="card"><div class="row"><label style="margin:0">Month</label>${monthSel()}<b>${d.sub} of ${d.rows.length} chapters have reported</b></div>
  <div class="bar"><i style="width:${d.rows.length?100*d.sub/d.rows.length:0}%"></i></div></div>
  <div class="tiles"><div class="tile"><b>${n(d.t.totalMembers)}</b><span>Members</span></div><div class="tile"><b>${n(d.t.eventsHeld)}</b><span>Events held</span></div>
@@ -402,6 +406,26 @@ document.addEventListener('click',function(e){const el=e.target.closest&&e.targe
  else if(a==='open'){S.open=v;render();const d=document.getElementById('detail');if(d)d.scrollIntoView({behavior:'smooth'})}
  else if(a==='pick'){S.month=v;S.open=null;S.openUp=null;render()}});
 document.addEventListener('change',function(e){if(e.target.dataset&&e.target.dataset.act==='month'){S.month=e.target.value;S.open=null;S.openUp=null;S.photo=null;S.msg=null;render()}});
+// ---------- routing: every report is delivered to the level directly above ----------
+function recipientFor(p){
+ if(p.level==='local')return(p.track==='US'?'State':'Country')+' President, '+p.unit;
+ if(p.level==='state_country')return'Regional VP, '+p.region;
+ return p.track==='US'?'U.S. National President':'International President'}
+function sentLine(r,to){return `<p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')} and sent to the ${esc(to)}. ${r.reviewed?'Reviewed'+(r.reviewedBy?' by '+esc(r.reviewedBy):'')+(r.reviewedAt?' on '+esc(r.reviewedAt):'')+'.':'Waiting for their review.'} Submitting again replaces it.</p>`}
+function inboxItems(p){const out=[],top=p.level==='csuite'||(p.level==='executive'&&p.department==='chapter_management');
+ const add=(kind,store,key,name,m)=>{const r=store[key];if(r&&!r.reviewed)out.push({kind,key,name,m,r})};
+ MONTHS.forEach(m=>{
+  if(p.level==='state_country')CH.filter(c=>c.track===p.track&&c.unit===p.unit).forEach(c=>add('c',REP,c.id+'|'+m.v,c.title,m));
+  if(p.level==='regional'&&p.region)UNITS.filter(u=>u.track===p.track&&u.region===p.region).forEach(u=>add('u',UREP,u.track+'|'+u.unit+'|'+m.v,u.unit,m));
+  if((p.level==='regional'&&!p.region)||top)REGIONS.filter(g=>top||g.track===p.track).forEach(g=>add('r',RREP,g.track+'|'+g.region+'|'+m.v,g.region+' region',m))});
+ return out}
+function inboxCard(p){if(p.level==='executive'&&p.department!=='chapter_management')return'';const it=inboxItems(p),what=p.level==='state_country'?'chapter':(p.level==='regional'&&p.region?'state and country':'regional');
+ return `<div class="card"><h3>Sent to you</h3><p class="sub">${it.length?('These '+what+' reports were submitted to you and are waiting for your review.'):('No '+what+' reports are waiting for your review.')}</p>
+ ${it.map(x=>{const st=status(x.r);return `<div class="inrow"><b>${esc(x.name)}</b><span>${x.m.l}</span><span class="pill ${st[1]}">${st[0]}</span><span class="grow">from ${esc(x.r.submittedBy)}, ${x.r.submittedAt.toLocaleDateString('en-US')}</span><button class="sbtn" data-act="openIn" data-arg="${esc(x.kind+'|'+x.key)}">Open</button><button class="sbtn dark" data-act="review" data-arg="${esc(x.kind+'|'+x.key)}">Mark reviewed</button></div>`}).join('')}</div>`}
+document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;if(a!=='review'&&a!=='openIn')return;
+ const kind=v[0],key=v.slice(2),store=kind==='c'?REP:kind==='u'?UREP:RREP,mine=kind==='c'?'rep':kind==='u'?'urep':'rrep',r=store[key],m=key.slice(key.lastIndexOf('|')+1);
+ if(a==='review'){r.reviewed=true;r.reviewedBy=S.me.name;r.reviewedAt=new Date().toLocaleDateString('en-US');MINE[mine][key]=r;persist();render();toast('Marked as reviewed. The sender now sees that you received it.')}
+ else{S.month=m;if(kind==='c'){S.open=key.split('|')[0];S.openUp=null}else{S.openUp=v;S.open=null}render();const d=$(kind==='c'?'#detail':'#detailUp');if(d)d.scrollIntoView({behavior:'smooth'})}});
 // ---------- reminders ----------
 function remindCell(rk,name){const d=MINE.remind[rk];return d?`<span class="lock" style="margin:0">Reminded ${esc(d)}</span>`:`<button class="sbtn" data-act="remind" data-arg="${esc(rk)}" data-name="${esc(name)}">Send reminder</button>`}
 function remind(rk){MINE.remind[rk]=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});persist()}
