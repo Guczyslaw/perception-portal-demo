@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Perception Portal Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#2e302f;--mute:#727272;--line:#e4e8e6;--brand:#647b6e;--brand2:#e7eeea;--mist:#c7d9da;--btn:#e9eeeb;--btn2:#d9e2dd;--btnline:#cfd8d3;
+--ok:#4b6b58;--okbg:#e7eeea;--warn:#8a6a1f;--warnbg:#f6eed9;--bad:#a2453f;--badbg:#f6e4e2;--none:#727272;--nonebg:#f0f1f0;
+--disp:"Abril Fatface","Bodoni 72",Didot,Georgia,serif;--body:"Jost","Avenir Next",Futura,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;letter-spacing:.005em}
+h1{font-size:44px;line-height:1.15}h2{font-size:26px}h3{font-size:22px}
+b{font-weight:500}
+button{font:inherit;cursor:pointer;color:inherit}
+.demo{background:var(--mist);color:var(--ink);text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:22px 40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:22px}.logo span{color:var(--ink)}
+nav{display:flex;gap:10px;flex-wrap:wrap;flex:1;justify-content:center}
+nav button{border:1px solid var(--btnline);background:var(--btn);padding:9px 20px;border-radius:99px;font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+nav button:hover{background:var(--btn2)}
+nav button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.who{font-size:13px;color:var(--mute);text-align:right}.who b{color:var(--ink);display:block;font-weight:400}
+.link{border:1px solid var(--btnline);background:var(--btn);color:var(--ink);padding:5px 14px;border-radius:99px;font-size:12px;margin-top:4px}.link:hover{background:var(--btn2)}
+main{max-width:1040px;margin:0 auto;padding:64px 24px 96px}
+.card{background:none;border:0;border-top:1px solid var(--line);padding:28px 0 6px;margin-top:36px}
+.sub{color:var(--mute);margin:8px 0 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:36px}
+.acct{text-align:left;background:var(--btn);border:1px solid var(--btnline);border-radius:16px;padding:20px 22px;transition:background .15s,border-color .15s}
+.acct:hover{background:var(--btn2);border-color:var(--brand)}.acct:hover small{color:var(--ink)}
+.acct b{display:block;font-weight:400;font-size:18px}.acct small{color:var(--brand);font-size:13px;letter-spacing:.06em}.acct small::after{content:' →'}
+.tag{display:block;font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.tiles{display:grid;gap:28px 12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:48px;text-align:center}
+.tile b{font:400 46px/1.1 var(--disp);display:block}.tile span{font-size:14px;color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td b{font-weight:400}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--btn)}tbody tr.click td:first-child b{border-bottom:1px solid var(--brand)}
+.pill{font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;white-space:nowrap}
+.p-ok{color:var(--ok);background:var(--okbg)}.p-late{color:var(--warn);background:var(--warnbg)}
+.p-flag{color:var(--bad);background:var(--badbg)}.p-miss{color:var(--none);background:var(--nonebg)}
+.bar{height:3px;background:var(--line);margin-top:18px}.bar i{display:block;height:100%;background:var(--brand)}
+select,input,textarea{font:300 16px var(--body);padding:9px 2px;border:0;border-bottom:1px solid #b9bfbc;border-radius:0;background:#fff;color:var(--ink);width:100%;outline:0}
+select:focus,input:focus,textarea:focus{border-bottom-color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+select{background:var(--btn);border:1px solid var(--btnline);border-radius:99px;padding:9px 16px;cursor:pointer}select:hover{background:var(--btn2)}
+label{display:block;font-size:12px;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
+.form{display:grid;gap:22px 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:20px}
+.wide{grid-column:1/-1}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.row b{font-weight:400}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:14px 36px;font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+.btn:hover:not(:disabled){background:var(--brand)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.msg{font-weight:400}.msg.err{color:var(--bad)}.msg.good{color:var(--ok)}
+.docs{list-style:none;margin:14px 0 0;padding:0}.docs li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline}
+.docs li:last-child{border:0}.ext{font-size:10px;letter-spacing:.14em;color:var(--brand);width:34px}
+.lock{color:var(--mute);font-size:14px;margin-top:22px}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px 24px;margin:20px 0 0}
+dt{font-size:12px;letter-spacing:.06em;color:var(--mute)}dd{margin:0;font:400 24px var(--disp)}
+@media(max-width:700px){header{padding:16px}nav{justify-content:flex-start;gap:18px}main{padding:40px 16px 64px}h1{font-size:34px}.who{text-align:left}.tile b{font-size:38px}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px 64px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.ctitle{font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.cnote{font-size:13px;color:var(--mute);margin:14px 0 0}
+.mark{outline:0;transition:opacity .12s}.mark:hover,.mark:focus-visible{opacity:.72}
+.donut{display:flex;gap:36px;align-items:center;flex-wrap:wrap}.donut svg{width:190px;height:190px;flex:none}
+.dn{font:400 8.5px var(--disp);fill:var(--ink)}.dl{font:300 2.7px var(--body);fill:var(--mute);letter-spacing:.06em}
+.legend{list-style:none;margin:0;padding:0;flex:1;min-width:170px}
+.legend li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.legend li:last-child{border:0}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none}.legend span{flex:1}.legend b{font-weight:500;font-variant-numeric:tabular-nums}
+.trend{width:100%;height:auto;display:block;overflow:visible}
+.gl{stroke:var(--line);stroke-width:1}.ax{font:300 12px var(--body);fill:var(--mute)}.ax.sel{fill:var(--ink);font-weight:500}
+.ln{fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.wash{fill:var(--brand);opacity:.1}
+.dot{fill:var(--brand);stroke:#fff;stroke-width:2}.dot.sel{fill:var(--ink)}
+.end{font:500 14px var(--body);fill:var(--ink)}
+.hit{fill:transparent;cursor:pointer;outline:0}.hit:hover,.hit:focus-visible{fill:rgba(100,123,110,.07)}
+.rb{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:14px 16px;align-items:center;font-size:15px}
+.rn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt{display:flex;align-items:center;gap:10px;min-width:0}
+.bt>i{display:block;height:12px;min-width:2px;background:var(--brand);border-radius:0 4px 4px 0;flex:none;max-width:calc(100% - 64px)}
+.bt>span{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1;height:8px;border-radius:99px;background:var(--brand2);overflow:hidden}.track i{display:block;height:100%;background:var(--brand);border-radius:99px}
+#tip{position:fixed;display:none;z-index:9;pointer-events:none;background:var(--ink);color:#fff;font:400 13px var(--body);padding:7px 12px;border-radius:8px;max-width:280px}
+</style>
+</head>
+<body>
+<div class="demo">Demo with made-up chapters and numbers. Nothing here is connected to the live website.</div>
+<div id="app"></div>
+<script>
+window.onerror=function(m){document.title='ERR '+m};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- sample data ----------
+const CH=[
+ ['c1','Lincoln High Perception Club','School','US','Northeast','Massachusetts'],
+ ['c2','Riverside University Chapter','University','US','Northeast','Massachusetts'],
+ ['c3','Harbor Community Chapter','Community','US','Northeast','Massachusetts'],
+ ['c4','Maple Grove High Chapter','School','US','Northeast','New York'],
+ ['c5','Hudson Valley Community Chapter','Community','US','Northeast','New York'],
+ ['c6','Cedar Ridge High Chapter','School','US','Northeast','New Jersey'],
+ ['c7','Bayview High Chapter','School','US','Western','California'],
+ ['c8','Sierra University Chapter','University','US','Western','California'],
+ ['c9','Canyon Community Chapter','Community','US','Western','Arizona'],
+ ['c10','Prairie High Chapter','School','US','Midwest','Illinois'],
+ ['c11','Lakeshore University Chapter','University','US','Midwest','Michigan'],
+ ['c12','Magnolia High Chapter','School','US','Southern','Texas'],
+ ['c13','Gulf Coast Community Chapter','Community','US','Southern','Florida'],
+ ['c14','Peachtree High Chapter','School','US','Southern','Georgia'],
+ ['c15','Lycée Lumière Chapter','School','INTL','Europe','France'],
+ ['c16','Paris University Chapter','University','INTL','Europe','France'],
+ ['c17','Vienna Community Chapter','Community','INTL','Europe','Austria'],
+ ['c18','Beirut Youth Chapter','Community','INTL','MENA','Lebanon'],
+ ['c19','Amman School Chapter','School','INTL','MENA','Jordan'],
+ ['c20','Nairobi Youth Chapter','Community','INTL','Africa','Kenya'],
+ ['c21','Accra School Chapter','School','INTL','Africa','Ghana'],
+ ['c22','Manila University Chapter','University','INTL','Asia-Pacific','Philippines'],
+ ['c23','Delhi School Chapter','School','INTL','Asia-Pacific','India'],
+ ['c24','Bogotá Community Chapter','Community','INTL','Latin America & Caribbean','Colombia']
+].map(a=>({id:a[0],title:a[1],type:a[2],track:a[3],region:a[4],unit:a[5]}));
+
+const ACCOUNTS=[
+ {id:'ceo',tag:'C-Suite',name:'Co-CEO',level:'csuite',position:'Co-CEO'},
+ {id:'cm',tag:'Executive',name:'Chapter Management lead',level:'executive',department:'chapter_management',position:'Team lead'},
+ {id:'fr',tag:'Executive',name:'Fundraising lead',level:'executive',department:'fundraising',position:'Department head'},
+ {id:'usp',tag:'Regional',name:'U.S. National President',level:'regional',track:'US',region:'',position:'National President'},
+ {id:'ne',tag:'Regional',name:'VP, Northeast Region',level:'regional',track:'US',region:'Northeast',position:'Regional VP'},
+ {id:'eu',tag:'Regional',name:'VP, Europe Region',level:'regional',track:'INTL',region:'Europe',position:'Regional VP'},
+ {id:'ma',tag:'State / Country',name:'State President, Massachusetts',level:'state_country',track:'US',unit:'Massachusetts',position:'President'},
+ {id:'fra',tag:'State / Country',name:'Country President, France',level:'state_country',track:'INTL',unit:'France',position:'President'},
+ {id:'cp',tag:'Local chapter',name:'Chapter President, Lincoln High',level:'local',track:'US',unit:'Massachusetts',chapterId:'c1',position:'President'},
+ {id:'cs',tag:'Local chapter',name:'Chapter Secretary, Lincoln High',level:'local',track:'US',unit:'Massachusetts',chapterId:'c1',position:'Secretary'}
+];
+
+const HUBS=[
+ {t:'All-Chapter Hub',who:'Every leader',ok:p=>true,docs:[['PDF','Global Leadership & Operations Handbook 2025'],['DOC','Monthly Officer Checklists by Level'],['PDF','Report & Meeting Calendar'],['PDF','Succession Policy']]},
+ {t:'Local Chapter Hub',who:'Local chapter officers and above',ok:p=>true,docs:[['PDF','Local Chapter Requirements'],['PDF','Onboarding Guide: Local Chapter'],['PDF','Reporting Requirements by Level'],['PDF','Brand & Social Media Guidelines'],['DOC','How to Run a Fundraiser'],['DOC','How to Recruit Members'],['DOC','How to Run Meetings and Reports'],['XLS','Chapter Event Tracker'],['XLS','Chapter Budget Tracker'],['XLS','Chapter Member Tracker']]},
+ {t:'State / Country Hub',who:'State and Country leaders and above',ok:p=>p.level!=='local'&&chain(p),docs:[['PDF','Onboarding Guide: U.S. State President'],['PDF','Onboarding Guide: International Country President'],['PDF','Reporting Requirements: State / Country'],['DOC','Presidents Council agenda template']]},
+ {t:'Regional Hub',who:'Regional leaders and above',ok:p=>['regional','csuite'].includes(p.level)||p.department==='chapter_management',docs:[['PDF','Onboarding Guide: U.S. Regional VP'],['PDF','Onboarding Guide: International Regional President'],['PDF','Regional Meeting Agenda']]},
+ {t:'Executive Resources',who:'Executive team and C-Suite',ok:p=>['executive','csuite'].includes(p.level),docs:[['PDF','Handbook Part 5: Department Task Systems'],['XLS','Executive Team Goal Tracker']]},
+ {t:'Chapter Management Team',who:'Chapter Management team and C-Suite',ok:p=>p.level==='csuite'||p.department==='chapter_management',docs:[['DOC','Leadership Onboarding Strategy'],['DOC','Officer Agreements and Appointment Letters'],['DOC','Certificates of Service'],['DOC','Leadership Interview Guides']]},
+ {t:'Fundraising Team',who:'Fundraising team and C-Suite',ok:p=>p.level==='csuite'||p.department==='fundraising',docs:[['PDF','Fundraising Department Guidelines'],['PDF','Grant Proposal Template'],['PDF','Letter of Inquiry Template'],['XLS','Grant Appeal Tracker']]},
+ {t:'Partnerships Team',who:'Partnerships team and C-Suite',ok:p=>p.level==='csuite'||p.department==='partnerships',docs:[['PDF','Partnership Department Guidelines'],['PDF','Memorandum of Understanding'],['XLS','Partnership Pipeline']]},
+ {t:'C-Suite',who:'C-Suite only',ok:p=>p.level==='csuite',docs:[['XLS','Global Internal Directory'],['XLS','Chapter Logs'],['XLS','Regional Directors'],['XLS','New School Chapter Applications'],['XLS','C-Suite To-Do List']]}
+];
+function chain(p){return p.level!=='executive'||p.department==='chapter_management'}
+
+const NUM=[['totalMembers','Total members on roster'],['activeMembers','Active members'],['newMembers','New members recruited'],['departedMembers','Members departed / inactive'],['meetingsHeld','Meetings held'],['avgAttendance','Average meeting attendance'],
+ ['eventsHeld','Events held'],['eventAttendance','Total event attendance'],['volunteerHours','Volunteer hours'],['kitsAssembled','Sensory kits assembled'],['kitsDistributed','Sensory kits distributed'],
+ ['advocacyInitiatives','Advocacy initiatives completed'],['newPartnerships','New community partnerships'],['socialPosts','Social media posts'],['followers','Follower count'],
+ ['fundsRaised','Funds raised ($)'],['fundsSpent','Funds spent ($)'],['balance','Chapter balance ($)']];
+const TEXT=[['eventList','Event names, dates and one-line descriptions'],['highlight','Top highlight this month'],['challenge','Top challenge this month'],['supportNeeded','Support needed (write "None" if not applicable)']];
+const SECTIONS=[['Membership',NUM.slice(0,6)],['Events & programs',NUM.slice(6,11)],['Advocacy & outreach',NUM.slice(11,15)],['Finances',NUM.slice(15)]];
+
+function months(n){const out=[],d=new Date();d.setDate(1);for(let i=0;i<n;i++){d.setMonth(d.getMonth()-1);out.push({v:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:d.toLocaleString('en-US',{month:'long',year:'numeric'})})}return out}
+const MONTHS=months(6);
+function dueDate(m){const a=m.split('-').map(Number);return new Date(a[0],a[1],5,23,59,59)}
+function lateDays(m,when){return Math.max(0,Math.ceil((when-dueDate(m))/864e5))}
+
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const SUPPORT=['None','None','None','Need more sensory kit materials','Help finding a faculty advisor','Training for new officers','Guidance on running a fundraiser'];
+const HIGH=['Sensory-friendly movie night drew families from three schools','Assembled kits for the local library','Ran a neurodiversity awareness week','Partnered with a nearby clinic for a workshop','Recruited a full new officer team'];
+const CHAL=['Low attendance during exam weeks','Venue cancelled the week of the event','Officers stretched thin across activities','Slow replies from school administration'];
+let REP={};
+(function seed(){const r=rng(55);CH.forEach((c,ci)=>MONTHS.forEach((m,mi)=>{
+  const submit=r()<(mi===0?0.68:0.9);const base=12+Math.floor(r()*40);
+  const late=r()<0.72?0:(r()<0.6?1:2+Math.floor(r()*4));
+  const ev=Math.floor(r()*4),kits=Math.floor(r()*60),raised=Math.floor(r()*9)*50;
+  if(c.id==='c1'&&mi===0)return; // the demo chapter has not filed the latest month yet
+  if(!submit)return;
+  const d=new Date(dueDate(m.v).getTime()+(late-1-Math.floor(r()*3)*(late?0:1))*864e5);
+  REP[c.id+'|'+m.v]={totalMembers:base,activeMembers:Math.round(base*(0.6+r()*0.35)),newMembers:Math.floor(r()*6),departedMembers:Math.floor(r()*3),meetingsHeld:2+Math.floor(r()*3),avgAttendance:Math.round(base*0.6),
+   eventsHeld:ev,eventAttendance:ev*(15+Math.floor(r()*40)),volunteerHours:10+Math.floor(r()*80),kitsAssembled:kits,kitsDistributed:Math.round(kits*0.8),
+   advocacyInitiatives:Math.floor(r()*3),newPartnerships:Math.floor(r()*2),socialPosts:2+Math.floor(r()*12),followers:80+Math.floor(r()*900),
+   fundsRaised:raised,fundsSpent:Math.round(raised*0.5),balance:100+Math.floor(r()*900),
+   eventList:ev?'See event tracker':'No events this month',highlight:HIGH[Math.floor(r()*HIGH.length)],challenge:CHAL[Math.floor(r()*CHAL.length)],supportNeeded:SUPPORT[Math.floor(r()*SUPPORT.length)],
+   submittedBy:'Chapter President',submittedAt:d,daysLate:late}
+}))})();
+try{const s=JSON.parse(sessionStorage.getItem('pfdemo')||'{}');for(const k in s){s[k].submittedAt=new Date(s[k].submittedAt);REP[k]=s[k]}}catch(e){}
+let MINE={};
+function saveMine(k,v){MINE[k]=v;try{sessionStorage.setItem('pfdemo',JSON.stringify(MINE))}catch(e){}}
+
+// ---------- the same access rule the real site would enforce on the server ----------
+function inScope(c,p){switch(p.level){
+ case 'csuite':return true;
+ case 'executive':return p.department==='chapter_management';
+ case 'regional':return c.track===p.track&&(!p.region||c.region===p.region);
+ case 'state_country':return c.track===p.track&&c.unit===p.unit;
+ case 'local':return c.id===p.chapterId}return false}
+function scopeLabel(p){switch(p.level){
+ case 'csuite':return 'all chapters worldwide';
+ case 'executive':return 'all chapters worldwide';
+ case 'regional':return p.region?('the '+p.region+' region'):(p.track==='US'?'all U.S. chapters':'all international chapters');
+ case 'state_country':return p.unit;
+ default:return 'your chapter'}}
+function status(r){if(!r)return['Missing','p-miss'];if(r.daysLate>=2)return['Flagged late','p-flag'];if(r.daysLate>0)return['Late','p-late'];return['On time','p-ok']}
+
+// ---------- state & views ----------
+let S={me:null,view:'home',month:MONTHS[0].v,open:null,msg:null};
+function pages(p){const a=[];
+ if(p.level==='local')a.push(['report','Monthly report']);
+ if(p.level!=='local'&&chain(p))a.push(['dash','Reports dashboard']);
+ a.push(['hubs','Resources']);
+ if(p.level==='csuite')a.push(['people','People & roles']);return a}
+function go(v){S.view=v;S.open=null;S.msg=null;render();window.scrollTo(0,0)}
+function login(id){S.me=ACCOUNTS.find(a=>a.id===id);go(pages(S.me)[0][0])}
+function logout(){S.me=null;render()}
+
+function render(){
+ if(!S.me){$('#app').innerHTML=`<main><span class="tag">Leadership portal</span><h1>Sign in</h1>
+ <p class="sub">On the real site this screen is a normal email sign-in. In this demo, pick an account to see what that person would see.</p>
+ <div class="grid">${ACCOUNTS.map(a=>`<button class="acct" data-act="login" data-arg="${a.id}"><span class="tag">${a.tag}</span><b>${esc(a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
+ const p=S.me,pg=pages(p);if(!pg.some(x=>x[0]===S.view))S.view=pg[0][0];
+ const body={hubs,report,dash,people}[S.view]();
+ $('#app').innerHTML=`<header><div class="logo">perception foundation.</div>
+ <nav>${pg.map(x=>`<button class="${x[0]===S.view?'on':''}" data-act="go" data-arg="${x[0]}">${x[1]}</button>`).join('')}</nav>
+ <div class="who"><b>${esc(p.name)}</b><button class="link" data-act="logout">Switch account</button></div></header><main>${body}</main>`}
+
+function hubs(){const p=S.me,mine=HUBS.filter(h=>h.ok(p)),hidden=HUBS.length-mine.length;
+ return `<h1>Resources</h1><p class="sub">Each hub opens only for the levels allowed to see it.</p>
+ ${mine.map(h=>`<div class="card"><h3>${h.t}</h3><p class="sub">${h.who}</p><ul class="docs">${h.docs.map(d=>`<li><span class="ext">${d[0]}</span>${esc(d[1])}</li>`).join('')}</ul></div>`).join('')}
+ ${hidden?`<p class="lock">${hidden} other hub${hidden>1?'s exist':' exists'} for other levels. This account cannot see ${hidden>1?'them':'it'}, and the real site would not even list ${hidden>1?'them':'it'}.</p>`:''}`}
+
+function monthSel(){return `<select style="width:auto" data-act="month">${MONTHS.map(m=>`<option value="${m.v}" ${m.v===S.month?'selected':''}>${m.l}</option>`).join('')}</select>`}
+
+function report(){const p=S.me,c=CH.find(x=>x.id===p.chapterId),r=REP[c.id+'|'+S.month],pres=p.position==='President';
+ const f=([k,l])=>`<div><label for="${k}">${l}</label><input id="${k}" type="number" min="0" value="${r?r[k]:''}"></div>`;
+ return `<h1>Monthly Chapter Impact Report</h1><p class="sub">${esc(c.title)} · ${esc(c.unit)} · goes to the State President</p>
+ <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${status(r)[1]}">${status(r)[0]}</span></div>
+ ${r?`<p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}. Submitting again replaces it.</p>`:''}</div>
+ ${SECTIONS.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="form">${s[1].map(f).join('')}</div></div>`).join('')}
+ <div class="card"><h3>Narrative & support</h3><div class="form">${TEXT.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
+ <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="verified" style="width:auto"> All data was verified by the responsible officer</label>
+ <div class="row" style="margin-top:12px"><button class="btn" data-act="submit" ${pres?'':'disabled'}>Submit report</button>
+ <span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):(pres?'':'Only the Chapter President can submit the final report.')}</span></div></div>`}
+
+function submitReport(){const p=S.me,item={},keep={};
+ for(const [k]of NUM)keep[k]=$('#'+k).value;for(const [k]of TEXT)keep[k]=$('#'+k).value;
+ const fail=t=>{S.msg=['err',t];render();for(const k in keep)$('#'+k).value=keep[k]};
+ for(const [k,l]of NUM){const v=$('#'+k).value;if(v===''||!(Number(v)>=0))return fail('"'+l+'" needs a number, 0 or more.');item[k]=Number(v)}
+ for(const [k,l]of TEXT){const v=$('#'+k).value.trim();if(!v)return fail('"'+l.split(' (')[0]+'" is required.');item[k]=v}
+ if(!$('#verified').checked)return fail('Tick the verification box before submitting.');
+ const key=p.chapterId+'|'+S.month,prev=REP[key],now=new Date();
+ item.submittedBy=p.name;item.submittedAt=prev?prev.submittedAt:now;item.daysLate=prev?prev.daysLate:lateDays(S.month,now);
+ REP[key]=item;saveMine(key,item);
+ S.msg=['good',item.daysLate?('Submitted, '+item.daysLate+' day(s) after the Day 5 deadline.'):'Submitted on time.'];render()}
+
+function dashData(m){const p=S.me,rows=CH.filter(c=>inScope(c,p)).map(c=>({c,r:REP[c.id+'|'+m]}));
+ rows.sort((a,b)=>a.c.unit.localeCompare(b.c.unit)||a.c.title.localeCompare(b.c.title));
+ const t={};['totalMembers','eventsHeld','kitsDistributed','volunteerHours','fundsRaised'].forEach(k=>t[k]=rows.reduce((s,x)=>s+(x.r?x.r[k]:0),0));
+ return{rows,t,sub:rows.filter(x=>x.r).length}}
+
+function dash(){const p=S.me,d=dashData(S.month),n=x=>x==null?'':Number(x).toLocaleString('en-US');
+ const open=S.open&&d.rows.find(x=>x.c.id===S.open);
+ return `<h1>Reports dashboard</h1><p class="sub">Showing ${esc(scopeLabel(p))}. Chapters outside your scope never reach this page.</p>
+ <div class="card"><div class="row"><label style="margin:0">Month</label>${monthSel()}<b>${d.sub} of ${d.rows.length} chapters have reported</b></div>
+ <div class="bar"><i style="width:${d.rows.length?100*d.sub/d.rows.length:0}%"></i></div></div>
+ <div class="tiles"><div class="tile"><b>${n(d.t.totalMembers)}</b><span>Members</span></div><div class="tile"><b>${n(d.t.eventsHeld)}</b><span>Events held</span></div>
+ <div class="tile"><b>${n(d.t.kitsDistributed)}</b><span>Sensory kits distributed</span></div><div class="tile"><b>${n(d.t.volunteerHours)}</b><span>Volunteer hours</span></div>
+ <div class="tile"><b>$${n(d.t.fundsRaised)}</b><span>Funds raised</span></div></div>
+ ${charts(d)}
+ <div class="card scroll"><table><thead><tr><th>Chapter</th><th>State / Country</th><th>Region</th><th>Report</th><th class="n">Members</th><th class="n">Events</th><th class="n">Kits</th><th class="n">Raised</th><th>Support needed</th></tr></thead><tbody>
+ ${d.rows.map(({c,r})=>{const st=status(r);return `<tr class="${r?'click':''}" ${r?`data-act="open" data-arg="${c.id}"`:''}>
+ <td><b>${esc(c.title)}</b></td><td>${esc(c.unit)}</td><td>${esc(c.region)}</td><td><span class="pill ${st[1]}">${st[0]}</span></td>
+ <td class="n">${r?n(r.totalMembers):''}</td><td class="n">${r?n(r.eventsHeld):''}</td><td class="n">${r?n(r.kitsDistributed):''}</td><td class="n">${r?'$'+n(r.fundsRaised):''}</td><td>${r&&r.supportNeeded!=='None'?esc(r.supportNeeded):''}</td></tr>`}).join('')}
+ </tbody></table></div>
+ <p class="lock">Click a chapter that has reported to read its full report.</p>
+ <div id="detail">${open&&open.r?`<div class="card"><h3>${esc(open.c.title)}: full report</h3><p class="sub">Submitted by ${esc(open.r.submittedBy)} on ${open.r.submittedAt.toLocaleDateString('en-US')}</p>
+ <dl>${NUM.map(([k,l])=>`<div><dt>${l}</dt><dd>${n(open.r[k])}</dd></div>`).join('')}</dl>
+ ${TEXT.map(([k,l])=>`<p><span class="lock">${l.split(' (')[0]}</span><br>${esc(open.r[k])}</p>`).join('')}</div>`:''}</div>`}
+
+// ---------- charts ----------
+const STAT=[['On time','#2e9b5f'],['Late','#e09a12'],['Flagged late','#c8423f'],['Missing','#c9cdcb']];
+function grouping(p){
+ if(p.level==='state_country')return['chapter',c=>c.title];
+ if(p.level==='regional'&&p.region)return[p.track==='US'?'state':'country',c=>c.unit];
+ return['region',c=>c.region]}
+function charts(d){const p=S.me,n=d.rows.length;if(!n)return'';
+ // 1. report status split
+ const counts=STAT.map(s=>d.rows.filter(x=>status(x.r)[0]===s[0]).length);let cum=0,segs='';
+ counts.forEach((c,i)=>{if(!c)return;const pct=100*c/n,len=Math.max(pct-(c<n?0.9:0),0.6);
+  segs+=`<circle class="mark" tabindex="0" data-tip="${STAT[i][0]}: ${c} of ${n} chapters (${Math.round(pct)}%)" cx="21" cy="21" r="15.915" fill="none" stroke="${STAT[i][1]}" stroke-width="5" stroke-dasharray="${len} ${100-len}" stroke-dashoffset="${125-cum}"/>`;cum+=pct});
+ const donut=`<div class="chart"><div class="ctitle">Report status</div><div class="donut"><svg viewBox="0 0 42 42" role="img" aria-label="Report status: ${counts.map((c,i)=>c+' '+STAT[i][0]).join(', ')}">${segs}
+ <text x="21" y="22" text-anchor="middle" class="dn">${Math.round(100*d.sub/n)}%</text><text x="21" y="27" text-anchor="middle" class="dl">reported</text></svg>
+ <ul class="legend">${STAT.map((s,i)=>`<li><i style="background:${s[1]}"></i><span>${s[0]}</span><b>${counts[i]}</b></li>`).join('')}</ul></div></div>`;
+ // 2. reporting rate over time
+ const pts=MONTHS.slice().reverse().map(m=>{const x=dashData(m.v),k=x.rows.length;return{m:m.v,l:m.l,s:m.l.slice(0,3),sub:x.sub,k,v:k?100*x.sub/k:0}});
+ const W=440,H=200,L=40,R=46,T=14,B=30,step=(W-L-R)/(pts.length-1),X=i=>L+i*step,Y=v=>T+(H-T-B)*(1-v/100);
+ const line=pts.map((q,i)=>X(i).toFixed(1)+','+Y(q.v).toFixed(1)).join(' '),last=pts[pts.length-1];
+ const trend=`<div class="chart"><div class="ctitle">Reporting rate, last ${pts.length} months</div><svg viewBox="0 0 ${W} ${H}" class="trend" role="img" aria-label="Share of chapters that reported, by month">
+ ${[0,50,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}%</text>`).join('')}
+ <polygon points="${L},${Y(0)} ${line} ${X(pts.length-1)},${Y(0)}" class="wash"/><polyline points="${line}" class="ln"/>
+ ${pts.map((q,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="ax${q.m===S.month?' sel':''}">${q.s}</text><circle cx="${X(i)}" cy="${Y(q.v)}" r="${q.m===S.month?6:4.5}" class="dot${q.m===S.month?' sel':''}"/>`).join('')}
+ <text x="${X(pts.length-1)+12}" y="${Y(last.v)+5}" class="end">${Math.round(last.v)}%</text>
+ ${pts.map((q,i)=>`<rect class="hit" tabindex="0" x="${X(i)-step/2}" y="0" width="${step}" height="${H}" data-tip="${q.l}: ${q.sub} of ${q.k} chapters reported (${Math.round(q.v)}%)" data-act="pick" data-arg="${q.m}"/>`).join('')}
+ </svg><p class="cnote">Click a month to show it. The darker dot is the month on screen.</p></div>`;
+ // 3 + 4. by group
+ const [gname,gkey]=grouping(p),G={};
+ d.rows.forEach(({c,r})=>{const k=gkey(c),g=G[k]||(G[k]={k,n:0,sub:0,members:0,kits:0});g.n++;if(r){g.sub++;g.members+=r.totalMembers;g.kits+=r.kitsDistributed}});
+ const gs=Object.values(G);
+ const bars=(title,key,unit)=>{const a=gs.slice().sort((x,y)=>y[key]-x[key]||x.k.localeCompare(y.k)),max=Math.max(1,...a.map(g=>g[key]));
+  return `<div class="chart"><div class="ctitle">${title}</div><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt mark" tabindex="0" data-tip="${esc(g.k)}: ${g[key].toLocaleString('en-US')} ${unit}${g.sub<g.n?' ('+g.sub+' of '+g.n+' chapters reported)':''}"><i style="width:${(100*g[key]/max).toFixed(1)}%"></i><span>${g[key].toLocaleString('en-US')}</span></div>`).join('')}</div><p class="cnote">Counts only chapters that have reported this month.</p></div>`};
+ const meters=()=>{const a=gs.slice().sort((x,y)=>x.sub/x.n-y.sub/y.n||x.k.localeCompare(y.k));
+  return `<div class="chart"><div class="ctitle">Chapters reported, by ${gname}</div><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt mark" tabindex="0" data-tip="${esc(g.k)}: ${g.sub} of ${g.n} chapters reported (${Math.round(100*g.sub/g.n)}%)"><div class="track"><i style="width:${(100*g.sub/g.n).toFixed(1)}%"></i></div><span>${g.sub} of ${g.n}</span></div>`).join('')}</div><p class="cnote">Lowest first, so the ones to follow up are at the top.</p></div>`};
+ return `<div class="charts">${donut}${trend}${bars('Members by '+gname,'members','members')}${gname==='chapter'?bars('Sensory kits distributed by chapter','kits','kits'):meters()}</div>`}
+// shared tooltip (hover and keyboard focus)
+(function(){const tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
+ const show=(el,x,y)=>{tip.textContent=el.getAttribute('data-tip');tip.style.display='block';const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(x+14,window.innerWidth-w-8))+'px';tip.style.top=(y+18)+'px'};
+ document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);else tip.style.display='none'});
+ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.top+r.height/2)}});
+ document.addEventListener('focusout',()=>{tip.style.display='none'})})();
+
+// one listener for every control (no inline handlers, so it also works under a strict content policy)
+document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el||el.tagName==='SELECT')return;const a=el.dataset.act,v=el.dataset.arg;
+ if(a==='login')login(v);else if(a==='go')go(v);else if(a==='logout')logout();else if(a==='submit')submitReport();
+ else if(a==='open'){S.open=v;render();const d=document.getElementById('detail');if(d)d.scrollIntoView({behavior:'smooth'})}
+ else if(a==='pick'){S.month=v;S.open=null;render()}});
+document.addEventListener('change',function(e){if(e.target.dataset&&e.target.dataset.act==='month'){S.month=e.target.value;S.open=null;S.msg=null;render()}});
+function people(){const L={csuite:'C-Suite',executive:'Executive',regional:'Regional',state_country:'State / Country',local:'Local chapter'};
+ return `<h1>People & roles</h1><p class="sub">On the real site this is where you assign each person's level and place. Shown here read-only.</p>
+ <div class="card scroll"><table><thead><tr><th>Person</th><th>Level</th><th>Position</th><th>Track</th><th>Region</th><th>State / Country</th><th>Chapter or department</th></tr></thead><tbody>
+ ${ACCOUNTS.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${L[a.level]}</td><td>${esc(a.position)}</td><td>${a.track||''}</td><td>${esc(a.region||'')}</td><td>${esc(a.unit||'')}</td><td>${esc(a.chapterId?CH.find(c=>c.id===a.chapterId).title:(a.department||'').replace('_',' '))}</td></tr>`).join('')}
+ </tbody></table></div>`}
+
+(function(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('as')){S.me=ACCOUNTS.find(a=>a.id===h.get('as'))||null;S.view=h.get('view')||''}render()})();
+</script>
+</body>
+</html>
