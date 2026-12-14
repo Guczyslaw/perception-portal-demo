@@ -165,7 +165,8 @@ const HUBS=[
  {t:'Partnerships Team',who:'Partnerships team and C-Suite',ok:p=>p.level==='csuite'||p.department==='partnerships',docs:[['PDF','Partnership Department Guidelines'],['PDF','Memorandum of Understanding'],['XLS','Partnership Pipeline']]},
  {t:'C-Suite',who:'C-Suite only',ok:p=>p.level==='csuite',docs:[['XLS','Global Internal Directory'],['XLS','Chapter Logs'],['XLS','Regional Directors'],['XLS','New School Chapter Applications'],['XLS','C-Suite To-Do List']]}
 ];
-const CARD={ne:'Regional VP (U.S.)',eu:'Regional VP (International)',ma:'State President',fra:'Country President',cp:'Chapter President',cs:'Chapter Secretary'};
+const CARD={cm:'Executive team',ne:'Regional VP',ma:'State / Country President',cp:'Chapter President'};
+const FRONT=['ceo','cm','ne','ma','cp']; // one sign-in card per level
 function chain(p){return p.level!=='executive'||p.department==='chapter_management'}
 
 const NUM=[['totalMembers','Total members on roster'],['activeMembers','Active members'],['newMembers','New members recruited'],['departedMembers','Members departed / inactive'],['meetingsHeld','Meetings held'],['avgAttendance','Average meeting attendance'],
@@ -290,7 +291,7 @@ function logout(){S.me=null;render()}
 function render(){
  if(!S.me){$('#app').innerHTML=`<main><span class="tag">Leadership portal</span><h1>Sign in</h1>
  <p class="sub">On the real site this screen is a normal email sign-in. In this demo, pick an account to see what that person would see.</p>
- <div class="grid">${ACCOUNTS.map(a=>`<button class="acct" data-act="login" data-arg="${a.id}"><span class="tag">${a.tag}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
+ <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="login" data-arg="${a.id}"><span class="tag">${a.tag}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
  const p=S.me,pg=pages(p);if(!pg.some(x=>x[0]===S.view))S.view=pg[0][0];
  const body={hubs,report,dash,people,up:upReport}[S.view]();
  $('#app').innerHTML=`<header><div class="logo">perception foundation.</div>
