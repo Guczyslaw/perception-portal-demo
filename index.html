@@ -151,6 +151,8 @@ const ACCOUNTS=[
  {id:'ceo',tag:'C-Suite',name:'Co-CEO',level:'csuite',position:'Co-CEO'},
  {id:'cm',tag:'Executive',name:'Chapter Management lead',level:'executive',department:'chapter_management',position:'Team lead'},
  {id:'fr',tag:'Executive',name:'Fundraising lead',level:'executive',department:'fundraising',position:'Department head'},
+ {id:'pt',tag:'Executive',name:'Partnerships lead',level:'executive',department:'partnerships',position:'Department head'},
+ {id:'sm',tag:'Executive',name:'Social Media lead',level:'executive',department:'social_media',position:'Team lead'},
  {id:'usp',tag:'Regional',name:'U.S. National President',level:'regional',track:'US',region:'',position:'National President'},
  {id:'ne',tag:'Regional',name:'VP, Northeast Region',level:'regional',track:'US',region:'Northeast',position:'Regional VP'},
  {id:'eu',tag:'Regional',name:'VP, Europe Region',level:'regional',track:'INTL',region:'Europe',position:'Regional VP'},
@@ -166,9 +168,10 @@ const HUBS=[
  {t:'State / Country Hub',who:'State and Country leaders and above',ok:p=>p.level!=='local'&&chain(p),docs:[['PDF','Onboarding Guide: U.S. State President'],['PDF','Onboarding Guide: International Country President'],['PDF','Reporting Requirements: State / Country'],['DOC','Presidents Council agenda template']]},
  {t:'Regional Hub',who:'Regional leaders and above',ok:p=>['regional','csuite'].includes(p.level)||p.department==='chapter_management',docs:[['PDF','Onboarding Guide: U.S. Regional VP'],['PDF','Onboarding Guide: International Regional President'],['PDF','Regional Meeting Agenda']]},
  {t:'Executive Resources',who:'Executive team and C-Suite',ok:p=>['executive','csuite'].includes(p.level),docs:[['PDF','Handbook Part 5: Department Task Systems'],['XLS','Executive Team Goal Tracker']]},
- {t:'Chapter Management Team',who:'Chapter Management team and C-Suite',ok:p=>p.level==='csuite'||p.department==='chapter_management',docs:[['DOC','Leadership Onboarding Strategy'],['DOC','Officer Agreements and Appointment Letters'],['DOC','Certificates of Service'],['DOC','Leadership Interview Guides']]},
- {t:'Fundraising Team',who:'Fundraising team and C-Suite',ok:p=>p.level==='csuite'||p.department==='fundraising',docs:[['PDF','Fundraising Department Guidelines'],['PDF','Grant Proposal Template'],['PDF','Letter of Inquiry Template'],['XLS','Grant Appeal Tracker']]},
- {t:'Partnerships Team',who:'Partnerships team and C-Suite',ok:p=>p.level==='csuite'||p.department==='partnerships',docs:[['PDF','Partnership Department Guidelines'],['PDF','Memorandum of Understanding'],['XLS','Partnership Pipeline']]},
+ {t:'Chapter Management Team',who:'Chapter Management team and C-Suite',ok:p=>p.level==='csuite'||p.department==='chapter_management',docs:[['DOC','Leadership Onboarding Strategy'],['PDF','Onboarding Guides for All Levels'],['DOC','Officer Agreements and Appointment Letters'],['DOC','Certificates of Service'],['DOC','Leadership Interview Guides'],['XLS','Log of Reports from All Levels'],['XLS','Team To-Do Log'],['DOC','Team Meeting Notes']]},
+ {t:'Fundraising Team',who:'Fundraising team and C-Suite',ok:p=>p.level==='csuite'||p.department==='fundraising',docs:[['PDF','Fundraising Department Guidelines'],['PDF','Grant Proposal Template'],['PDF','Grant Proposal Narrative'],['PDF','Letter of Inquiry Template'],['PDF','Email Templates: Businesses and Thank-You'],['XLS','Grant Appeal Tracker'],['PDF','IRS Determination Letter'],['XLS','Team To-Do Log'],['DOC','Team Meeting Notes']]},
+ {t:'Partnerships Team',who:'Partnerships team and C-Suite',ok:p=>p.level==='csuite'||p.department==='partnerships',docs:[['PDF','Partnership Department Guidelines'],['PDF','Meeting Guidelines'],['PDF','Memorandum of Understanding'],['PDF','Email Templates: General, Follow-Up, Schools for Curriculum'],['XLS','Partnership Pipeline'],['XLS','Team To-Do Log'],['DOC','Team Meeting Notes']]},
+ {t:'Social Media Team',who:'Social Media team and C-Suite',ok:p=>p.level==='csuite'||p.department==='social_media',docs:[['DOC','Social Media Onboarding Guide'],['PDF','Official Brand & Social Media Guidelines'],['PDF','Recruitment Graphic'],['IMG','Logo Pack']]},
  {t:'C-Suite',who:'C-Suite only',ok:p=>p.level==='csuite',docs:[['XLS','Global Internal Directory'],['XLS','Chapter Logs'],['XLS','Regional Directors'],['XLS','New School Chapter Applications'],['XLS','C-Suite To-Do List']]}
 ];
 ACCOUNTS.forEach(a=>{if(!a.region&&a.unit){const c=CH.find(c=>c.track===a.track&&c.unit===a.unit);if(c)a.region=c.region}}); // every state, country and chapter account knows its region
@@ -284,24 +287,29 @@ function scopeLabel(p){switch(p.level){
 function status(r){if(!r)return['Missing','p-miss'];if(r.daysLate>=2)return['Flagged late','p-flag'];if(r.daysLate>0)return['Late','p-late'];return['On time','p-ok']}
 
 // ---------- state & views ----------
-let S={me:null,view:'',month:MONTHS[0].v,open:null,msg:null,openUp:null,photo:null,editMeet:null,pf:{level:'local'}};
+let S={pick:null,me:null,view:'',month:MONTHS[0].v,open:null,msg:null,openUp:null,photo:null,editMeet:null,pf:{level:'local'}};
 function pages(p){const a=[];
  if(p.level==='local')a.push(['report','Monthly report']);
  if(p.level!=='local'&&chain(p))a.push(['dash','Reports dashboard']);
+ if(p.level==='executive'&&DD[p.department])a.push(['dept',DD[p.department].name+' dashboard']);
  if(upKind(p))a.push(['up',upKind(p)==='u'?(p.track==='US'?'State report':'Country report'):'Regional report']);
  a.push(['meet','Meetings']);
  a.push(['hubs','Resources']);
  if(p.level==='csuite')a.push(['people','People & roles']);return a}
 function go(v){S.view=v;S.open=null;S.msg=null;S.editMeet=null;S.openUp=null;S.photo=null;render();window.scrollTo(0,0)}
-function login(id){S.me=ACCOUNTS.find(a=>a.id===id);go(pages(S.me)[0][0])}
+function login(id){S.pick=null;S.me=ACCOUNTS.find(a=>a.id===id);go(pages(S.me)[0][0])}
 function logout(){S.me=null;render()}
 
 function render(){
+ if(!S.me&&S.pick==='exec'){$('#app').innerHTML=`<main><span class="tag">Executive team</span><h1>Which department?</h1>
+ <p class="sub">Each department has its own dashboard, resources and team meeting.</p>
+ <div class="grid">${[['cm','Chapter Management','Sees every chapter and every report'],['fr','Fundraising','Funds raised, spent and held by chapters'],['pt','Partnerships','New partnerships and advocacy work'],['sm','Social Media','Posts and follower counts']].map(d=>`<button class="acct" data-act="login" data-arg="${d[0]}"><span class="tag">Department</span><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
+ <p style="margin-top:28px"><button class="sbtn" data-act="pickBack">Back</button></p></main>`;return}
  if(!S.me){$('#app').innerHTML=`<main><span class="tag">Leadership portal</span><h1>Sign in</h1>
  <p class="sub">On the real site this screen is a normal email sign-in. In this demo, pick an account to see what that person would see.</p>
- <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="login" data-arg="${a.id}"><span class="tag">${a.tag}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
+ <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':'login'}" data-arg="${a.id}"><span class="tag">${a.tag}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
  const p=S.me,pg=pages(p);if(!pg.some(x=>x[0]===S.view))S.view=pg[0][0];
- const body={hubs,report,dash,people,up:upReport,meet:meetings}[S.view]();
+ const body={hubs,report,dash,people,up:upReport,meet:meetings,dept}[S.view]();
  $('#app').innerHTML=`<header><div class="logo">perception foundation.</div>
  <nav>${pg.map(x=>`<button class="${x[0]===S.view?'on':''}" data-act="go" data-arg="${x[0]}">${x[1]}${x[0]==='dash'&&inboxItems(p).length?`<span class="badge">${inboxItems(p).length}</span>`:''}</button>`).join('')}</nav>
  <div class="who"><b>${esc(p.name)}</b><button class="link" data-act="logout">Switch account</button></div></header><main>${nextBar(p)}${body}</main>`}
@@ -461,12 +469,25 @@ function meetings(){const p=S.me,ms=meetingsFor(p);
  ${ed?`<div class="form" style="margin-top:22px"><div class="wide"><label for="mLink">Zoom link</label><input id="mLink" value="${m.sample?'':esc(m.link)}" placeholder="https://zoom.us/j/..."></div><div><label for="mTime">Time</label><input id="mTime" value="${esc(m.time)}"></div></div>
  <div class="row" style="margin-top:18px"><button class="btn" data-act="saveMeet" data-arg="${esc(m.key)}">Save</button><button class="sbtn" data-act="editMeet" data-arg="">Cancel</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div>`:''}</div>`}).join('')}`}
 document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;
+ if(a==='pickExec'){S.pick='exec';render();window.scrollTo(0,0)}else if(a==='pickBack'){S.pick=null;render()}
  if(a==='joinDemo')toast('The live portal opens the Zoom meeting here. This demo link is a placeholder.');
  else if(a==='copyLink'){const done=()=>toast('Link copied.');try{navigator.clipboard.writeText(v).then(done,()=>toast('Copy the link shown next to the button.'))}catch(x){toast('Copy the link shown next to the button.')}}
  else if(a==='editMeet'){S.editMeet=v||null;S.msg=null;render()}
  else if(a==='saveMeet'){const link=$('#mLink').value.trim(),time=$('#mTime').value.trim();
   if(!/^https:\/\/\S+$/.test(link)){S.msg=['err','Paste the full Zoom link, starting with https://'];render();$('#mLink').value=link;$('#mTime').value=time;return}
   MINE.meet[v]={link,time:time||'7:00 PM Eastern'};persist();S.editMeet=null;S.msg=null;render();toast('Saved. Everyone who attends this meeting now sees the new link.')}});
+// ---------- department dashboards: each department sees only the figures it works with ----------
+const DD={fundraising:{name:'Fundraising',tiles:[['Funds raised','fundsRaised','$'],['Funds spent','fundsSpent','$'],['Combined chapter balance','balance','$']],count:['Chapters that raised money','fundsRaised'],bar:['Funds raised by region','fundsRaised','$'],cols:[['Raised','fundsRaised','$'],['Spent','fundsSpent','$'],['Balance','balance','$']]},
+ partnerships:{name:'Partnerships',tiles:[['New community partnerships','newPartnerships',''],['Advocacy initiatives','advocacyInitiatives','']],count:['Chapters with a new partnership','newPartnerships'],bar:['New partnerships by region','newPartnerships',''],cols:[['New partnerships','newPartnerships',''],['Advocacy initiatives','advocacyInitiatives','']]},
+ social_media:{name:'Social Media',tiles:[['Posts published','socialPosts',''],['Followers across chapters','followers','']],count:['Chapters that posted','socialPosts'],bar:['Followers by region','followers',''],cols:[['Posts','socialPosts',''],['Followers','followers','']]}};
+function dept(){const p=S.me,D=DD[p.department],rows=CH.map(c=>({c,r:REP[c.id+'|'+S.month]})),rep=rows.filter(x=>x.r),nf=(v,u)=>(u||'')+Number(v).toLocaleString('en-US');
+ const G={};rep.forEach(x=>{G[x.c.region]=(G[x.c.region]||0)+x.r[D.bar[1]]});const gs=Object.entries(G).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),max=Math.max(1,...gs.map(g=>g[1]));
+ return `<h1>${D.name} dashboard</h1><p class="sub">Taken from the monthly chapter reports. Only the figures the ${D.name} team works with are shown.</p>
+ <div class="card"><div class="row"><label style="margin:0">Month</label>${monthSel()}<b>${rep.length} of ${rows.length} chapters have reported</b></div></div>
+ <div class="tiles">${D.tiles.map(([l,k,u])=>`<div class="tile"><b>${nf(rep.reduce((s,x)=>s+x.r[k],0),u)}</b><span>${l}</span></div>`).join('')}<div class="tile"><b>${rep.filter(x=>x.r[D.count[1]]>0).length}</b><span>${D.count[0]}</span></div></div>
+ <div class="charts"><div class="chart" style="max-width:560px"><div class="ctitle">${D.bar[0]}</div><div class="rb">${gs.map(g=>`<div class="rn" title="${esc(g[0])}">${esc(g[0])}</div><div class="bt mark" tabindex="0" data-tip="${esc(g[0])}: ${nf(g[1],D.bar[2])}"><i style="width:${(100*g[1]/max).toFixed(1)}%"></i><span>${nf(g[1],D.bar[2])}</span></div>`).join('')}</div><p class="cnote">Counts only chapters that have reported this month.</p></div></div>
+ <div class="row sec"><div class="ctitle" style="margin:0">By chapter</div></div><div class="card scroll tight"><table><thead><tr><th>Chapter</th><th>State / Country</th><th>Region</th>${D.cols.map(c=>`<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>
+ ${rep.slice().sort((a,b)=>b.r[D.cols[0][1]]-a.r[D.cols[0][1]]||a.c.title.localeCompare(b.c.title)).map(({c,r})=>`<tr><td><b>${esc(c.title)}</b></td><td>${esc(c.unit)}</td><td>${esc(c.region)}</td>${D.cols.map(k=>`<td class="n">${nf(r[k[1]],k[2])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 // ---------- reminders ----------
 function remindCell(rk,name){const d=MINE.remind[rk];return d?`<span class="lock" style="margin:0">Reminded ${esc(d)}</span>`:`<button class="sbtn" data-act="remind" data-arg="${esc(rk)}" data-name="${esc(name)}">Send reminder</button>`}
 function remind(rk){MINE.remind[rk]=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});persist()}
