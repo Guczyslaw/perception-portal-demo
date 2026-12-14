@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Perception Portal Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--card:#fff;--ink:#2e302f;--mute:#727272;--line:#e4e8e6;--brand:#647b6e;--brand2:#e7eeea;--mist:#c7d9da;--btn:#e9eeeb;--btn2:#d9e2dd;--btnline:#cfd8d3;
+:root{--bg:#fff;--card:#fff;--ink:#2e302f;--mute:#727272;--line:#e4e8e6;--brand:#647b6e;--brand2:#e7eeea;--mist:#c7d9da;--btn:#e9eeeb;--sheet:#f1f5f2;--btn2:#d9e2dd;--btnline:#cfd8d3;
 --ok:#4b6b58;--okbg:#e7eeea;--warn:#8a6a1f;--warnbg:#f6eed9;--bad:#a2453f;--badbg:#f6e4e2;--none:#727272;--nonebg:#f0f1f0;
 --disp:"Abril Fatface","Bodoni 72",Didot,Georgia,serif;--body:"Jost","Avenir Next",Futura,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
@@ -30,6 +30,10 @@ nav button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .link{border:1px solid var(--btnline);background:var(--btn);color:var(--ink);padding:5px 14px;border-radius:99px;font-size:12px;margin-top:4px}.link:hover{background:var(--btn2)}
 main{max-width:1040px;margin:0 auto;padding:64px 24px 96px}
 .card{background:none;border:0;border-top:1px solid var(--line);padding:28px 0 6px;margin-top:36px}
+.sheet{background:var(--sheet);border:1px solid var(--btnline);border-radius:18px;max-width:820px;margin:40px auto 0;padding:56px 64px 48px;box-shadow:0 1px 2px rgba(46,48,47,.05),0 12px 32px rgba(46,48,47,.07)}
+.sheet>h1{margin-top:0}.sheet>.card:first-child{border-top:0;margin-top:0;padding-top:0}.sheet .card{border-top-color:var(--btnline)}
+.sheet input,.sheet textarea{background:transparent;border-bottom-color:#a9b3ae}.sheet td{border-bottom-color:var(--btnline)}
+@media(max-width:700px){.sheet{padding:28px 20px 24px;border-radius:14px;margin-top:24px}}
 .sub{color:var(--mute);margin:8px 0 0}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:36px}
 .acct{text-align:left;background:var(--btn);border:1px solid var(--btnline);border-radius:16px;padding:20px 22px;transition:background .15s,border-color .15s}
@@ -279,13 +283,13 @@ function upKind(p){return p.level==='state_country'?'u':(p.level==='regional'&&p
 function upMeta(kind){return kind==='u'?{text:UTEXT,day:10,store:UREP,mine:'urep',to:'the Regional VP'}:{text:RTEXT,day:15,store:RREP,mine:'rrep',to:'Executive Leadership'}}
 function calcList(kind,track,name,m){return `<dl class="calc">${upCalc(kind,track,name,m).map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`}
 function upReport(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p.unit:p.region,r=M.store[p.track+'|'+name+'|'+S.month],st=status(r);
- return `<h1>${kind==='u'?(p.track==='US'?'State':'Country'):'Regional'} report</h1><p class="sub">${esc(name)} · due Day ${M.day} of the following month · goes to ${M.to}</p>
+ return `<div class="sheet"><h1>${kind==='u'?(p.track==='US'?'State':'Country'):'Regional'} report</h1><p class="sub">${esc(name)} · due Day ${M.day} of the following month · goes to ${M.to}</p>
  <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${st[1]}">${st[0]}</span></div>
  ${r?sentLine(r,recipientFor(p)):''}</div>
  <div class="card"><h3>Calculated from the reports below you</h3><p class="sub">These figures are added up automatically, so nothing is retyped.</p>${calcList(kind,p.track,name,S.month)}</div>
  <div class="card"><h3>Your assessment</h3><div class="form">${M.text.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}" maxlength="2000">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
  <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="verified" style="width:auto"> I reviewed every report this summary is built from</label>
- <div class="row" style="margin-top:12px"><button class="btn" data-act="submitUp">Submit report</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div></div>`}
+ <div class="row" style="margin-top:12px"><button class="btn" data-act="submitUp">Submit report</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div></div></div>`}
 function submitUp(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p.unit:p.region,key=p.track+'|'+name+'|'+S.month,item={},keep={};
  if(!kind)return;
  for(const [k]of M.text)keep[k]=$('#'+k).value;
@@ -304,7 +308,7 @@ function upTables(p){const m=S.month,national=p.level==='regional'&&!p.region,to
  if(national||top)out+=tbl('Regional reports (due Day 15)','r',REGIONS.filter(g=>top||g.track===p.track));
  if(p.level==='regional'||top)out+=tbl('State and country reports (due Day 10)','u',UNITS.filter(u=>top||(u.track===p.track&&(!p.region||u.region===p.region))));
  let det='';if(S.openUp){const [kind,track,name,mm]=S.openUp.split('|'),r=(kind==='u'?UREP:RREP)[track+'|'+name+'|'+mm];
-  if(r&&mm===m&&canSeeUp(p,kind,track,name))det=`<div class="card"><h3>${esc(name)}: ${kind==='u'?'state / country':'regional'} report</h3><p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}</p>${calcList(kind,track,name,mm)}${(kind==='u'?UTEXT:RTEXT).map(([k,l])=>`<p><span class="lock">${l}</span><br>${esc(r[k])}</p>`).join('')}</div>`}
+  if(r&&mm===m&&canSeeUp(p,kind,track,name))det=`<div class="sheet"><div class="card"><h3>${esc(name)}: ${kind==='u'?'state / country':'regional'} report</h3><p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}</p>${calcList(kind,track,name,mm)}${(kind==='u'?UTEXT:RTEXT).map(([k,l])=>`<p><span class="lock">${l}</span><br>${esc(r[k])}</p>`).join('')}</div></div>`}
  return out+`<div id="detailUp">${det}</div>`}
 
 // ---------- the same access rule the real site would enforce on the server ----------
@@ -365,7 +369,7 @@ function monthSel(){return `<select style="width:auto" data-act="month">${MONTHS
 
 function report(){const p=S.me,c=CH.find(x=>x.id===p.chapterId),r=REP[c.id+'|'+S.month],pres=p.position==='President';
  const f=([k,l])=>`<div><label for="${k}">${l}</label><input id="${k}" type="number" min="0" max="10000000" value="${r?esc(r[k]):''}"></div>`;
- return `<h1>Monthly Chapter Impact Report</h1><p class="sub">${esc(c.title)} · ${esc(c.unit)} · goes to the State President</p>
+ return `<div class="sheet"><h1>Monthly Chapter Impact Report</h1><p class="sub">${esc(c.title)} · ${esc(c.unit)} · goes to the State President</p>
  <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${status(r)[1]}">${status(r)[0]}</span></div>
  ${r?sentLine(r,recipientFor(p)):''}</div>
  ${SECTIONS.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="form">${s[1].map(f).join('')}</div></div>`).join('')}
@@ -373,7 +377,7 @@ function report(){const p=S.me,c=CH.find(x=>x.id===p.chapterId),r=REP[c.id+'|'+S
  <div class="card"><h3>Narrative & support</h3><div class="form">${TEXT.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}" maxlength="2000">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
  <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="verified" style="width:auto"> All data was verified by the responsible officer</label>
  <div class="row" style="margin-top:12px"><button class="btn" data-act="submit" ${pres?'':'disabled'}>Submit report</button>
- <span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):(pres?'':'Only the Chapter President can submit the final report.')}</span></div></div>`}
+ <span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):(pres?'':'Only the Chapter President can submit the final report.')}</span></div></div></div>`}
 
 function submitReport(){const p=S.me,item={},keep={};if(!p||p.level!=='local'||p.position!=='President')return;
  for(const [k]of NUM)keep[k]=$('#'+k).value;for(const [k]of TEXT)keep[k]=$('#'+k).value;
@@ -410,9 +414,9 @@ function dash(){const p=S.me,d=dashData(S.month),n=x=>x==null?'':Number(x).toLoc
  <td class="n">${r?n(r.totalMembers):''}</td><td class="n">${r?n(r.eventsHeld):''}</td><td class="n">${r?n(r.kitsDistributed):''}</td><td class="n">${r?'$'+n(r.fundsRaised):''}</td><td>${r&&r.supportNeeded!=='None'?esc(r.supportNeeded):''}</td><td class="act">${r?'':remindCell('c|'+c.id+'|'+S.month,c.title)}</td></tr>`}).join('')}
  </tbody></table></div>
  <p class="lock">Click a chapter that has reported to read its full report.</p>
- <div id="detail">${open&&open.r?`<div class="card"><h3>${esc(open.c.title)}: full report</h3><p class="sub">Submitted by ${esc(open.r.submittedBy)} on ${open.r.submittedAt.toLocaleDateString('en-US')}</p>
+ <div id="detail">${open&&open.r?`<div class="sheet"><div class="card"><h3>${esc(open.c.title)}: full report</h3><p class="sub">Submitted by ${esc(open.r.submittedBy)} on ${open.r.submittedAt.toLocaleDateString('en-US')}</p>
  <dl>${NUM.map(([k,l])=>`<div><dt>${l}</dt><dd>${n(open.r[k])}</dd></div>`).join('')}</dl>
- ${TEXT.map(([k,l])=>`<p><span class="lock">${l.split(' (')[0]}</span><br>${esc(open.r[k])}</p>`).join('')}${open.r.photo?`<img class="photo" src="${open.r.photo}" alt="Photo attached to the report">`:''}</div>`:''}</div>
+ ${TEXT.map(([k,l])=>`<p><span class="lock">${l.split(' (')[0]}</span><br>${esc(open.r[k])}</p>`).join('')}${open.r.photo?`<img class="photo" src="${open.r.photo}" alt="Photo attached to the report">`:''}</div></div>`:''}</div>
  ${upTables(p)}`}
 
 // ---------- charts ----------
