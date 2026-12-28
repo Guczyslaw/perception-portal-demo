@@ -4,132 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Perception Portal Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--card:#fff;--ink:#2e302f;--mute:#727272;--line:#e4e8e6;--brand:#647b6e;--brand2:#e7eeea;--mist:#c7d9da;--btn:#e9eeeb;--sheet:#f1f5f2;--btn2:#d9e2dd;--btnline:#cfd8d3;
---ok:#4b6b58;--okbg:#e7eeea;--warn:#8a6a1f;--warnbg:#f6eed9;--bad:#a2453f;--badbg:#f6e4e2;--none:#727272;--nonebg:#f0f1f0;
+:root{--bg:#fff;--card:#fff;--ink:#2e302f;--mute:#5f6361;--line:#e4e8e6;--brand:#647b6e;--brandink:#4d6257;--brand2:#e7eeea;--mist:#c7d9da;--btn:#e9eeeb;--sheet:#f1f5f2;--btn2:#d9e2dd;--btnline:#cfd8d3;--field:#868d89;--field2:#808783;
+--ok:#4b6b58;--okbg:#e7eeea;--warn:#7a5c14;--warnbg:#f6eed9;--bad:#a2453f;--badbg:#f6e4e2;--none:#5f6361;--nonebg:#f0f1f0;--info:#3f5f66;--infobg:#dfeaeb;
+--c-ok:#2e9b5f;--c-late:#b47a08;--c-flag:#c8423f;--c-miss:#8b918e;
 --disp:"Abril Fatface","Bodoni 72",Didot,Georgia,serif;--body:"Jost","Avenir Next",Futura,"Helvetica Neue",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#151716;--card:#151716;--ink:#eceeed;--mute:#a6aba8;--line:#2b2f2d;--brand:#9dbaa9;--brandink:#9dbaa9;--brand2:#26302b;--mist:#24393b;--btn:#222624;--sheet:#1c1f1e;--btn2:#2c312e;--btnline:#383d3a;--field:#7b827e;--field2:#7b827e;
+--ok:#9fd0b0;--okbg:#1f2e26;--warn:#e6c779;--warnbg:#33290f;--bad:#f0a39e;--badbg:#3a1d1b;--none:#b4b8b6;--nonebg:#262928;--info:#a6cdd6;--infobg:#1c2c30;
+--c-ok:#3fae73;--c-late:#d9a23a;--c-flag:#e0605c;--c-miss:#7d8480}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--body)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
 h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;letter-spacing:.005em}
-h1{font-size:44px;line-height:1.15}h2{font-size:26px}h3{font-size:22px}
+h1{font-size:2.75rem;line-height:1.15}h2,h3{font-size:1.375rem}
 b{font-weight:500}
 button{font:inherit;cursor:pointer;color:inherit}
-.demo{background:var(--mist);color:var(--ink);text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px}
-header{background:#fff;border-bottom:1px solid var(--line);padding:22px 40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.logo{font-family:var(--disp);font-size:22px}.logo span{color:var(--ink)}
+.demo{background:var(--mist);color:var(--ink);text-align:center;font-size:0.875rem;letter-spacing:.06em;padding:7px 12px}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:22px 40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.logo{font-family:var(--disp);font-size:1.375rem}.logo span{color:var(--ink)}
 nav{display:flex;gap:10px;flex-wrap:wrap;flex:1;justify-content:center}
-nav button{border:1px solid var(--btnline);background:var(--btn);padding:9px 20px;border-radius:99px;font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+nav button{border:1px solid var(--btnline);background:var(--btn);min-height:44px;padding:9px 20px;border-radius:99px;font-size:0.75rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 nav button:hover{background:var(--btn2)}
-nav button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.who{font-size:13px;color:var(--mute);text-align:right}.who b{color:var(--ink);display:block;font-weight:400}
-.link{border:1px solid var(--btnline);background:var(--btn);color:var(--ink);padding:5px 14px;border-radius:99px;font-size:12px;margin-top:4px}.link:hover{background:var(--btn2)}
+nav button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.who{font-size:0.875rem;color:var(--mute);text-align:right}.who b{color:var(--ink);display:block;font-weight:500}
+.link{border:1px solid var(--btnline);background:var(--btn);color:var(--ink);min-height:44px;padding:5px 16px;border-radius:99px;font-size:0.875rem;margin-top:4px}.link:hover{background:var(--btn2)}
 main{max-width:1040px;margin:0 auto;padding:64px 24px 96px}
 .card{background:none;border:0;border-top:1px solid var(--line);padding:28px 0 6px;margin-top:36px}
-.sheet{background:var(--sheet);border:1px solid var(--btnline);border-radius:18px;max-width:820px;margin:40px auto 0;padding:56px 64px 48px;box-shadow:0 1px 2px rgba(46,48,47,.05),0 12px 32px rgba(46,48,47,.07)}
+.sheet{background:var(--sheet);border:1px solid var(--btnline);border-radius:16px;max-width:820px;margin:40px auto 0;padding:56px 64px 48px;box-shadow:0 1px 2px rgba(46,48,47,.05),0 12px 32px rgba(46,48,47,.07)}
 .sheet>h1{margin-top:0}.sheet>.card:first-child{border-top:0;margin-top:0;padding-top:0}.sheet .card{border-top-color:var(--btnline)}
-.sheet input,.sheet textarea{background:transparent;border-bottom-color:#a9b3ae}.sheet td{border-bottom-color:var(--btnline)}
-@media(max-width:700px){.sheet{padding:28px 20px 24px;border-radius:14px;margin-top:24px}}
+.sheet input,.sheet textarea{background:transparent;border-bottom-color:var(--field2)}.sheet td{border-bottom-color:var(--btnline)}
+@media(max-width:700px){.sheet{padding:28px 20px 24px;border-radius:16px;margin-top:24px}}
 .sub{color:var(--mute);margin:8px 0 0}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:36px}
 .acct{text-align:left;background:var(--btn);border:1px solid var(--btnline);border-radius:16px;padding:20px 22px;transition:background .15s,border-color .15s}
 .acct:hover{background:var(--btn2);border-color:var(--brand)}.acct:hover small{color:var(--ink)}
-.acct b{display:block;font-weight:400;font-size:18px}.acct small{color:var(--brand);font-size:13px;letter-spacing:.06em}.acct small::after{content:' →'}
-.tag{display:block;font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.acct b{display:block;font-weight:500;font-size:1.0625rem}.acct small{color:var(--brandink);font-size:0.875rem;letter-spacing:.06em}.acct small::after{content:' →'}
+.tag{display:block;font-size:0.75rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--brandink);margin-bottom:8px}
 .tiles{display:grid;gap:28px 12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:48px;text-align:center}
-.tile b{font:400 46px/1.1 var(--disp);display:block}.tile span{font-size:14px;color:var(--ink)}
+.tile b{font:400 2.75rem/1.1 var(--disp);display:block}.tile span{font-size:0.875rem;color:var(--ink)}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:left;font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
-td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
-td b{font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:0.9375rem}
+th{text-align:left;font-size:0.875rem;color:var(--mute);font-weight:500;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+tbody td:first-child{min-width:190px}td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td b{font-weight:500}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tbody tr.click{cursor:pointer}tbody tr.click:hover td{background:var(--btn)}tbody tr.click td:first-child b{border-bottom:1px solid var(--brand)}
-.pill{font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;white-space:nowrap}
+.pill{font-size:0.75rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;white-space:nowrap}
 .p-ok{color:var(--ok);background:var(--okbg)}.p-late{color:var(--warn);background:var(--warnbg)}
 .p-flag{color:var(--bad);background:var(--badbg)}.p-miss{color:var(--none);background:var(--nonebg)}
 .bar{height:3px;background:var(--line);margin-top:18px}.bar i{display:block;height:100%;background:var(--brand)}
-select,input,textarea{font:300 16px var(--body);padding:9px 2px;border:0;border-bottom:1px solid #b9bfbc;border-radius:0;background:#fff;color:var(--ink);width:100%;outline:0}
+select,input,textarea{font:400 1rem var(--body);min-height:44px;padding:9px 2px;border:0;border-bottom:1px solid var(--field);border-radius:0;background:var(--bg);color:var(--ink);width:100%;outline:0}
 select:focus,input:focus,textarea:focus{border-bottom-color:var(--ink)}
 textarea{min-height:64px;resize:vertical}
 select{background:var(--btn);border:1px solid var(--btnline);border-radius:99px;padding:9px 16px;cursor:pointer}select:hover{background:var(--btn2)}
-label{display:block;font-size:12px;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
+label{display:block;font-size:0.75rem;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
 .form{display:grid;gap:22px 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:20px}
 .wide{grid-column:1/-1}
 .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.row b{font-weight:400}
-.btn{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:14px 36px;font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+.row b{font-weight:500}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:14px 36px;font-size:0.875rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
 .btn:hover:not(:disabled){background:var(--brand)}
 .btn:disabled{opacity:.35;cursor:not-allowed}
-.msg{font-weight:400}.msg.err{color:var(--bad)}.msg.good{color:var(--ok)}
+.msg{font-weight:500}.msg.err{color:var(--bad)}.msg.good{color:var(--ok)}
 .docs{list-style:none;margin:14px 0 0;padding:0}.docs li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline}
-.docs li:last-child{border:0}.ext{font-size:10px;letter-spacing:.14em;color:var(--brand);width:34px}
-.lock{color:var(--mute);font-size:14px;margin-top:22px}
+.docs li:last-child{border:0}.ext{font-size:0.75rem;letter-spacing:.14em;color:var(--brandink);width:38px}
+.lock{color:var(--mute);font-size:0.875rem;margin-top:22px}
 dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px 24px;margin:20px 0 0}
-dt{font-size:12px;letter-spacing:.06em;color:var(--mute)}dd{margin:0;font:400 24px var(--disp)}
-@media(max-width:700px){header{padding:16px}nav{justify-content:flex-start;gap:18px}main{padding:40px 16px 64px}h1{font-size:34px}.who{text-align:left}.tile b{font-size:38px}}
+dt{font-size:0.75rem;letter-spacing:.06em;color:var(--mute)}dd{margin:0;font:400 1.375rem var(--disp)}
+@media(max-width:700px){header{padding:10px 16px 6px;gap:6px 14px}.logo{font-size:1.25rem}
+.who{order:2;margin-left:auto;display:flex;align-items:center;gap:10px;text-align:left;min-width:0}.who b{display:block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.link{margin-top:0;flex:none}
+nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:8px;padding:4px 2px 8px;scrollbar-width:thin}nav button{flex:none}
+main{padding:28px 16px 64px}h1{font-size:2.125rem}.tile b{font-size:2.125rem}.demo{font-size:.75rem;padding:5px 12px}}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px 64px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
-.ctitle{font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
-.cnote{font-size:13px;color:var(--mute);margin:14px 0 0}
+.ctitle{font-size:0.75rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.cnote{font-size:0.875rem;color:var(--mute);margin:14px 0 0}
 .mark{outline:0;transition:opacity .12s}.mark:hover,.mark:focus-visible{opacity:.72}
 .donut{display:flex;gap:36px;align-items:center;flex-wrap:wrap}.donut svg{width:190px;height:190px;flex:none}
-.dn{font:400 8.5px var(--disp);fill:var(--ink)}.dl{font:300 2.7px var(--body);fill:var(--mute);letter-spacing:.06em}
+.dn{font:400 8.5px var(--disp);fill:var(--ink)}.dl{font:400 2.7px var(--body);fill:var(--mute);letter-spacing:.06em}
 .legend{list-style:none;margin:0;padding:0;flex:1;min-width:170px}
-.legend li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.legend li:last-child{border:0}
+.legend li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:0.9375rem}.legend li:last-child{border:0}
 .legend i{width:12px;height:12px;border-radius:3px;flex:none}.legend span{flex:1}.legend b{font-weight:500;font-variant-numeric:tabular-nums}
 .trend{width:100%;height:auto;display:block;overflow:visible}
-.gl{stroke:var(--line);stroke-width:1}.ax{font:300 12px var(--body);fill:var(--mute)}.ax.sel{fill:var(--ink);font-weight:500}
+.gl{stroke:var(--line);stroke-width:1}.ax{font:400 12px var(--body);fill:var(--mute)}.ax.sel{fill:var(--ink);font-weight:500}
 .ln{fill:none;stroke:var(--brand);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.wash{fill:var(--brand);opacity:.1}
-.dot{fill:var(--brand);stroke:#fff;stroke-width:2}.dot.sel{fill:var(--ink)}
+.dot{fill:var(--brand);stroke:var(--bg);stroke-width:2}.dot.sel{fill:var(--ink)}
 .end{font:500 14px var(--body);fill:var(--ink)}
 .hit{fill:transparent;cursor:pointer;outline:0}.hit:hover,.hit:focus-visible{fill:rgba(100,123,110,.07)}
-.rb{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:14px 16px;align-items:center;font-size:15px}
+.rb{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:14px 16px;align-items:center;font-size:0.9375rem}
 .rn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt{display:flex;align-items:center;gap:10px;min-width:0}
 .bt>i{display:block;height:12px;min-width:2px;background:var(--brand);border-radius:0 4px 4px 0;flex:none;max-width:calc(100% - 64px)}
-.bt>span{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bt>span{font-size:0.875rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .track{flex:1;height:8px;border-radius:99px;background:var(--brand2);overflow:hidden}.track i{display:block;height:100%;background:var(--brand);border-radius:99px}
-#tip{position:fixed;display:none;z-index:9;pointer-events:none;background:var(--ink);color:#fff;font:400 13px var(--body);padding:7px 12px;border-radius:8px;max-width:280px}
+#tip{position:fixed;display:none;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font:400 .875rem var(--body);padding:7px 12px;border-radius:10px;max-width:280px}
 [hidden]{display:none!important}
-.sbtn{border:1px solid var(--btnline);background:var(--btn);border-radius:99px;padding:6px 14px;font-size:12px;letter-spacing:.06em;white-space:nowrap}.sbtn:hover{background:var(--btn2)}
+.sbtn{border:1px solid var(--btnline);background:var(--btn);border-radius:99px;min-height:44px;padding:6px 16px;font-size:0.875rem;letter-spacing:.06em;white-space:nowrap}.sbtn:hover{background:var(--btn2)}
 .sec{margin-top:56px;justify-content:space-between}
 .card.tight{margin-top:14px;padding-top:8px}
-.streak{font-size:12px;color:var(--bad);margin-top:7px;white-space:nowrap}
+.streak{font-size:0.75rem;color:var(--bad);margin-top:7px;white-space:nowrap}
 td.act{text-align:right;white-space:nowrap;padding-right:0}
-.calc dd{font:400 17px/1.45 var(--body)}
+.calc dd{font:400 1.0625rem/1.45 var(--body)}
 .docs li{padding:0}
-.doc{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:11px 10px;border-radius:10px}.doc:hover{background:var(--btn)}
-.filebtn{display:inline-block;border:1px solid var(--btnline);background:var(--btn);border-radius:99px;padding:9px 18px;font-size:13px;letter-spacing:.06em;color:var(--ink);cursor:pointer;margin:0}.filebtn:hover{background:var(--btn2)}
+.doc{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;border:0;background:none;min-height:44px;padding:11px 10px;border-radius:10px}.doc:hover{background:var(--btn)}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--btnline);background:var(--btn);border-radius:99px;padding:9px 18px;font-size:0.875rem;letter-spacing:.06em;color:var(--ink);cursor:pointer;margin:0}.filebtn:hover{background:var(--btn2)}
 .vh{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0}
 .thumb{max-width:180px;max-height:120px;border-radius:10px;border:1px solid var(--line)}
-.photo{max-width:100%;max-height:320px;border-radius:12px;margin-top:18px;display:block}
-#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font:400 14px var(--body);padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;width:max-content;max-width:min(92vw,620px);text-align:center}
+.photo{max-width:100%;max-height:320px;border-radius:10px;margin-top:18px;display:block}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font:400 .875rem var(--body);padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10;width:max-content;max-width:min(92vw,620px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.badge{display:inline-block;margin-left:8px;background:var(--bad);color:#fff;border-radius:99px;font-size:11px;line-height:1;padding:3px 7px;letter-spacing:0}
-.inrow{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.inrow:last-child{border:0}.inrow b{font-weight:500}.inrow .grow{flex:1;color:var(--mute);min-width:140px}
-.sbtn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.sbtn.dark:hover{background:var(--brand);border-color:var(--brand)}
-.next{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:var(--btn);border-radius:16px;padding:14px 20px;margin-bottom:44px;font-size:15px}.next b{font-weight:500}.next .grow{flex:1;min-width:180px;color:var(--mute)}
-a.btn,a.sbtn{text-decoration:none;display:inline-block}
-.mlink{font:400 13px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);word-break:break-all}
-.p-info{color:#3f5f66;background:#dfeaeb}
+.badge{display:inline-block;margin-left:8px;background:var(--bad);color:var(--bg);border-radius:99px;font-size:0.75rem;line-height:1;padding:3px 7px;letter-spacing:0}
+.inrow{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);font-size:0.9375rem}.inrow:last-child{border:0}.inrow b{font-weight:500}.inrow .grow{flex:1;color:var(--mute);min-width:140px}
+.sbtn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}.sbtn.dark:hover{background:var(--brand);border-color:var(--brand)}
+.next{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:var(--btn);border-radius:16px;padding:10px 20px;margin:28px 0 0;font-size:0.9375rem}.next b{font-weight:500}.next .grow{flex:1;min-width:180px;color:var(--mute)}
+a.btn,a.sbtn{text-decoration:none;display:inline-flex;align-items:center}
+.mlink{font:400 .875rem ui-monospace,Menlo,Consolas,monospace;color:var(--mute);word-break:break-all}
+.p-info{color:var(--info);background:var(--infobg)}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:36px}
-.flow>div{background:var(--btn);border-radius:16px;padding:16px 18px 18px;font-size:14px;line-height:1.45;color:var(--mute)}
-.flow b{display:block;font:400 22px/1.25 var(--disp);color:var(--ink);margin-bottom:6px}
+.flow>div{background:var(--btn);border-radius:16px;padding:16px 18px 18px;font-size:0.875rem;line-height:1.45;color:var(--mute)}
+.flow b{display:block;font:400 1.375rem/1.25 var(--disp);color:var(--ink);margin-bottom:6px}
 .tl{list-style:none;margin:18px 0 0;padding:0}
-.tl li{position:relative;padding:0 0 14px 24px;font-size:15px}
+.tl li{position:relative;padding:0 0 14px 24px;font-size:0.9375rem}
 .tl li::before{content:'';position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--brand)}
-.tl li::after{content:'';position:absolute;left:4px;top:21px;bottom:-6px;width:1px;background:#a9b3ae}
+.tl li::after{content:'';position:absolute;left:4px;top:21px;bottom:-6px;width:1px;background:var(--field2)}
 .tl li:last-child{padding-bottom:0}.tl li:last-child::after{display:none}
-.tl small{display:inline-block;margin-left:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
-.tl small.d{color:var(--mute);letter-spacing:.04em;text-transform:none;font-size:13px}
-.rid{font-size:12px;letter-spacing:.06em;color:var(--mute);margin-top:2px}
+.tl small{display:inline-block;margin-left:10px;font-size:0.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brandink)}
+.tl small.d{color:var(--mute);letter-spacing:.06em;text-transform:none;font-size:0.875rem}
+.rid{font-size:0.75rem;letter-spacing:.06em;color:var(--mute);margin-top:2px}
 .bt.w>i{max-width:calc(100% - 104px)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,tr.click:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,tr.click:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ctitle{font-family:var(--body)}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;padding:0;margin:0;accent-color:var(--ink);cursor:pointer}
+label.check{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink);font-size:1rem;letter-spacing:0;margin:0;cursor:pointer}
+[aria-invalid=true]{border-bottom:2px solid var(--bad)!important}select[aria-invalid=true]{border:2px solid var(--bad)!important}input[type=checkbox][aria-invalid=true]{outline:2px solid var(--bad);outline-offset:2px;border:0!important}
+.ferr{color:var(--bad);font-size:.875rem;font-weight:500;margin:6px 0 0}
+.hint{color:var(--mute);font-size:.875rem;margin:10px 0 0}
+.vh:focus-visible+.filebtn{outline:2px solid var(--ink);outline-offset:2px}
+.rowbtn{font:inherit;font-weight:500;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px}
+.acct.lead{padding:28px 28px 26px}.acct.lead b{font:400 1.375rem/1.25 var(--disp);margin-bottom:6px}.acct.lead small{font-size:.875rem;letter-spacing:.02em}
+.acct.go{background:var(--ink);border-color:var(--ink);color:var(--bg)}.acct.go .tag,.acct.go small,.acct.go:hover small{color:var(--bg)}
+.acct.go:hover{background:var(--brandink);border-color:var(--brandink)}
+.acct.alt{background:var(--bg);border-color:var(--ink)}.acct.alt:hover{background:var(--btn)}
+.count{color:var(--mute);font-size:.875rem;margin-right:auto;margin-left:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -306,23 +329,24 @@ function upMeta(kind){return kind==='u'?{text:UTEXT,day:10,store:UREP,mine:'urep
 function calcList(kind,track,name,m){return `<dl class="calc">${upCalc(kind,track,name,m).map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`}
 function upReport(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p.unit:p.region,r=M.store[p.track+'|'+name+'|'+S.month],st=status(r);
  return `<div class="sheet"><h1>${kind==='u'?(p.track==='US'?'State':'Country'):'Regional'} report</h1><p class="sub">${esc(name)} · due Day ${M.day} of the following month · goes to ${M.to}</p>
- <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${st[1]}">${st[0]}</span></div>
+ <div class="card"><div class="row"><label for="month" style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${st[1]}">${st[0]}</span></div>
  ${r?sentLine(r,recipientFor(p)):''}</div>
- <div class="card"><h3>Calculated from the reports below you</h3><p class="sub">These figures are added up automatically, so nothing is retyped.</p>${calcList(kind,p.track,name,S.month)}</div>
- <div class="card"><h3>Your assessment</h3><div class="form">${M.text.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}" maxlength="2000">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
- <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="verified" style="width:auto"> I reviewed every report this summary is built from</label>
+ <div class="card"><h2>Calculated from the reports below you</h2><p class="sub">These figures are added up automatically, so nothing is retyped.</p>${calcList(kind,p.track,name,S.month)}</div>
+ <div class="card"><h2>Your assessment</h2><div class="form">${M.text.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}" maxlength="2000" aria-required="true">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div><p class="hint">Every field is required. Write "None" where it does not apply.</p></div>
+ <div class="card"><label class="check"><input type="checkbox" id="verified"> I reviewed every report this summary is built from</label>
  <div class="row" style="margin-top:12px"><button class="btn" data-act="submitUp">Submit report</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div></div></div>`}
 function submitUp(){const p=S.me,kind=upKind(p),M=upMeta(kind),name=kind==='u'?p.unit:p.region,key=p.track+'|'+name+'|'+S.month,item={},keep={};
  if(!kind)return;
  for(const [k]of M.text)keep[k]=$('#'+k).value;
- const fail=t=>{S.msg=['err',t];render();for(const k in keep)$('#'+k).value=keep[k]};
- for(const [k,l]of M.text){const v=keep[k].trim();if(!v)return fail('"'+l+'" is required. Write "None" if it does not apply.');item[k]=v.slice(0,2000)}
- if(!$('#verified').checked)return fail('Tick the review box before submitting.');
+ const ok=$('#verified').checked,errs=[];
+ for(const [k]of M.text){const v=keep[k].trim();if(!v)errs.push([k,'Write a line here, or "None" if it does not apply.']);else item[k]=v.slice(0,2000)}
+ if(!ok)errs.push(['verified','Tick this box before submitting.']);
+ if(errs.length){setErrs(errs);render();for(const k in keep)$('#'+k).value=keep[k];$('#verified').checked=ok;return}
  const prev=M.store[key],now=new Date();item.submittedBy=p.name;item.submittedAt=prev?prev.submittedAt:now;item.daysLate=prev?prev.daysLate:lateDays(S.month,now,M.day);
  M.store[key]=item;MINE[M.mine][key]=item;persist();
  S.msg=['good',(item.daysLate?('Submitted, '+item.daysLate+' day(s) after the Day '+M.day+' deadline.'):'Submitted on time.')+' Sent to the '+recipientFor(p)+'.'];render()}
 function upTables(p){const m=S.month,national=p.level==='regional'&&!p.region,top=p.level==='csuite'||(p.level==='executive'&&p.department==='chapter_management');
- const tbl=(title,kind,list)=>!list.length?'':`<div class="row sec"><div class="ctitle" style="margin:0">${title}</div></div><div class="card scroll tight"><table><thead><tr><th>${kind==='u'?'State / Country':'Region'}</th><th>${kind==='u'?'Region':'Track'}</th><th>Report</th><th>Summary</th><th>${kind==='u'?'Support needed':'Decisions needed'}</th><th></th></tr></thead><tbody>
+ const tbl=(title,kind,list)=>!list.length?'':`<div class="row sec"><h2 class="ctitle" style="margin:0">${title}</h2></div><div class="card scroll tight"><table><thead><tr><th>${kind==='u'?'State / Country':'Region'}</th><th>${kind==='u'?'Region':'Track'}</th><th>Report</th><th>Summary</th><th>${kind==='u'?'Support needed':'Decisions needed'}</th><th></th></tr></thead><tbody>
  ${list.map(x=>{const name=kind==='u'?x.unit:x.region,key=x.track+'|'+name+'|'+m,r=(kind==='u'?UREP:RREP)[key],st=status(r),rk=kind+'|'+key,need=r?(kind==='u'?r.support:r.decisions):'';
   return `<tr class="${r?'click':''}" ${r?`tabindex="0" data-act="openUp" data-arg="${esc(rk)}"`:''}><td><b>${esc(name)}</b></td><td>${esc(kind==='u'?x.region:(x.track==='US'?'U.S.':'International'))}</td><td><span class="pill ${st[1]}">${st[0]}</span></td><td>${r?esc(r.summary):''}</td><td>${need&&need!=='None'?esc(need):''}</td><td class="act">${r?'':remindCell(rk,name)}</td></tr>`}).join('')}
  </tbody></table></div>`;
@@ -330,7 +354,7 @@ function upTables(p){const m=S.month,national=p.level==='regional'&&!p.region,to
  if(national||top)out+=tbl('Regional reports (due Day 15)','r',REGIONS.filter(g=>top||g.track===p.track));
  if(p.level==='regional'||top)out+=tbl('State and country reports (due Day 10)','u',UNITS.filter(u=>top||(u.track===p.track&&(!p.region||u.region===p.region))));
  let det='';if(S.openUp){const [kind,track,name,mm]=S.openUp.split('|'),r=(kind==='u'?UREP:RREP)[track+'|'+name+'|'+mm];
-  if(r&&mm===m&&canSeeUp(p,kind,track,name))det=`<div class="sheet"><div class="card"><h3>${esc(name)}: ${kind==='u'?'state / country':'regional'} report</h3><p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}</p>${calcList(kind,track,name,mm)}${(kind==='u'?UTEXT:RTEXT).map(([k,l])=>`<p><span class="lock">${l}</span><br>${esc(r[k])}</p>`).join('')}</div></div>`}
+  if(r&&mm===m&&canSeeUp(p,kind,track,name))det=`<div class="sheet"><div class="card"><h2>${esc(name)}: ${kind==='u'?'state / country':'regional'} report</h2><p class="sub">Submitted by ${esc(r.submittedBy)} on ${r.submittedAt.toLocaleDateString('en-US')}</p>${calcList(kind,track,name,mm)}${(kind==='u'?UTEXT:RTEXT).map(([k,l])=>`<p><span class="lock">${l}</span><br>${esc(r[k])}</p>`).join('')}</div></div>`}
  return out+`<div id="detailUp">${det}</div>`}
 
 // ---------- the same access rule the real site would enforce on the server ----------
@@ -361,11 +385,11 @@ function pages(p){const a=[];
  a.push(['hubs','Resources']);
  if(p.level==='csuite')a.push(['people','People & roles']);
  if(csr(p)==='coo')a.sort((x,y)=>(y[0]==='dept')-(x[0]==='dept'));return a}
-function go(v){S.view=v;S.app=null;S.open=null;S.msg=null;S.editMeet=null;S.openUp=null;S.photo=null;render();window.scrollTo(0,0)}
+function go(v){S.view=v;S.app=null;S.open=null;S.msg=null;S.editMeet=null;S.openUp=null;S.photo=null;S.photoName='';S.photoGone=false;S.photoErr='';S.allRows=false;render();window.scrollTo(0,0)}
 function login(id){const a=ACCOUNTS.find(a=>a.id===id);if(!a)return;S.pick=null;S.af='open';S.me=a;go(pages(a)[0][0])}
 function logout(){S.me=null;render()}
 
-function render(){
+function render0(){
  if(!S.me&&S.pick==='csuite'){$('#app').innerHTML=`<main><span class="tag">C-Suite</span><h1>Which role?</h1>
  <p class="sub">All four see every chapter and report. What differs is what each one runs.</p>
  <div class="grid">${[['ceo','Co-CEO','Everything, including all four departments'],['coo','Chief Operating Officer','Day-to-day operations and the four departments'],['cso','Chief Strategy Officer','Chapter network growth; receives regional reports; hosts the Executive Leadership Council'],['cos','Chief of Staff','Deadlines, escalations and compliance; receives regional reports']].map(d=>`<button class="acct" data-act="login" data-arg="${d[0]}"><span class="tag">C-Suite</span><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
@@ -375,45 +399,104 @@ function render(){
  <div class="grid">${[['cm','Chapter Management','Sees every chapter and every report'],['fr','Fundraising','Funds raised, spent and held by chapters'],['pt','Partnerships','New partnerships and advocacy work'],['sm','Social Media','Posts and follower counts']].map(d=>`<button class="acct" data-act="login" data-arg="${d[0]}"><span class="tag">Department</span><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
  <p style="margin-top:28px"><button class="sbtn" data-act="pickBack">Back</button></p></main>`;return}
  if(!S.me&&S.pick==='apply'){$('#app').innerHTML=applyPage();return}
- if(!S.me){$('#app').innerHTML=`<main><span class="tag">Leadership portal</span><h1>Sign in</h1>
- <p class="sub">On the real site this screen is a normal email sign-in. In this demo, pick an account to see what that person would see.</p>
- <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':a.id==='ceo'?'pickCsuite':'login'}" data-arg="${a.id}"><span class="tag">${esc(a.tag)}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div>
- <div class="card"><span class="tag">Public website · no account needed</span><h3>Start-a-chapter form</h3><p class="sub">The join form on the foundation's website. Send one in and watch it land in the pending list and reach the director who interviews for that state or country.</p><p style="margin-top:20px"><button class="btn" data-act="pickApply">Open the form</button></p></div></main>`;return}
+ if(!S.me){$('#app').innerHTML=`<main><span class="tag">Leadership portal · demo</span><h1>See the portal as any leader</h1>
+ <p class="sub">One sign-in for every level of the foundation. Each person sees only their own chapters, reports and applications, in place of the shared spreadsheets.</p>
+ <div class="start"><button class="acct lead go" data-act="pickCsuite" data-arg="ceo"><span class="tag">Start here</span><b>The C-Suite view</b><small>Every chapter, report and application</small></button>
+ <button class="acct lead alt" data-act="pickApply"><span class="tag">Public website · no account needed</span><b>Send a chapter application</b><small>Watch it reach the right regional director</small></button></div>
+ <h2 class="ctitle" style="margin:48px 0 0">Or sign in as another level</h2>
+ <div class="grid" style="margin-top:16px">${ACCOUNTS.filter(a=>a.id!=='ceo'&&(a.added||FRONT.includes(a.id))).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':'login'}" data-arg="${a.id}"><span class="tag">${esc(a.tag)}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div>
+ <p class="lock">On the real site this screen is a normal email sign-in.</p></main>`;return}
  const p=S.me,pg=pages(p);if(!pg.some(x=>x[0]===S.view))S.view=pg[0][0];
  const body={hubs,report,dash,people,up:upReport,meet:meetings,dept,apps,dir:directory}[S.view]();
  $('#app').innerHTML=`<header><div class="logo">perception foundation.</div>
- <nav>${pg.map(x=>`<button class="${x[0]===S.view?'on':''}" data-act="go" data-arg="${x[0]}">${x[1]}${navCount(p,x[0])?`<span class="badge">${navCount(p,x[0])}</span>`:''}</button>`).join('')}</nav>
- <div class="who"><b>${esc(p.name)}</b><button class="link" data-act="logout">Switch account</button></div></header><main>${nextBar(p)}${body}</main>`}
+ <nav aria-label="Portal sections">${pg.map(x=>`<button class="${x[0]===S.view?'on':''}" ${x[0]===S.view?'aria-current="page"':''} data-act="go" data-arg="${x[0]}">${x[1]}${navCount(p,x[0])?`<span class="badge">${navCount(p,x[0])}</span>`:''}</button>`).join('')}</nav>
+ <div class="who"><b>${esc(p.name)}</b><button class="link" data-act="logout">Switch account</button></div></header><main>${withBar(nextBar(p),body)}</main>`}
+
+// ---------- keyboard focus, page titles and field errors ----------
+// Every action redraws the page. Without this, focus would fall back to the top of the
+// page after each click, and a screen reader would get no sign that anything changed.
+let lastView=null,lastDetail='';
+const SM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex="0"]';
+function viewKey(){return[S.me?S.me.id:'',S.pick||'',S.me?S.view||'':'',S.done||''].join('|')}
+function detailKey(){return[S.open||'',S.openUp||'',S.app||''].join('|')}
+function focusKey(){const el=document.activeElement,app=$('#app');if(!el||el===document.body||!app||!app.contains(el))return null;
+ const h=el.closest('[data-act]'),i=[...app.querySelectorAll(FOCUSABLE)].indexOf(el);
+ return{id:el.id||'',act:h?h.dataset.act:'',arg:h?h.dataset.arg:null,i}}
+function refind(k){const app=$('#app');let el=k.id?document.getElementById(k.id):null;
+ if(!el&&k.act){const q='[data-act="'+CSS.escape(k.act)+'"]'+(k.arg!=null?'[data-arg="'+CSS.escape(k.arg)+'"]':'');el=app.querySelector(q);if(el&&el.tagName==='TR')el=el.querySelector('.rowbtn')||el}
+ if(!el&&k.i>=0){const all=[...app.querySelectorAll(FOCUSABLE)];el=all[Math.min(k.i,all.length-1)]||null} // the control is gone: land on its neighbour
+ return el}
+function markErr(el,msg){clearErr(el,true);el.setAttribute('aria-invalid','true');const p=document.createElement('p');p.className='ferr';p.id='err-'+el.id;p.textContent=msg;
+ (el.type==='checkbox'?(el.closest('label')||el):el).insertAdjacentElement('afterend',p);el.setAttribute('aria-describedby',p.id)}
+function clearErr(el,keep){el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');const p=document.getElementById('err-'+el.id);if(p)p.remove();
+ if(!keep&&S.errs){delete S.errs[el.id];if(!Object.keys(S.errs).length){S.errs=null;if(S.msg&&S.msg[0]==='err'){S.msg=null;document.querySelectorAll('.msg.err').forEach(m=>{m.textContent='';m.className='msg'})}}}}
+// list: [[field id, what to do], ...]. Every problem is shown under its own field.
+function setErrs(list){S.errs={};list.forEach(e=>{if(!(e[0] in S.errs))S.errs[e[0]]=e[1]});S.focusErr=true;const n=Object.keys(S.errs).length;
+ S.msg=['err',n===1?'1 field needs fixing. It is marked above.':n+' fields need fixing. They are marked above.']}
+function enhance(){const app=$('#app');
+ app.querySelectorAll('[data-tip]').forEach(el=>{el.setAttribute('aria-label',el.getAttribute('data-tip'));el.setAttribute('role',el.hasAttribute('data-act')?'button':'img')});
+ app.querySelectorAll('svg[role="img"]').forEach(v=>{if(v.querySelector('[tabindex]'))v.setAttribute('role','group')});
+ // A row that opens a report gets a real button, so it is announced and reachable as one.
+ app.querySelectorAll('tr.click').forEach(tr=>{const b=tr.querySelector('td b');if(!b)return;tr.removeAttribute('tabindex');const btn=document.createElement('button');btn.className='rowbtn';btn.type='button';btn.textContent=b.textContent;b.textContent='';b.appendChild(btn)});
+ app.querySelectorAll('.msg.err').forEach(m=>m.setAttribute('role','alert'));
+ if(S.errs)for(const id in S.errs){const el=document.getElementById(id);if(el)markErr(el,S.errs[id])}
+ const nav=app.querySelector('nav'),on=nav&&nav.querySelector('.on');if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=on.offsetLeft-nav.offsetLeft-16}
+function render(){const fk=focusKey();
+ if(!S.msg||S.msg[0]!=='err')S.errs=null;
+ render0();enhance();
+ const vk=viewKey(),dk=detailKey(),h1=document.querySelector('#app h1');
+ document.title=(h1?h1.textContent.trim()+' · ':'')+'Perception Portal Demo';
+ let t=null,scroll=false;
+ if(S.focusErr){S.focusErr=false;t=document.querySelector('#app [aria-invalid="true"]');scroll=true}
+ else if(lastView!==null&&vk!==lastView)t=h1;
+ else if(dk!==lastDetail&&dk.replace(/\|/g,''))t=document.querySelector('#detail h2,#detailUp h2,#appDetail h2');
+ if(!t&&fk)t=refind(fk);
+ lastView=vk;lastDetail=dk;
+ if(t){if(!t.matches(FOCUSABLE))t.tabIndex=-1;t.focus({preventScroll:!scroll});if(scroll&&t.scrollIntoView)t.scrollIntoView({block:'center',behavior:SM()})}}
+// Check a number or an email as soon as the person leaves the field, and clear the mark once it is right.
+document.addEventListener('focusout',function(e){const el=e.target;if(!el||!el.matches||!el.matches('#app input'))return;const v=el.value.trim();
+ if(el.type==='number'){const x=Number(v),bad=el.validity.badInput||(v!==''&&(!Number.isFinite(x)||x<0));if(bad)markErr(el,'Enter a number, 0 or more.');else if(v!==''&&el.getAttribute('aria-invalid'))clearErr(el)}
+ else if(el.type==='email'&&v){if(!EMAIL.test(v))markErr(el,'Enter an email address like name@example.org.');else if(el.getAttribute('aria-invalid'))clearErr(el)}});
+document.addEventListener('input',function(e){const el=e.target;if(!el||!el.getAttribute||!el.getAttribute('aria-invalid')||el.type==='number'||el.type==='email')return;
+ if(el.type==='checkbox'?el.checked:el.value.trim())clearErr(el)});
+document.addEventListener('change',function(e){const el=e.target;if(el&&el.getAttribute&&el.getAttribute('aria-invalid')&&(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='date')&&(el.type==='checkbox'?el.checked:el.value))clearErr(el)});
 
 function hubs(){const p=S.me,mine=HUBS.filter(h=>h.ok(p)),hidden=HUBS.length-mine.length;
  return `<h1>Resources</h1><p class="sub">Each hub opens only for the levels allowed to see it.</p>
- ${mine.map(h=>`<div class="card"><h3>${h.t}</h3><p class="sub">${h.who}</p><ul class="docs">${h.docs.map(d=>`<li><button class="doc" data-act="doc" data-arg="${esc(d[1])}"><span class="ext">${d[0]}</span>${esc(d[1])}</button></li>`).join('')}</ul></div>`).join('')}
+ ${mine.map(h=>`<div class="card"><h2>${h.t}</h2><p class="sub">${h.who}</p><ul class="docs">${h.docs.map(d=>`<li><button class="doc" data-act="doc" data-arg="${esc(d[1])}"><span class="ext">${d[0]}</span>${esc(d[1])}</button></li>`).join('')}</ul></div>`).join('')}
  ${hidden?`<p class="lock">${hidden} other hub${hidden>1?'s exist':' exists'} for other levels. This account cannot see ${hidden>1?'them':'it'}, and the real site would not even list ${hidden>1?'them':'it'}.</p>`:''}`}
 
-function monthSel(){return `<select style="width:auto" data-act="month">${MONTHS.map(m=>`<option value="${m.v}" ${m.v===S.month?'selected':''}>${m.l}</option>`).join('')}</select>`}
+function monthSel(){return `<select id="month" style="width:auto" data-act="month">${MONTHS.map(m=>`<option value="${m.v}" ${m.v===S.month?'selected':''}>${m.l}</option>`).join('')}</select>`}
 
 function report(){const p=S.me,c=CH.find(x=>x.id===p.chapterId),r=REP[c.id+'|'+S.month],pres=p.position==='President';
- const f=([k,l])=>`<div><label for="${k}">${l}</label><input id="${k}" type="number" min="0" max="10000000" value="${r?esc(r[k]):''}"></div>`;
- return `<div class="sheet"><h1>Monthly Chapter Impact Report</h1><p class="sub">${esc(c.title)} · ${esc(c.unit)} · goes to the State President</p>
- <div class="card"><div class="row"><label style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${status(r)[1]}">${status(r)[0]}</span></div>
+ const f=([k,l])=>`<div><label for="${k}">${l}</label><input id="${k}" type="number" inputmode="decimal" min="0" max="10000000" aria-required="true" value="${r?esc(r[k]):''}"></div>`;
+ return `<div class="sheet"><h1>Monthly chapter impact report</h1><p class="sub">${esc(c.title)} · ${esc(c.unit)} · goes to the State President</p>
+ <p class="hint">Every field is required. Enter 0 where there is nothing to report.</p>
+ <div class="card"><div class="row"><label for="month" style="margin:0">Reporting month</label>${monthSel()}<span class="pill ${status(r)[1]}">${status(r)[0]}</span></div>
  ${r?sentLine(r,recipientFor(p)):''}</div>
- ${SECTIONS.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="form">${s[1].map(f).join('')}</div></div>`).join('')}
- <div class="card"><h3>Photo or documentation</h3><p class="sub">At least one photo from an event or meeting is expected each month.</p><div class="row" style="margin-top:16px"><label class="filebtn" for="photo">Choose a photo</label><input id="photo" type="file" accept="image/*" data-act="photo" class="vh"><img id="photoPrev" class="thumb" alt="Chosen photo" ${(S.photo||(r&&r.photo))?`src="${S.photo||r.photo}"`:'hidden'}></div></div>
- <div class="card"><h3>Narrative & support</h3><div class="form">${TEXT.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}" maxlength="2000">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
- <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="verified" style="width:auto"> All data was verified by the responsible officer</label>
+ ${SECTIONS.map(s=>`<div class="card"><h2>${s[0]}</h2><div class="form">${s[1].map(f).join('')}</div></div>`).join('')}
+ <div class="card"><h2>Photo or documentation</h2><p class="sub">At least one photo from an event or meeting is expected each month.</p><div class="row" style="margin-top:16px"><input id="photo" type="file" accept="image/*" data-act="photo" class="vh" aria-describedby="photoMsg"><label class="filebtn" for="photo" id="photoLbl">${hasPhoto(r)?'Replace photo':'Choose a photo'}</label><img id="photoPrev" class="thumb" alt="Chosen photo" ${hasPhoto(r)?`src="${S.photo||r.photo}"`:'hidden'}><span id="photoName" class="lock" style="margin:0">${esc(S.photoName||'')}</span><button class="sbtn" id="photoRm" data-act="photoRm" ${hasPhoto(r)?'':'hidden'}>Remove photo</button></div>
+ <p id="photoMsg" class="ferr" role="alert" ${S.photoErr?'':'hidden'}>${esc(S.photoErr||'')}</p></div>
+ <div class="card"><h2>Narrative & support</h2><div class="form">${TEXT.map(([k,l])=>`<div class="wide"><label for="${k}">${l}</label><textarea id="${k}" maxlength="2000" aria-required="true">${esc(r?r[k]:'')}</textarea></div>`).join('')}</div></div>
+ <div class="card"><label class="check"><input type="checkbox" id="verified"> All data was verified by the responsible officer</label>
  <div class="row" style="margin-top:12px"><button class="btn" data-act="submit" ${pres?'':'disabled'}>Submit report</button>
  <span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):(pres?'':'Only the Chapter President can submit the final report.')}</span></div></div></div>`}
 
+function hasPhoto(r){return !!(S.photo||(r&&r.photo&&!S.photoGone))}
 function submitReport(){const p=S.me,item={},keep={};if(!p||p.level!=='local'||p.position!=='President')return;
  for(const [k]of NUM)keep[k]=$('#'+k).value;for(const [k]of TEXT)keep[k]=$('#'+k).value;
- const fail=t=>{S.msg=['err',t];render();for(const k in keep)$('#'+k).value=keep[k]};
- for(const [k,l]of NUM){const v=$('#'+k).value.trim(),x=Number(v);if(v===''||!Number.isFinite(x)||x<0)return fail('"'+l+'" needs a number, 0 or more.');if(x>10000000)return fail('"'+l+'" looks too large. Check the figure.');if(!/\$/.test(l)&&!Number.isInteger(x))return fail('"'+l+'" needs a whole number.');item[k]=x}
- if(item.activeMembers>item.totalMembers)return fail('Active members cannot be more than total members on the roster.');
- for(const [k,l]of TEXT){const v=$('#'+k).value.trim();if(!v)return fail('"'+l.split(' (')[0]+'" is required.');item[k]=v.slice(0,2000)}
- if(!$('#verified').checked)return fail('Tick the verification box before submitting.');
+ const ok=$('#verified').checked,errs=[];
+ for(const [k,l]of NUM){const v=keep[k].trim(),x=Number(v);let e='';
+  if(v===''||!Number.isFinite(x)||x<0)e='Enter a number, 0 or more.';else if(x>10000000)e='That looks too large. Check the figure.';else if(!/\$/.test(l)&&!Number.isInteger(x))e='Enter a whole number.';
+  if(e)errs.push([k,e]);else item[k]=x}
+ if(item.activeMembers>item.totalMembers)errs.push(['activeMembers','This cannot be more than the total members on the roster.']);
+ for(const [k]of TEXT){const v=keep[k].trim();if(!v)errs.push([k,'Write a line here, or "None" if it does not apply.']);else item[k]=v.slice(0,2000)}
+ if(!ok)errs.push(['verified','Tick this box before submitting.']);
+ if(errs.length){setErrs(errs);render();for(const k in keep)$('#'+k).value=keep[k];$('#verified').checked=ok;return}
  const key=p.chapterId+'|'+S.month,prev=REP[key],now=new Date();
  item.submittedBy=p.name;item.submittedAt=prev?prev.submittedAt:now;item.daysLate=prev?prev.daysLate:lateDays(S.month,now);
- item.photo=S.photo||(prev&&prev.photo)||null;S.photo=null;
+ item.photo=S.photo||(!S.photoGone&&prev&&prev.photo)||null;S.photo=null;S.photoName='';S.photoGone=false;S.photoErr='';
  REP[key]=item;saveMine(key,item);
  S.msg=['good',(item.daysLate?('Submitted, '+item.daysLate+' day(s) after the Day 5 deadline.'):'Submitted on time.')+' Sent to the '+recipientFor(p)+'.'];render()}
 
@@ -424,28 +507,30 @@ function dashData(m){const p=S.me,rows=CH.filter(c=>inScope(c,p)).map(c=>({c,r:R
 
 function dash(){const p=S.me,d=dashData(S.month),n=x=>x==null?'':Number(x).toLocaleString('en-US');
  const open=S.open&&d.rows.find(x=>x.c.id===S.open);
+ const rank=x=>['Missing','Flagged late','Late','On time'].indexOf(status(x.r)[0]),need=d.rows.filter(x=>rank(x)<3).sort((a,b)=>rank(a)-rank(b)),fine=d.rows.length-need.length;
+ const showAll=S.allRows||!need.length||!fine,list=showAll?need.concat(d.rows.filter(x=>rank(x)===3)):need;
  return `<h1>Reports dashboard</h1><p class="sub">Showing ${esc(scopeLabel(p))}. Chapters outside your scope never reach this page.</p>
  ${inboxCard(p)}${p.level==='state_country'?welcomeCard(p):''}
- <div class="card"><div class="row"><label style="margin:0">Month</label>${monthSel()}<b>${d.sub} of ${d.rows.length} chapters have reported</b></div>
+ <div class="card"><div class="row"><label for="month" style="margin:0">Month</label>${monthSel()}<b>${d.sub} of ${d.rows.length} chapters have reported</b></div>
  <div class="bar"><i style="width:${d.rows.length?100*d.sub/d.rows.length:0}%"></i></div>${freshNote(p)}</div>
  <div class="tiles"><div class="tile"><b>${n(d.t.totalMembers)}</b><span>Members</span></div><div class="tile"><b>${n(d.t.eventsHeld)}</b><span>Events held</span></div>
  <div class="tile"><b>${n(d.t.kitsDistributed)}</b><span>Sensory kits distributed</span></div><div class="tile"><b>${n(d.t.volunteerHours)}</b><span>Volunteer hours</span></div>
  <div class="tile"><b>$${n(d.t.fundsRaised)}</b><span>Funds raised</span></div></div>
  ${charts(d)}
- <div class="row sec"><div class="ctitle" style="margin:0">Chapter reports (due Day 5)</div>${d.rows.some(x=>!x.r&&!MINE.remind['c|'+x.c.id+'|'+S.month])?'<button class="sbtn" data-act="remindAll">Remind all missing</button>':''}</div>
+ <div class="row sec"><h2 class="ctitle" style="margin:0">Chapter reports (due Day 5)</h2><span class="count">${need.length?need.length+' need attention · ':''}${fine} on time</span>${need.length&&fine?`<button class="sbtn" data-act="rowsToggle">${showAll?'Show only those needing attention':'Show all '+d.rows.length+' chapters'}</button>`:''}${d.rows.some(x=>!x.r&&!MINE.remind['c|'+x.c.id+'|'+S.month])?'<button class="sbtn" data-act="remindAll">Remind all missing</button>':''}</div>
  <div class="card scroll tight"><table><thead><tr><th>Chapter</th><th>State / Country</th><th>Region</th><th>Report</th><th class="n">Members</th><th class="n">Events</th><th class="n">Kits</th><th class="n">Raised</th><th>Support needed</th><th></th></tr></thead><tbody>
- ${d.rows.map(({c,r})=>{const st=status(r);return `<tr class="${r?'click':''}" ${r?`tabindex="0" data-act="open" data-arg="${c.id}"`:''}>
+ ${list.map(({c,r})=>{const st=status(r);return `<tr class="${r?'click':''}" ${r?`tabindex="0" data-act="open" data-arg="${c.id}"`:''}>
  <td><b>${esc(c.title)}</b></td><td>${esc(c.unit)}</td><td>${esc(c.region)}</td><td><span class="pill ${st[1]}">${st[0]}</span>${r?'':streakNote(c.id)}</td>
  <td class="n">${r?n(r.totalMembers):''}</td><td class="n">${r?n(r.eventsHeld):''}</td><td class="n">${r?n(r.kitsDistributed):''}</td><td class="n">${r?'$'+n(r.fundsRaised):''}</td><td>${r&&r.supportNeeded!=='None'?esc(r.supportNeeded):''}</td><td class="act">${r?'':remindCell('c|'+c.id+'|'+S.month,c.title)}</td></tr>`}).join('')}
  </tbody></table></div>
- <p class="lock">Click a chapter that has reported to read its full report.</p>
- <div id="detail">${open&&open.r?`<div class="sheet"><div class="card"><h3>${esc(open.c.title)}: full report</h3><p class="sub">Submitted by ${esc(open.r.submittedBy)} on ${open.r.submittedAt.toLocaleDateString('en-US')}</p>
+ <p class="lock">Select a chapter that has reported to read its full report.</p>
+ <div id="detail">${open&&open.r?`<div class="sheet"><div class="card"><h2>${esc(open.c.title)}: full report</h2><p class="sub">Submitted by ${esc(open.r.submittedBy)} on ${open.r.submittedAt.toLocaleDateString('en-US')}</p>
  <dl>${NUM.map(([k,l])=>`<div><dt>${l}</dt><dd>${n(open.r[k])}</dd></div>`).join('')}</dl>
  ${TEXT.map(([k,l])=>`<p><span class="lock">${l.split(' (')[0]}</span><br>${esc(open.r[k])}</p>`).join('')}${open.r.photo?`<img class="photo" src="${open.r.photo}" alt="Photo attached to the report">`:''}</div></div>`:''}</div>
  ${upTables(p)}`}
 
 // ---------- charts ----------
-const STAT=[['On time','#2e9b5f'],['Late','#e09a12'],['Flagged late','#c8423f'],['Missing','#c9cdcb']];
+const STAT=[['On time','var(--c-ok)'],['Late','var(--c-late)'],['Flagged late','var(--c-flag)'],['Missing','var(--c-miss)']];
 function grouping(p){
  if(p.level==='state_country')return['chapter',c=>c.title];
  if(p.level==='regional'&&p.region)return[p.track==='US'?'state':'country',c=>c.unit];
@@ -454,29 +539,29 @@ function charts(d){const p=S.me,n=d.rows.length;if(!n)return'';
  // 1. report status split
  const counts=STAT.map(s=>d.rows.filter(x=>status(x.r)[0]===s[0]).length);let cum=0,segs='';
  counts.forEach((c,i)=>{if(!c)return;const pct=100*c/n,len=Math.max(pct-(c<n?0.9:0),0.6);
-  segs+=`<circle class="mark" tabindex="0" data-tip="${STAT[i][0]}: ${c} of ${n} chapters (${Math.round(pct)}%)" cx="21" cy="21" r="15.915" fill="none" stroke="${STAT[i][1]}" stroke-width="5" stroke-dasharray="${len} ${100-len}" stroke-dashoffset="${125-cum}"/>`;cum+=pct});
- const donut=`<div class="chart"><div class="ctitle">Report status</div><div class="donut"><svg viewBox="0 0 42 42" role="img" aria-label="Report status: ${counts.map((c,i)=>c+' '+STAT[i][0]).join(', ')}">${segs}
+  segs+=`<circle class="mark" tabindex="0" data-tip="${STAT[i][0]}: ${c} of ${n} chapters (${Math.round(pct)}%)" cx="21" cy="21" r="15.915" fill="none" style="stroke:${STAT[i][1]}" stroke-width="5" stroke-dasharray="${len} ${100-len}" stroke-dashoffset="${125-cum}"/>`;cum+=pct});
+ const donut=`<div class="chart"><h2 class="ctitle">Report status</h2><div class="donut"><svg viewBox="0 0 42 42" role="img" aria-label="Report status: ${counts.map((c,i)=>c+' '+STAT[i][0]).join(', ')}">${segs}
  <text x="21" y="22" text-anchor="middle" class="dn">${Math.round(100*d.sub/n)}%</text><text x="21" y="27" text-anchor="middle" class="dl">reported</text></svg>
  <ul class="legend">${STAT.map((s,i)=>`<li><i style="background:${s[1]}"></i><span>${s[0]}</span><b>${counts[i]}</b></li>`).join('')}</ul></div></div>`;
  // 2. reporting rate over time
  const pts=MONTHS.slice().reverse().map(m=>{const x=dashData(m.v),k=x.rows.length;return{m:m.v,l:m.l,s:m.l.slice(0,3),sub:x.sub,k,v:k?100*x.sub/k:0}});
  const W=440,H=200,L=40,R=46,T=14,B=30,step=(W-L-R)/(pts.length-1),X=i=>L+i*step,Y=v=>T+(H-T-B)*(1-v/100);
  const line=pts.map((q,i)=>X(i).toFixed(1)+','+Y(q.v).toFixed(1)).join(' '),last=pts[pts.length-1];
- const trend=`<div class="chart"><div class="ctitle">Reporting rate, last ${pts.length} months</div><svg viewBox="0 0 ${W} ${H}" class="trend" role="img" aria-label="Share of chapters that reported, by month">
+ const trend=`<div class="chart"><h2 class="ctitle">Reporting rate, last ${pts.length} months</h2><svg viewBox="0 0 ${W} ${H}" class="trend" role="img" aria-label="Share of chapters that reported, by month">
  ${[0,50,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}%</text>`).join('')}
  <polygon points="${L},${Y(0)} ${line} ${X(pts.length-1)},${Y(0)}" class="wash"/><polyline points="${line}" class="ln"/>
  ${pts.map((q,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="ax${q.m===S.month?' sel':''}">${q.s}</text><circle cx="${X(i)}" cy="${Y(q.v)}" r="${q.m===S.month?6:4.5}" class="dot${q.m===S.month?' sel':''}"/>`).join('')}
  <text x="${X(pts.length-1)+12}" y="${Y(last.v)+5}" class="end">${Math.round(last.v)}%</text>
  ${pts.map((q,i)=>`<rect class="hit" tabindex="0" x="${X(i)-step/2}" y="0" width="${step}" height="${H}" data-tip="${q.l}: ${q.sub} of ${q.k} chapters reported (${Math.round(q.v)}%)" data-act="pick" data-arg="${q.m}"/>`).join('')}
- </svg><p class="cnote">Click a month to show it. The darker dot is the month on screen.</p></div>`;
+ </svg><p class="cnote">Select a month to show it. The darker dot is the month on screen.</p></div>`;
  // 3 + 4. by group
  const [gname,gkey]=grouping(p),G={};
  d.rows.forEach(({c,r})=>{const k=gkey(c),g=G[k]||(G[k]={k,n:0,sub:0,members:0,kits:0});g.n++;if(r){g.sub++;g.members+=r.totalMembers;g.kits+=r.kitsDistributed}});
  const gs=Object.values(G);
  const bars=(title,key,unit)=>{const a=gs.slice().sort((x,y)=>y[key]-x[key]||x.k.localeCompare(y.k)),max=Math.max(1,...a.map(g=>g[key]));
-  return `<div class="chart"><div class="ctitle">${title}</div><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt mark" tabindex="0" data-tip="${esc(g.k)}: ${g[key].toLocaleString('en-US')} ${unit}${g.sub<g.n?' ('+g.sub+' of '+g.n+' chapters reported)':''}"><i style="width:${(100*g[key]/max).toFixed(1)}%"></i><span>${g[key].toLocaleString('en-US')}</span></div>`).join('')}</div><p class="cnote">Counts only chapters that have reported this month.</p></div>`};
+  return `<div class="chart"><h2 class="ctitle">${title}</h2><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt mark" tabindex="0" data-tip="${esc(g.k)}: ${g[key].toLocaleString('en-US')} ${unit}${g.sub<g.n?' ('+g.sub+' of '+g.n+' chapters reported)':''}"><i style="width:${(100*g[key]/max).toFixed(1)}%"></i><span>${g[key].toLocaleString('en-US')}</span></div>`).join('')}</div><p class="cnote">Counts only chapters that have reported this month.</p></div>`};
  const meters=()=>{const a=gs.slice().sort((x,y)=>x.sub/x.n-y.sub/y.n||x.k.localeCompare(y.k));
-  return `<div class="chart"><div class="ctitle">Chapters reported, by ${gname}</div><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt mark" tabindex="0" data-tip="${esc(g.k)}: ${g.sub} of ${g.n} chapters reported (${Math.round(100*g.sub/g.n)}%)"><div class="track"><i style="width:${(100*g.sub/g.n).toFixed(1)}%"></i></div><span>${g.sub} of ${g.n}</span></div>`).join('')}</div><p class="cnote">Lowest first, so the ones to follow up are at the top.</p></div>`};
+  return `<div class="chart"><h2 class="ctitle">Chapters reported, by ${gname}</h2><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt mark" tabindex="0" data-tip="${esc(g.k)}: ${g.sub} of ${g.n} chapters reported (${Math.round(100*g.sub/g.n)}%)"><div class="track"><i style="width:${(100*g.sub/g.n).toFixed(1)}%"></i></div><span>${g.sub} of ${g.n}</span></div>`).join('')}</div><p class="cnote">Lowest first, so the ones to follow up are at the top.</p></div>`};
  return `<div class="charts">${donut}${trend}${bars('Members by '+gname,'members','members')}${gname==='chapter'?bars('Sensory kits distributed by chapter','kits','kits'):meters()}</div>`}
 // shared tooltip (hover and keyboard focus)
 (function(){const tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
@@ -488,7 +573,7 @@ function charts(d){const p=S.me,n=d.rows.length;if(!n)return'';
 // one listener for every control (no inline handlers, so it also works under a strict content policy)
 document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el||el.tagName==='SELECT')return;const a=el.dataset.act,v=el.dataset.arg;
  if(a==='login')login(v);else if(a==='go')go(v);else if(a==='logout')logout();else if(a==='submit')submitReport();
- else if(a==='open'){S.open=v;render();const d=document.getElementById('detail');if(d)d.scrollIntoView({behavior:'smooth'})}
+ else if(a==='open'){S.open=v;render();const d=document.getElementById('detail');if(d)d.scrollIntoView({behavior:SM()})}
  else if(a==='pick'){S.month=v;S.open=null;S.openUp=null;render()}});
 document.addEventListener('change',function(e){if(e.target.dataset&&e.target.dataset.act==='month'){S.month=e.target.value;S.open=null;S.openUp=null;S.photo=null;S.msg=null;render()}});
 // ---------- routing: every report is delivered to the level directly above ----------
@@ -505,12 +590,12 @@ function inboxItems(p){const out=[],top=getsRegional(p);
   if((p.level==='regional'&&!p.region)||top)REGIONS.filter(g=>top||g.track===p.track).forEach(g=>add('r',RREP,g.track+'|'+g.region+'|'+m.v,g.region+' region',m))});
  return out}
 function inboxCard(p){if((p.level==='executive'||p.level==='csuite')&&!getsRegional(p))return'';const it=inboxItems(p),what=p.level==='state_country'?'chapter':(p.level==='regional'&&p.region?'state and country':'regional');
- return `<div class="card"><h3>Sent to you</h3><p class="sub">${it.length?('These '+what+' reports were submitted to you and are waiting for your review.'):('No '+what+' reports are waiting for your review.')}</p>
+ return `<div class="card"><h2>Sent to you</h2><p class="sub">${it.length?('These '+what+' reports were submitted to you and are waiting for your review.'):('No '+what+' reports are waiting for your review.')}</p>
  ${it.map(x=>{const st=status(x.r);return `<div class="inrow"><b>${esc(x.name)}</b><span>${x.m.l}</span><span class="pill ${st[1]}">${st[0]}</span><span class="grow">from ${esc(x.r.submittedBy)}, ${x.r.submittedAt.toLocaleDateString('en-US')}</span><button class="sbtn" data-act="openIn" data-arg="${esc(x.kind+'|'+x.key)}">Open</button><button class="sbtn dark" data-act="review" data-arg="${esc(x.kind+'|'+x.key)}">Mark reviewed</button></div>`}).join('')}</div>`}
 document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;if(a!=='review'&&a!=='openIn')return;if(!S.me||!inboxItems(S.me).some(x=>x.kind+'|'+x.key===v))return;
  const kind=v[0],key=v.slice(2),store=kind==='c'?REP:kind==='u'?UREP:RREP,mine=kind==='c'?'rep':kind==='u'?'urep':'rrep',r=store[key],m=key.slice(key.lastIndexOf('|')+1);
  if(a==='review'){r.reviewed=true;r.reviewedBy=S.me.name;r.reviewedAt=new Date().toLocaleDateString('en-US');MINE[mine][key]=r;persist();render();toast('Marked as reviewed. The sender now sees that you received it.')}
- else{S.month=m;if(kind==='c'){S.open=key.split('|')[0];S.openUp=null}else{S.openUp=v;S.open=null}render();const d=$(kind==='c'?'#detail':'#detailUp');if(d)d.scrollIntoView({behavior:'smooth'})}});
+ else{S.month=m;if(kind==='c'){S.open=key.split('|')[0];S.openUp=null}else{S.openUp=v;S.open=null}render();const d=$(kind==='c'?'#detail':'#detailUp');if(d)d.scrollIntoView({behavior:SM()})}});
 // ---------- monthly meetings and their Zoom links ----------
 const MT={officer:{t:'Chapter Officer Meeting',n:1,wd:2,host:'Chapter President',att:'Chapter President, Vice Presidents, Secretary, Treasurer'},
  council:{t:'Presidents Council',n:2,wd:3,host:'State or Country President',att:'All Chapter Presidents in the state or country'},
@@ -530,11 +615,13 @@ function meetingsFor(p){const a=[],add=(type,id,label,edit)=>a.push({type,key:ty
   m.date=d;m.when=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});const real=zoomOk(o.link);m.time=(typeof o.time==='string'&&o.time)?o.time.slice(0,40):'7:00 PM Eastern';m.link=real?o.link:('https://zoom.us/j/'+(1000000000+h));m.sample=!real});
  return a.sort((x,y)=>x.date-y.date)}
 function joinBtn(m,big){return m.sample?`<button class="${big?'btn':'sbtn dark'}" data-act="joinDemo">Join Zoom</button>`:`<a class="${big?'btn':'sbtn dark'}" href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">Join Zoom</a>`}
-function nextBar(p){if(S.view==='meet')return'';const m=meetingsFor(p)[0];if(!m)return'';
+// The next-meeting bar shows on a person's first page only, under the page title.
+function withBar(bar,body){const i=body.indexOf('</p>');return bar&&body.startsWith('<h1')&&i>0?body.slice(0,i+4)+bar+body.slice(i+4):bar+body}
+function nextBar(p){if(S.view!==pages(p)[0][0])return'';const m=meetingsFor(p)[0];if(!m)return'';
  return `<div class="next"><span class="tag" style="margin:0">Next meeting</span><b>${MT[m.type].t}</b><span class="grow">${esc(m.label)} · ${m.when} · ${esc(m.time)}</span>${joinBtn(m)}<button class="sbtn" data-act="go" data-arg="meet">All meetings</button></div>`}
 function meetings(){const p=S.me,ms=meetingsFor(p);
  return `<h1>Meetings</h1><p class="sub">Your required monthly meetings, each with its Zoom link. The host keeps the link and time up to date.</p>
- ${ms.map(m=>{const T=MT[m.type],ed=S.editMeet===m.key;return `<div class="card"><span class="tag">Week ${T.n} of every month${m.edit?' · you host this':''}</span><h3>${T.t}</h3>
+ ${ms.map(m=>{const T=MT[m.type],ed=S.editMeet===m.key;return `<div class="card"><span class="tag">Week ${T.n} of every month${m.edit?' · you host this':''}</span><h2>${T.t}</h2>
  <p class="sub">${esc(m.label)} · next on ${m.when} at ${esc(m.time)}</p>
  <dl class="calc"><div><dt>Hosted by</dt><dd>${T.host}</dd></div><div><dt>Who attends</dt><dd>${T.att}</dd></div></dl>
  <div class="row" style="margin-top:20px">${joinBtn(m,true)}<span class="mlink">${esc(m.link)}</span><button class="sbtn" data-act="copyLink" data-arg="${esc(m.link)}">Copy link</button>${m.edit&&!ed?`<button class="sbtn" data-act="editMeet" data-arg="${esc(m.key)}">Change link or time</button>`:''}</div>
@@ -546,7 +633,7 @@ document.addEventListener('click',function(e){const el=e.target.closest&&e.targe
  else if(a==='copyLink'){const done=()=>toast('Link copied.');try{navigator.clipboard.writeText(v).then(done,()=>toast('Copy the link shown next to the button.'))}catch(x){toast('Copy the link shown next to the button.')}}
  else if(a==='editMeet'){if(v&&!meetingsFor(S.me).some(m=>m.key===v&&m.edit))return;S.editMeet=v||null;S.msg=null;render()}
  else if(a==='saveMeet'){if(!meetingsFor(S.me).some(m=>m.key===v&&m.edit))return;const link=$('#mLink').value.trim(),time=$('#mTime').value.trim().slice(0,40);
-  if(!zoomOk(link)){S.msg=['err','Paste the full Zoom link. It must start with https:// and be on zoom.us.'];render();$('#mLink').value=link;$('#mTime').value=time;return}
+  if(!zoomOk(link)){setErrs([['mLink','Paste the full Zoom link. It must start with https:// and be on zoom.us.']]);render();$('#mLink').value=link;$('#mTime').value=time;return}
   MINE.meet[v]={link,time:time||'7:00 PM Eastern'};persist();S.editMeet=null;S.msg=null;render();toast('Saved. Everyone who attends this meeting now sees the new link.')}});
 function csr(p){return p&&p.level==='csuite'?(['ceo','coo','cso','cos'].includes(p.csrole)?p.csrole:'ceo'):null}
 function canDepts(p){return csr(p)==='ceo'||csr(p)==='coo'}        // departments report to the COO
@@ -559,10 +646,10 @@ function dept(){const p=S.me,cs=p.level==='csuite',dk=cs?(DD[S.dept]?S.dept:'fun
  const G={};rep.forEach(x=>{G[x.c.region]=(G[x.c.region]||0)+x.r[D.bar[1]]});const gs=Object.entries(G).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),max=Math.max(1,...gs.map(g=>g[1]));
  return `${cs?'<span class="tag">Departments</span>':''}<h1>${D.name} dashboard</h1><p class="sub">Taken from the monthly chapter reports. Only the figures the ${D.name} team works with are shown.</p>
  ${cs?`<div class="row" style="margin-top:22px">${Object.keys(DD).map(k=>`<button class="sbtn${k===dk?' dark':''}" data-act="setDept" data-arg="${k}">${DD[k].name}</button>`).join('')}<span class="lock" style="margin:0">Chapter Management works from the Reports dashboard.</span></div>`:''}
- <div class="card"><div class="row"><label style="margin:0">Month</label>${monthSel()}<b>${rep.length} of ${rows.length} chapters have reported</b></div></div>
+ <div class="card"><div class="row"><label for="month" style="margin:0">Month</label>${monthSel()}<b>${rep.length} of ${rows.length} chapters have reported</b></div></div>
  <div class="tiles">${D.tiles.map(([l,k,u])=>`<div class="tile"><b>${nf(rep.reduce((s,x)=>s+x.r[k],0),u)}</b><span>${l}</span></div>`).join('')}<div class="tile"><b>${rep.filter(x=>x.r[D.count[1]]>0).length}</b><span>${D.count[0]}</span></div></div>
- <div class="charts"><div class="chart" style="max-width:560px"><div class="ctitle">${D.bar[0]}</div><div class="rb">${gs.map(g=>`<div class="rn" title="${esc(g[0])}">${esc(g[0])}</div><div class="bt mark" tabindex="0" data-tip="${esc(g[0])}: ${nf(g[1],D.bar[2])}"><i style="width:${(100*g[1]/max).toFixed(1)}%"></i><span>${nf(g[1],D.bar[2])}</span></div>`).join('')}</div><p class="cnote">Counts only chapters that have reported this month.</p></div></div>
- <div class="row sec"><div class="ctitle" style="margin:0">By chapter</div></div><div class="card scroll tight"><table><thead><tr><th>Chapter</th><th>State / Country</th><th>Region</th>${D.cols.map(c=>`<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>
+ <div class="charts"><div class="chart" style="max-width:560px"><h2 class="ctitle">${D.bar[0]}</h2><div class="rb">${gs.map(g=>`<div class="rn" title="${esc(g[0])}">${esc(g[0])}</div><div class="bt mark" tabindex="0" data-tip="${esc(g[0])}: ${nf(g[1],D.bar[2])}"><i style="width:${(100*g[1]/max).toFixed(1)}%"></i><span>${nf(g[1],D.bar[2])}</span></div>`).join('')}</div><p class="cnote">Counts only chapters that have reported this month.</p></div></div>
+ <div class="row sec"><h2 class="ctitle" style="margin:0">By chapter</h2></div><div class="card scroll tight"><table><thead><tr><th>Chapter</th><th>State / Country</th><th>Region</th>${D.cols.map(c=>`<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>
  ${rep.slice().sort((a,b)=>b.r[D.cols[0][1]]-a.r[D.cols[0][1]]||a.c.title.localeCompare(b.c.title)).map(({c,r})=>`<tr><td><b>${esc(c.title)}</b></td><td>${esc(c.unit)}</td><td>${esc(c.region)}</td>${D.cols.map(k=>`<td class="n">${nf(r[k[1]],k[2])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function canSeeUp(p,kind,track,name){if(!p)return false;if(p.level==='csuite'||(p.level==='executive'&&p.department==='chapter_management'))return true;
  if(p.level!=='regional'||p.track!==track)return false;if(kind==='r')return !p.region;
@@ -573,7 +660,7 @@ function remindCell(rk,name){const d=MINE.remind[rk];return d?`<span class="lock
 function remind(rk){MINE.remind[rk]=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});persist()}
 function streakNote(cid){let i=MONTHS.findIndex(x=>x.v===S.month),k=0;while(MONTHS[i]&&!REP[cid+'|'+MONTHS[i].v]){k++;i++}
  return k>=3?'<div class="streak">3 or more in a row · leadership review</div>':k===2?'<div class="streak">2 in a row · probation</div>':''}
-function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),4200)}
+function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),6000)}
 // ---------- people & roles ----------
 const LV={csuite:'C-Suite',executive:'Executive',regional:'Regional',state_country:'State / Country',local:'Local chapter'};
 const CSR=[['ceo','Co-CEO'],['coo','Chief Operating Officer'],['cso','Chief Strategy Officer'],['cos','Chief of Staff']];
@@ -588,15 +675,15 @@ function people(){const f=S.pf,opt=(arr,sel)=>arr.map(([v,l])=>`<option value="$
  if(f.level==='state_country')place=sel('State or country',UNITS.map(u=>[u.track+'|'+u.unit,u.unit]));
  if(f.level==='local')place=sel('Chapter',CH.map(c=>[c.id,c.title]))+`<div><label for="pfPos">Position</label><select id="pfPos">${opt(POS)}</select></div>`;
  return `<h1>People & roles</h1><p class="sub">Give each person a level and a place. That pair decides which pages and which chapters they see.</p>
- <div class="card"><h3>Add a person</h3><div class="form"><div><label for="pfName">Name or title</label><input id="pfName" maxlength="80" data-act="pf" data-f="name" value="${esc(f.name||'')}" placeholder="e.g. State President, Ohio"></div>
+ <div class="card"><h2>Add a person</h2><div class="form"><div><label for="pfName">Name or title</label><input id="pfName" maxlength="80" data-act="pf" data-f="name" value="${esc(f.name||'')}" placeholder="e.g. State President, Ohio"></div>
  <div><label for="pfLevel">Level</label><select id="pfLevel" data-act="pf" data-f="level">${opt(Object.entries(LV),f.level)}</select></div>${place}</div>
  <div class="row" style="margin-top:22px"><button class="btn" data-act="addPerson">Add person</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div></div>
  <div class="card scroll"><table><thead><tr><th>Person</th><th>Level</th><th>Position</th><th>Track</th><th>Region</th><th>State / Country</th><th>Chapter or department</th><th></th></tr></thead><tbody>
  ${ACCOUNTS.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${LV[a.level]}</td><td>${esc(a.position)}</td><td>${esc(a.track||'')}</td><td>${esc(a.region||'')}</td><td>${esc(a.unit||'')}</td><td>${esc(a.chapterId?CH.find(c=>c.id===a.chapterId).title:(a.department||'').replace('_',' '))}</td><td class="act">${a.added?`<button class="sbtn" data-act="rmPerson" data-arg="${a.id}">Remove</button>`:''}</td></tr>`).join('')}
  </tbody></table></div><p class="lock">People you add appear on the sign-in screen, so you can sign in as them and check what they see.</p>`}
 function addPerson(){if(!S.me||S.me.level!=='csuite')return;const name=$('#pfName').value.trim(),level=$('#pfLevel').value,pl=$('#pfPlace')?$('#pfPlace').value:'',pos=$('#pfPos')?$('#pfPos').value:'';
- if(!name){S.msg=['err','Enter a name or title first.'];return render()}
- if(name.length>80){S.msg=['err','Keep the name under 80 characters.'];return render()}
+ if(!name){setErrs([['pfName','Enter a name or title.']]);return render()}
+ if(name.length>80){setErrs([['pfName','Keep the name under 80 characters.']]);return render()}
  if(MINE.added.length>=50){S.msg=['err','This demo holds up to 50 added people.'];return render()}
  if(!LV[level])return;
  const a={id:'x'+Date.now()+Math.floor(Math.random()*1000),tag:LV[level],name,level,added:true,position:POS.some(x=>x[0]===pos)?pos:'President'};
@@ -605,22 +692,32 @@ function addPerson(){if(!S.me||S.me.level!=='csuite')return;const name=$('#pfNam
  if(level==='regional'){const t=pl.split('|');a.track=t[0];a.region=t[1];a.position=t[1]?'Regional VP':(t[0]==='US'?'National President':'International President')}
  if(level==='state_country'){const t=pl.split('|'),u=UNITS.find(x=>x.track===t[0]&&x.unit===t[1]);a.track=t[0];a.unit=t[1];a.region=u?u.region:''}
  if(level==='local'){const c=CH.find(x=>x.id===pl)||{};a.chapterId=c.id;a.track=c.track;a.unit=c.unit;a.region=c.region}
- if(!okAcct(a)){S.msg=['err','Choose where this person belongs.'];return render()}
+ if(!okAcct(a)){if($('#pfPlace'))setErrs([['pfPlace','Choose where this person belongs.']]);else S.msg=['err','Choose where this person belongs.'];return render()}
  ACCOUNTS.push(a);MINE.added.push(a);persist();S.pf={level:'local'};S.msg=['good','Added. "'+name+'" now appears on the sign-in screen.'];render()}
 function rmPerson(id){if(!S.me||S.me.level!=='csuite')return;const i=ACCOUNTS.findIndex(a=>a.id===id&&a.added);if(i>=0)ACCOUNTS.splice(i,1);MINE.added=MINE.added.filter(a=>a.id!==id);persist();S.msg=null;render()}
 document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target;if(el&&el.getAttribute&&el.getAttribute('data-act')&&(el.tagName==='TR'||el.tagName==='rect')){e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 // controls added with these features
 document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg;
  if(a==='submitUp')submitUp();
+ else if(a==='rowsToggle'){S.allRows=!S.allRows;render()}
  else if(a==='remind'){if(!canRemind(S.me,v))return;remind(v);render();toast('Reminder sent to the president of '+el.dataset.name+'. Simulated here: the demo sends no email.')}
  else if(a==='remindAll'){if(S.me.level==='local'||!chain(S.me))return;const rows=dashData(S.month).rows.filter(x=>!x.r&&!MINE.remind['c|'+x.c.id+'|'+S.month]);rows.forEach(x=>remind('c|'+x.c.id+'|'+S.month));render();toast(rows.length+' reminder'+(rows.length===1?'':'s')+' sent. Simulated here: the demo sends no email.')}
- else if(a==='openUp'){S.openUp=v;render();const d=$('#detailUp');if(d)d.scrollIntoView({behavior:'smooth'})}
+ else if(a==='openUp'){S.openUp=v;render();const d=$('#detailUp');if(d)d.scrollIntoView({behavior:SM()})}
  else if(a==='doc')toast('The live portal opens "'+v+'" here. The demo holds no real documents.');
  else if(a==='addPerson')addPerson();else if(a==='rmPerson')rmPerson(v)});
 document.addEventListener('change',function(e){const d=e.target.dataset||{};
  if(d.act==='pf'&&(d.f==='name'||d.f==='level')){S.pf[d.f]=String(e.target.value).slice(0,80);if(d.f==='level'){S.msg=null;render()}}
- if(d.act==='photo'){const f=e.target.files&&e.target.files[0];if(!f)return;if(!/^image\/(jpeg|png|gif|webp|heic|heif)$/.test(f.type)||f.size>15e6){toast('Choose a photo (JPEG or PNG) under 15 MB.');e.target.value='';return}const rd=new FileReader();
-  rd.onload=function(){const im=new Image();im.onload=function(){const k=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.photo=cv.toDataURL('image/jpeg',0.8);const pv=$('#photoPrev');if(pv){pv.src=S.photo;pv.hidden=false}};im.onerror=function(){toast('That file could not be read as an image.')};im.src=rd.result};rd.readAsDataURL(f)}});
+ if(d.act==='photo'){const f=e.target.files&&e.target.files[0];if(!f)return;
+  const say=t=>{S.photoErr=t;const m=$('#photoMsg');if(m){m.textContent=t;m.hidden=!t}};
+  if(!/^image\/(jpeg|png|gif|webp|heic|heif)$/.test(f.type)||f.size>15e6){say(f.size>15e6?'That file is over 15 MB. Choose a smaller image.':'That file is not an image. Choose a photo such as a JPEG or PNG.');e.target.value='';return}
+  say('');const rd=new FileReader(),name=String(f.name||'').slice(0,60);
+  rd.onload=function(){const im=new Image();im.onload=function(){const k=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.photo=cv.toDataURL('image/jpeg',0.8);S.photoName=name;S.photoGone=false;
+    const pv=$('#photoPrev'),nm=$('#photoName'),rm=$('#photoRm'),lb=$('#photoLbl');if(pv){pv.src=S.photo;pv.hidden=false}if(nm)nm.textContent=name;if(rm)rm.hidden=false;if(lb)lb.textContent='Replace photo'};
+   im.onerror=function(){say('That file could not be opened as an image. Try a JPEG or PNG.')};im.src=rd.result};rd.readAsDataURL(f)}});
+// Removing the photo changes only this part of the page, so nothing typed in the form is lost.
+document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act="photoRm"]');if(!el)return;S.photo=null;S.photoName='';S.photoGone=true;S.photoErr='';
+ const pv=$('#photoPrev'),nm=$('#photoName'),lb=$('#photoLbl'),m=$('#photoMsg'),inp=$('#photo');if(pv){pv.hidden=true;pv.removeAttribute('src')}if(nm)nm.textContent='';if(lb)lb.textContent='Choose a photo';if(m)m.hidden=true;if(inp){inp.value='';inp.focus()}el.hidden=true});
+
 // ---------- chapter applications: website form -> pending list -> interview with the regional director -> global directory ----------
 // Which region a state or country belongs to. This one table decides who interviews each applicant.
 const PL={US:{Northeast:['Connecticut','Maine','Massachusetts','New Hampshire','New Jersey','New York','Pennsylvania','Rhode Island','Vermont'],
@@ -715,36 +812,38 @@ function applyPage(){const a=S.done&&APPS.find(x=>x.id===S.done);
  const opt=arr=>arr.map(v=>`<option>${esc(v)}</option>`).join(''),og=(label,track,list)=>`<optgroup label="${esc(label)}">${list.slice().sort((x,y)=>x.localeCompare(y)).map(u=>`<option value="${esc(track+'|'+u)}">${esc(u)}</option>`).join('')}</optgroup>`,all=t=>[].concat(...Object.values(PL[t]));
  return `<main><div class="sheet"><span class="tag">Public website · no account needed</span><h1>Start a Perception chapter</h1>
  <p class="sub">This stands in for the join form on the foundation's website. In this demo, what you type stays in this browser tab.</p>
- <div class="card"><h3>About you</h3><div class="form">
-  <div><label for="afName">Full name</label><input id="afName" maxlength="80" autocomplete="off"></div>
-  <div><label for="afEmail">Email</label><input id="afEmail" type="email" maxlength="120" autocomplete="off"></div>
-  <div><label for="afPhone">Phone (optional)</label><input id="afPhone" maxlength="30" autocomplete="off"></div>
-  <div><label for="afGrade">Grade or year</label><input id="afGrade" maxlength="40" placeholder="e.g. 11th grade"></div>
+ <p class="hint">Every field is required unless it says optional.</p>
+ <div class="card"><h2>About you</h2><div class="form">
+  <div><label for="afName">Full name</label><input id="afName" maxlength="80" autocomplete="name" aria-required="true"></div>
+  <div><label for="afEmail">Email</label><input id="afEmail" type="email" maxlength="120" autocomplete="email" aria-required="true"></div>
+  <div><label for="afPhone">Phone (optional)</label><input id="afPhone" type="tel" maxlength="30" autocomplete="tel"></div>
+  <div><label for="afGrade">Grade or year</label><input id="afGrade" aria-required="true" maxlength="40" placeholder="e.g. 11th grade"></div>
   <div><label for="afRole">Position you are applying for</label><select id="afRole">${opt(AROLE)}</select></div></div></div>
- <div class="card"><h3>Your chapter</h3><div class="form">
+ <div class="card"><h2>Your chapter</h2><div class="form">
   <div><label for="afType">Chapter type</label><select id="afType">${opt(ATYPE)}</select></div>
-  <div><label for="afSchool">School or organisation</label><input id="afSchool" maxlength="100"></div>
+  <div><label for="afSchool">School or organisation</label><input id="afSchool" aria-required="true" maxlength="100"></div>
   <div><label for="afClub">Chapter name (optional)</label><input id="afClub" maxlength="100"></div>
   <div><label for="afAdvisor">Faculty advisor (optional)</label><input id="afAdvisor" maxlength="80"></div>
-  <div><label for="afCity">City</label><input id="afCity" maxlength="80"></div>
-  <div><label for="afPlace">State or country</label><select id="afPlace"><option value="">Choose one</option>${og('United States','US',all('US'))}${og('Outside the United States','INTL',all('INTL'))}</select></div>
-  <div class="wide"><label for="afWhy">Why do you want to start a chapter?</label><textarea id="afWhy" maxlength="2000"></textarea></div></div></div>
- <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="afTerms" style="width:auto"> I agree to the terms for chapter leaders</label>
+  <div><label for="afCity">City</label><input id="afCity" aria-required="true" maxlength="80"></div>
+  <div><label for="afPlace">State or country</label><select id="afPlace" aria-required="true"><option value="">Choose one</option>${og('United States','US',all('US'))}${og('Outside the United States','INTL',all('INTL'))}</select></div>
+  <div class="wide"><label for="afWhy">Why do you want to start a chapter?</label><textarea id="afWhy" maxlength="2000" aria-required="true"></textarea></div></div></div>
+ <div class="card"><label class="check"><input type="checkbox" id="afTerms" aria-required="true"> I agree to the terms for chapter leaders</label>
  <div class="row" style="margin-top:12px"><button class="btn" data-act="applySubmit">Send application</button><button class="sbtn" data-act="applySample">Fill in a sample</button><button class="sbtn" data-act="applyBack">Back to sign-in</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div></div></div></main>`}
 function applySample(){if(S.me||S.pick!=='apply'||S.done)return;const v={afName:'Hannah Kowalski',afEmail:'hannah.kowalski@example.org',afPhone:'',afGrade:'11th grade',afRole:AROLE[0],afType:'School',afSchool:'Lakeview Northern High',afClub:'',afAdvisor:'Mr. Dawson',afCity:'Ann Arbor',afPlace:'US|Michigan',afWhy:'My younger brother is autistic and our school has no club for neurodiversity. Eight of us want to run sensory-friendly events and build kits for the local library.'};
  AFIELDS.forEach(k=>{$('#'+k).value=v[k]});$('#afTerms').checked=true}
 function applySubmit(){if(S.me||S.pick!=='apply'||S.done)return;const keep={};AFIELDS.forEach(k=>keep[k]=$('#'+k).value);const terms=$('#afTerms').checked,v=k=>keep[k].trim();
- const fail=t=>{S.msg=['err',t];render();AFIELDS.forEach(k=>{$('#'+k).value=keep[k]});$('#afTerms').checked=terms};
- const pl=v('afPlace').split('|'),region=placeRegion(pl[0],pl[1]);
- if(!v('afName'))return fail('Enter your full name.');
- if(!EMAIL.test(v('afEmail'))||v('afEmail').length>120)return fail('Enter a valid email address.');
- if(!v('afGrade'))return fail('Enter your grade or year.');
- if(!v('afSchool'))return fail('Enter the name of your school or organisation.');
- if(!v('afCity'))return fail('Enter your city.');
- if(!region)return fail('Choose your state or country.');
- if(v('afWhy').length<20)return fail('Tell us in a sentence or two why you want to start a chapter.');
- if(!terms)return fail('Tick the box to agree before sending.');
- if(APPS.filter(a=>!SEEDED.has(a.id)).length>=50)return fail('This demo holds up to 50 new applications.');
+ const back=()=>{render();AFIELDS.forEach(k=>{$('#'+k).value=keep[k]});$('#afTerms').checked=terms};
+ const pl=v('afPlace').split('|'),region=placeRegion(pl[0],pl[1]),errs=[];
+ if(!v('afName'))errs.push(['afName','Enter your full name.']);
+ if(!EMAIL.test(v('afEmail'))||v('afEmail').length>120)errs.push(['afEmail','Enter an email address like name@example.org.']);
+ if(!v('afGrade'))errs.push(['afGrade','Enter your grade or year.']);
+ if(!v('afSchool'))errs.push(['afSchool','Enter the name of your school or organisation.']);
+ if(!v('afCity'))errs.push(['afCity','Enter your city.']);
+ if(!region)errs.push(['afPlace','Choose your state or country.']);
+ if(v('afWhy').length<20)errs.push(['afWhy','Write a sentence or two, at least 20 characters.']);
+ if(!terms)errs.push(['afTerms','Tick this box to agree before sending.']);
+ if(errs.length){setErrs(errs);return back()}
+ if(APPS.filter(a=>!SEEDED.has(a.id)).length>=50){S.msg=['err','This demo holds up to 50 new applications.'];return back()}
  const a={id:nextId(),at:new Date(),track:pl[0],unit:pl[1],region,name:v('afName').slice(0,80),email:v('afEmail'),phone:v('afPhone').slice(0,30),grade:v('afGrade').slice(0,40),role:AROLE.includes(keep.afRole)?keep.afRole:AROLE[0],type:ATYPE.includes(keep.afType)?keep.afType:ATYPE[0],
   school:v('afSchool').slice(0,100),club:v('afClub').slice(0,100),advisor:v('afAdvisor').slice(0,80),city:v('afCity').slice(0,80),why:v('afWhy').slice(0,2000),status:'new',interviewAt:'',notes:'',decidedBy:'',decidedAt:'',welcomedBy:'',welcomedAt:''};
  APPS.push(a);saveApp(a);S.done=a.id;S.msg=null;render();window.scrollTo(0,0)}
@@ -768,7 +867,7 @@ function apps(){const p=S.me,L=APPS.filter(a=>appScope(p,a)).sort((x,y)=>y.at-x.
   <td><span class="pill ${st[1]}">${st[0]}</span>${isOpen(a)&&dupNote(a)?' <span class="pill p-miss">Possible duplicate</span>':''}${late?`<div class="streak">Waiting ${waitDays(a)} days</div>`:''}</td>
   <td class="act">${late&&!assigned(p,a)?(MINE.remind[nk]?`<span class="lock" style="margin:0">Nudged ${esc(MINE.remind[nk])}</span>`:`<button class="sbtn" data-act="appNudge" data-arg="${esc(a.id)}">Nudge director</button>`):''}</td></tr>`}).join(''):`<tr><td colspan="${wide?7:6}" style="color:var(--mute)">Nothing here right now.</td></tr>`}
  </tbody></table></div>
- <p class="lock">Click an application to read it${top&&p.level!=='csuite'?'':' and record the interview'}.</p>
+ <p class="lock">Select an application to read it${top&&p.level!=='csuite'?'':' and record the interview'}.</p>
  <div id="appDetail">${cur?appDetail(p,cur):''}</div>
  ${top?routingCard()+sheetsCard():''}`}
 function appDetail(p,a){const st=appStat(a),open=isOpen(a),dn=dupNote(a),can=canDecide(p,a);
@@ -780,14 +879,14 @@ function appDetail(p,a){const st=appStat(a),open=isOpen(a),dn=dupNote(a),can=can
   <p class="msg ${S.msg?S.msg[0]:''}" style="margin:14px 0 0">${S.msg?esc(S.msg[1]):''}</p>`;
  else if(open)act=`<p class="sub">The interview is recorded by ${esc(ownerName(a))}. The ${esc(trackPres(a.track))} and the C-Suite can step in.</p>`;
  else act=`${a.notes?`<p><span class="lock">Interview notes</span><br>${esc(a.notes)}</p>`:''}<div class="row" style="margin-top:14px">${a.status==='approved'?'<button class="sbtn" data-act="go" data-arg="dir">Open the directory</button>':(can?`<button class="sbtn" data-act="appReopen" data-arg="${esc(a.id)}">Reopen</button>`:'')}</div>`;
- return `<div class="sheet"><div class="card"><span class="tag">${esc(a.id)} · received ${sd(a.at)}</span><h3>${esc(a.name)}</h3>
+ return `<div class="sheet"><div class="card"><span class="tag">${esc(a.id)} · received ${sd(a.at)}</span><h2>${esc(a.name)}</h2>
  <p class="sub">${esc(a.school)} · ${esc(a.city)}, ${esc(a.unit)}</p>
  <p><span class="pill ${st[1]}">${st[0]}</span>${open&&dn?` <span class="pill p-miss">Possible duplicate</span> <span class="lock">${esc(dn.charAt(0).toUpperCase()+dn.slice(1))}</span>`:''}</p>
  <dl class="calc">${info.map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
  <p><span class="lock">Why they want to start a chapter</span><br>${esc(a.why)}</p></div>
- <div class="card"><h3>What has happened so far</h3>${appSteps(a)}</div>
- <div class="card"><h3>Interview and decision</h3>${act}</div></div>`}
-function appAct(act,id){const p=S.me,a=APPS.find(x=>x.id===id),show=()=>{render();const d=$('#appDetail');if(d)d.scrollIntoView({behavior:'smooth'})};
+ <div class="card"><h2>What has happened so far</h2>${appSteps(a)}</div>
+ <div class="card"><h2>Interview and decision</h2>${act}</div></div>`}
+function appAct(act,id){const p=S.me,a=APPS.find(x=>x.id===id),show=()=>{render();const d=$('#appDetail');if(d)d.scrollIntoView({behavior:SM()})};
  if(!p||!a||!appScope(p,a))return;
  if(act==='appOpen'){S.app=id;S.msg=null;return show()}
  if(act==='appNudge'){if(a.status!=='new'||waitDays(a)<7||assigned(p,a))return;remind('a|'+a.id);render();return toast('Nudge sent to the '+ownerName(a)+'. Simulated here: the demo sends no email.')}
@@ -795,25 +894,25 @@ function appAct(act,id){const p=S.me,a=APPS.find(x=>x.id===id),show=()=>{render(
  const today=sd(new Date());
  if(act==='appReopen'){if(a.status!=='declined'&&a.status!=='dup')return;a.status=a.interviewAt?'scheduled':'new';a.decidedBy='';a.decidedAt='';saveApp(a);S.app=id;S.msg=null;return show()}
  if(!isOpen(a)||S.app!==id||!$('#aNotes'))return;
- const date=$('#aDate').value,raw=$('#aNotes').value,notes=raw.trim().slice(0,2000),fail=t=>{S.msg=['err',t];render();$('#aDate').value=date;$('#aNotes').value=raw};
- if(date&&!DATE.test(date))return fail('Pick the interview date from the calendar.');
- if(act==='appBook'){if(!date)return fail('Choose the interview date first.');a.interviewAt=date;a.notes=notes;a.status='scheduled';saveApp(a);S.msg=['good','Interview booked for '+longDate(date)+'.'];return render()}
+ const date=$('#aDate').value,raw=$('#aNotes').value,notes=raw.trim().slice(0,2000),fail=(t,id)=>{setErrs([[id,t]]);render();$('#aDate').value=date;$('#aNotes').value=raw};
+ if(date&&!DATE.test(date))return fail('Pick the interview date from the calendar.','aDate');
+ if(act==='appBook'){if(!date)return fail('Choose the interview date first.','aDate');a.interviewAt=date;a.notes=notes;a.status='scheduled';saveApp(a);S.msg=['good','Interview booked for '+longDate(date)+'.'];return render()}
  if(act==='appDup'){if(!dupNote(a))return;a.status='dup';a.notes=notes||('Duplicate: '+dupNote(a));a.decidedBy=p.name;a.decidedAt=today;saveApp(a);S.msg=null;render();return toast('Closed as a duplicate. Nothing was added to the directory.')}
  if(act!=='appApprove'&&act!=='appDecline')return;
- if(!notes)return fail('Add a line of interview notes before deciding.');
+ if(!notes)return fail('Add a line of interview notes before deciding.','aNotes');
  a.notes=notes;if(date)a.interviewAt=date;a.decidedBy=p.name;a.decidedAt=today;S.msg=null;
  if(act==='appDecline'){a.status='declined';saveApp(a);render();return toast('Declined. Nothing was added to the directory.')}
  a.status='approved';saveApp(a);render();toast(chapterTitle(a)+' is now in the global directory, and the '+welcomer(a)+' has been asked to welcome them. Simulated here: the demo sends no email.')}
 function welcomeCard(p){const L=APPS.filter(a=>canWelcome(p,a));if(!L.length)return'';const todo=L.some(a=>!a.welcomedAt);
- return `<div class="card"><h3>New chapters to welcome</h3><p class="sub">${todo?'Approved after their interview and already in the directory. Reach out, then log it so leadership can see the chapter has been contacted.':'Every newly approved chapter here has been contacted.'}</p>
+ return `<div class="card"><h2>New chapters to welcome</h2><p class="sub">${todo?'Approved after their interview and already in the directory. Reach out, then log it so leadership can see the chapter has been contacted.':'Every newly approved chapter here has been contacted.'}</p>
  ${L.map(a=>`<div class="inrow"><b>${esc(chapterTitle(a))}</b><span>${esc(a.name)}</span><span class="grow">${esc(a.email)} · approved ${esc(a.decidedAt)}</span>${a.welcomedAt?`<span class="lock" style="margin:0">Outreach logged ${esc(a.welcomedAt)}</span>`:`<button class="sbtn dark" data-act="welcome" data-arg="${esc(a.id)}">Log outreach</button>`}</div>`).join('')}</div>`}
 function welcome(id){const p=S.me,a=APPS.find(x=>x.id===id);if(!p||!a||a.welcomedAt||!canWelcome(p,a))return;a.welcomedBy=p.name;a.welcomedAt=sd(new Date());saveApp(a);render();toast('Logged. Leadership can now see that '+chapterTitle(a)+' has been contacted.')}
 function freshNote(p){const n=newChapters().filter(c=>inScope(c,p)).length;return n?`<p class="sub">${n} newly approved chapter${n===1?' is':'s are'} in the directory and will show up here with ${n===1?'its':'their'} first monthly report.</p>`:''}
 function routingCard(){const row=(track,g)=>`<tr><td><b>${esc(g)}</b></td><td>${track==='US'?'U.S.':'International'}</td><td>${esc(NOVP.includes(g)?trackPres(track)+' (no regional VP yet)':'VP, '+g+' Region')}</td><td>${esc(PL[track][g].join(', '))}</td></tr>`;
- return `<div class="row sec"><div class="ctitle" style="margin:0">Who interviews whom</div></div><div class="card scroll tight"><table><thead><tr><th>Region</th><th>Track</th><th>Applications go to</th><th>States or countries covered</th></tr></thead><tbody>${['US','INTL'].map(t=>Object.keys(PL[t]).map(g=>row(t,g)).join('')).join('')}</tbody></table></div>
+ return `<div class="row sec"><h2 class="ctitle" style="margin:0">Who interviews whom</h2></div><div class="card scroll tight"><table><thead><tr><th>Region</th><th>Track</th><th>Applications go to</th><th>States or countries covered</th></tr></thead><tbody>${['US','INTL'].map(t=>Object.keys(PL[t]).map(g=>row(t,g)).join('')).join('')}</tbody></table></div>
  <p class="lock">The C-Suite sets this table once. Every new application follows it, and a region without a VP falls back to the National or International President.</p>`}
 function sheetsCard(){const m=[['Pf Total Chapters Counts, and the separate sheet of chapters to interview','This page: every application, its interviewer and its status'],['Regional Directors','The "Who interviews whom" table above'],['New School Chapter Applications','"New chapters to welcome", shown to each State or Country President'],['Global Internal Directory, Chapter Directory tab','The Directory page, which adds a chapter the moment it is approved']];
- return `<div class="row sec"><div class="ctitle" style="margin:0">The sheets this takes over</div></div><div class="card scroll tight"><table><thead><tr><th>Sheet kept by hand today</th><th>In the portal</th></tr></thead><tbody>${m.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table></div>
+ return `<div class="row sec"><h2 class="ctitle" style="margin:0">The sheets this takes over</h2></div><div class="card scroll tight"><table><thead><tr><th>Sheet kept by hand today</th><th>In the portal</th></tr></thead><tbody>${m.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table></div>
  <p class="lock">On the live site each step can also add a row to the Google Sheet you already use, so the sheets stay current while the team moves over.</p>`}
 
 // ----- the global directory: sample chapters plus every approved application -----
@@ -823,16 +922,16 @@ function directory(){const p=S.me,rows=CH.map(c=>({c,pres:CONTACT[c.id][0],email
  rows.sort((a,b)=>a.c.unit.localeCompare(b.c.unit)||a.c.title.localeCompare(b.c.title));
  const uniq=t=>new Set(rows.filter(x=>x.c.track===t).map(x=>x.c.unit)).size,nUS=uniq('US'),nIN=uniq('INTL'),fresh=rows.filter(x=>x.app).length;
  const bars=(title,key)=>{const G={};rows.forEach(x=>{const k=key(x.c),g=G[k]||(G[k]={k,n:0,f:0});g.n++;if(x.app)g.f++});const a=Object.values(G).sort((x,y)=>y.n-x.n||x.k.localeCompare(y.k)),max=Math.max(1,...a.map(g=>g.n));
-  return a.length<2?'':`<div class="chart"><div class="ctitle">${title}</div><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt w mark" tabindex="0" data-tip="${esc(g.k)}: ${g.n} chapter${g.n===1?'':'s'}${g.f?', '+g.f+' added from applications':''}"><i style="width:${(100*g.n/max).toFixed(1)}%"></i><span>${g.n}${g.f?' · '+g.f+' new':''}</span></div>`).join('')}</div></div>`};
+  return a.length<2?'':`<div class="chart"><h2 class="ctitle">${title}</h2><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt w mark" tabindex="0" data-tip="${esc(g.k)}: ${g.n} chapter${g.n===1?'':'s'}${g.f?', '+g.f+' added from applications':''}"><i style="width:${(100*g.n/max).toFixed(1)}%"></i><span>${g.n}${g.f?' · '+g.f+' new':''}</span></div>`).join('')}</div></div>`};
  const where=p.level==='regional'?scopeLabel(p):'all chapters worldwide';
  return `<h1>Global directory</h1><p class="sub">Every chapter with its president and contact, counted by state and country. A chapter is added here the moment its application is approved. Showing ${esc(where)}.</p>
  <div class="tiles"><div class="tile"><b>${rows.length}</b><span>Chapters</span></div>${nIN?`<div class="tile"><b>${nIN}</b><span>Countries</span></div>`:''}${nUS?`<div class="tile"><b>${nUS}</b><span>U.S. states</span></div>`:''}<div class="tile"><b>${fresh}</b><span>Added from applications</span></div></div>
  <div class="charts">${bars('Chapters by region',c=>c.region)}${bars('Chapters by state or country',c=>c.unit)}</div>
- <div class="row sec"><div class="ctitle" style="margin:0">All chapters</div></div>
+ <div class="row sec"><h2 class="ctitle" style="margin:0">All chapters</h2></div>
  <div class="card scroll tight"><table><thead><tr><th>Chapter</th><th>Type</th><th>State / Country</th><th>Region</th><th>President</th><th>Email</th><th>Added</th></tr></thead><tbody>
  ${rows.map(x=>`<tr ${x.app?`class="click" tabindex="0" data-act="dirApp" data-arg="${esc(x.app.id)}"`:''}><td><b>${esc(x.c.title)}</b></td><td>${esc(x.c.type)}</td><td>${esc(x.c.unit)}</td><td>${esc(x.c.region)}</td><td>${esc(x.pres)}</td><td>${esc(x.email)}</td><td>${x.app?`<span class="pill p-ok">New · ${esc(x.app.decidedAt)}</span>`:''}</td></tr>`).join('')}
  </tbody></table></div>
- <p class="lock">Chapters marked New came in through the website form. Click one to see its application and interview notes.</p>`}
+ <p class="lock">Chapters marked New came in through the website form. Select one to see its application and interview notes.</p>`}
 document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg,top=()=>{render();window.scrollTo(0,0)};
  if(a==='pickApply'){if(S.me)return;S.pick='apply';S.done=null;S.msg=null;top()}
  else if(a==='applyBack'){if(S.me)return;S.pick=null;S.done=null;S.msg=null;top()}
