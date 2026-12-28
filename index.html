@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Perception Portal Demo</title>
@@ -115,6 +115,20 @@ td.act{text-align:right;white-space:nowrap;padding-right:0}
 .next{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:var(--btn);border-radius:16px;padding:14px 20px;margin-bottom:44px;font-size:15px}.next b{font-weight:500}.next .grow{flex:1;min-width:180px;color:var(--mute)}
 a.btn,a.sbtn{text-decoration:none;display:inline-block}
 .mlink{font:400 13px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);word-break:break-all}
+.p-info{color:#3f5f66;background:#dfeaeb}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:36px}
+.flow>div{background:var(--btn);border-radius:16px;padding:16px 18px 18px;font-size:14px;line-height:1.45;color:var(--mute)}
+.flow b{display:block;font:400 22px/1.25 var(--disp);color:var(--ink);margin-bottom:6px}
+.tl{list-style:none;margin:18px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 14px 24px;font-size:15px}
+.tl li::before{content:'';position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--brand)}
+.tl li::after{content:'';position:absolute;left:4px;top:21px;bottom:-6px;width:1px;background:#a9b3ae}
+.tl li:last-child{padding-bottom:0}.tl li:last-child::after{display:none}
+.tl small{display:inline-block;margin-left:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.tl small.d{color:var(--mute);letter-spacing:.04em;text-transform:none;font-size:13px}
+.rid{font-size:12px;letter-spacing:.06em;color:var(--mute);margin-top:2px}
+.bt.w>i{max-width:calc(100% - 104px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,tr.click:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 </style>
 </head>
@@ -165,7 +179,15 @@ const ACCOUNTS=[
  {id:'sm',tag:'Executive',name:'Social Media lead',level:'executive',department:'social_media',position:'Team lead'},
  {id:'usp',tag:'Regional',name:'U.S. National President',level:'regional',track:'US',region:'',position:'National President'},
  {id:'ne',tag:'Regional',name:'VP, Northeast Region',level:'regional',track:'US',region:'Northeast',position:'Regional VP'},
+ {id:'midw',tag:'Regional',name:'VP, Midwest Region',level:'regional',track:'US',region:'Midwest',position:'Regional VP'},
+ {id:'south',tag:'Regional',name:'VP, Southern Region',level:'regional',track:'US',region:'Southern',position:'Regional VP'},
+ {id:'west',tag:'Regional',name:'VP, Western Region',level:'regional',track:'US',region:'Western',position:'Regional VP'},
+ {id:'intp',tag:'Regional',name:'International President',level:'regional',track:'INTL',region:'',position:'International President'},
  {id:'eu',tag:'Regional',name:'VP, Europe Region',level:'regional',track:'INTL',region:'Europe',position:'Regional VP'},
+ {id:'mena',tag:'Regional',name:'VP, MENA Region',level:'regional',track:'INTL',region:'MENA',position:'Regional VP'},
+ {id:'afr',tag:'Regional',name:'VP, Africa Region',level:'regional',track:'INTL',region:'Africa',position:'Regional VP'},
+ {id:'apac',tag:'Regional',name:'VP, Asia-Pacific Region',level:'regional',track:'INTL',region:'Asia-Pacific',position:'Regional VP'},
+ {id:'lac',tag:'Regional',name:'VP, Latin America & Caribbean Region',level:'regional',track:'INTL',region:'Latin America & Caribbean',position:'Regional VP'},
  {id:'ma',tag:'State / Country',name:'State President, Massachusetts',level:'state_country',track:'US',unit:'Massachusetts',position:'President'},
  {id:'fra',tag:'State / Country',name:'Country President, France',level:'state_country',track:'INTL',unit:'France',position:'President'},
  {id:'cp',tag:'Local chapter',name:'Chapter President, Lincoln High',level:'local',track:'US',unit:'Massachusetts',chapterId:'c1',position:'President'},
@@ -233,7 +255,7 @@ let UREP={},RREP={};
  REGIONS.forEach(g=>MONTHS.forEach((m,mi)=>{const skip=r();if(mi===0?(g.region==='Northeast'||skip<0.5):skip<0.1)return;
   RREP[g.track+'|'+g.region+'|'+m.v]={topUnit:pick(UNITS.filter(u=>u.region===g.region)).unit+': every chapter reported on time',under:'None this month',atRisk:'None',trends:pick(['Recruitment picked up after the start of term','Event attendance dipped around exams','More chapters are distributing kits through libraries']),expansion:pick(['None active','Exploring one new location; first call scheduled']),launched:'None',development:'Monthly check-in held with all presidents',summary:pick(SUM),decisions:pick(['None','None','Approval for a regional kit drive']),submittedBy:'Regional VP',submittedAt:new Date(dueDate(m.v,15).getTime()-864e5),daysLate:r()<0.8?0:1+Math.floor(r()*3),reviewed:mi>0}}))})();
 // what this browser tab has added on top of the sample data
-let MINE={rep:{},urep:{},rrep:{},remind:{},added:[],meet:{}};
+let MINE={rep:{},urep:{},rrep:{},remind:{},added:[],meet:{},apps:{}};
 function zoomOk(s){try{const u=new URL(s);return typeof s==='string'&&s.length<300&&!/\s/.test(s)&&u.protocol==='https:'&&(u.hostname==='zoom.us'||u.hostname.endsWith('.zoom.us'))}catch(e){return false}}
 function okAcct(a){if(!a||typeof a!=='object'||a.added!==true||typeof a.name!=='string'||typeof a.id!=='string'||!/^x\d+$/.test(a.id))return false;
  if(a.level==='csuite')return true;
@@ -243,7 +265,7 @@ function okAcct(a){if(!a||typeof a!=='object'||a.added!==true||typeof a.name!=='
  if(a.level==='local')return CH.some(c=>c.id===a.chapterId&&c.track===a.track&&c.unit===a.unit);
  return false}
 try{const s=JSON.parse(sessionStorage.getItem('pfdemo2')||'null'),obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
- if(obj(s)){['rep','urep','rrep','remind','meet'].forEach(k=>{if(obj(s[k]))MINE[k]=s[k]});if(Array.isArray(s.added))MINE.added=s.added.filter(okAcct).slice(0,50)}}catch(e){}
+ if(obj(s)){['rep','urep','rrep','remind','meet','apps'].forEach(k=>{if(obj(s[k]))MINE[k]=s[k]});if(Array.isArray(s.added))MINE.added=s.added.filter(okAcct).slice(0,50)}}catch(e){}
 // Saved data is rebuilt field by field: numbers become numbers, text becomes capped text, anything else is dropped.
 (function(){const str=(x,n)=>typeof x==='string'?x.slice(0,n):'',num=x=>{const v=Number(x);return Number.isFinite(v)&&v>=0&&v<=10000000?v:0};
  const clean=(r,nums,texts)=>{if(!r||typeof r!=='object')return null;const o={};nums.forEach(k=>o[k[0]]=num(r[k[0]]));texts.forEach(k=>o[k[0]]=str(r[k[0]],2000));
@@ -327,19 +349,20 @@ function scopeLabel(p){switch(p.level){
 function status(r){if(!r)return['Missing','p-miss'];if(r.daysLate>=2)return['Flagged late','p-flag'];if(r.daysLate>0)return['Late','p-late'];return['On time','p-ok']}
 
 // ---------- state & views ----------
-let S={pick:null,dept:null,me:null,view:'',month:MONTHS[0].v,open:null,msg:null,openUp:null,photo:null,editMeet:null,pf:{level:'local'}};
+let S={pick:null,dept:null,me:null,view:'',month:MONTHS[0].v,open:null,msg:null,openUp:null,photo:null,editMeet:null,pf:{level:'local'},app:null,af:'open',done:null};
 function pages(p){const a=[];
  if(p.level==='local')a.push(['report','Monthly report']);
  if(p.level!=='local'&&chain(p))a.push(['dash','Reports dashboard']);
  if(p.level==='executive'&&DD[p.department])a.push(['dept',DD[p.department].name+' dashboard']);
  if(canDepts(p))a.push(['dept','Departments']);
+ if(canApps(p))a.push(['apps','Applications'],['dir','Directory']);
  if(upKind(p))a.push(['up',upKind(p)==='u'?(p.track==='US'?'State report':'Country report'):'Regional report']);
  a.push(['meet','Meetings']);
  a.push(['hubs','Resources']);
  if(p.level==='csuite')a.push(['people','People & roles']);
  if(csr(p)==='coo')a.sort((x,y)=>(y[0]==='dept')-(x[0]==='dept'));return a}
-function go(v){S.view=v;S.open=null;S.msg=null;S.editMeet=null;S.openUp=null;S.photo=null;render();window.scrollTo(0,0)}
-function login(id){const a=ACCOUNTS.find(a=>a.id===id);if(!a)return;S.pick=null;S.me=a;go(pages(a)[0][0])}
+function go(v){S.view=v;S.app=null;S.open=null;S.msg=null;S.editMeet=null;S.openUp=null;S.photo=null;render();window.scrollTo(0,0)}
+function login(id){const a=ACCOUNTS.find(a=>a.id===id);if(!a)return;S.pick=null;S.af='open';S.me=a;go(pages(a)[0][0])}
 function logout(){S.me=null;render()}
 
 function render(){
@@ -351,13 +374,15 @@ function render(){
  <p class="sub">Each department has its own dashboard, resources and team meeting.</p>
  <div class="grid">${[['cm','Chapter Management','Sees every chapter and every report'],['fr','Fundraising','Funds raised, spent and held by chapters'],['pt','Partnerships','New partnerships and advocacy work'],['sm','Social Media','Posts and follower counts']].map(d=>`<button class="acct" data-act="login" data-arg="${d[0]}"><span class="tag">Department</span><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
  <p style="margin-top:28px"><button class="sbtn" data-act="pickBack">Back</button></p></main>`;return}
+ if(!S.me&&S.pick==='apply'){$('#app').innerHTML=applyPage();return}
  if(!S.me){$('#app').innerHTML=`<main><span class="tag">Leadership portal</span><h1>Sign in</h1>
  <p class="sub">On the real site this screen is a normal email sign-in. In this demo, pick an account to see what that person would see.</p>
- <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':a.id==='ceo'?'pickCsuite':'login'}" data-arg="${a.id}"><span class="tag">${esc(a.tag)}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div></main>`;return}
+ <div class="grid">${ACCOUNTS.filter(a=>a.added||FRONT.includes(a.id)).map(a=>`<button class="acct" data-act="${a.id==='cm'?'pickExec':a.id==='ceo'?'pickCsuite':'login'}" data-arg="${a.id}"><span class="tag">${esc(a.tag)}</span><b>${esc(CARD[a.id]||a.name)}</b><small>Sign in as this person</small></button>`).join('')}</div>
+ <div class="card"><span class="tag">Public website · no account needed</span><h3>Start-a-chapter form</h3><p class="sub">The join form on the foundation's website. Send one in and watch it land in the pending list and reach the director who interviews for that state or country.</p><p style="margin-top:20px"><button class="btn" data-act="pickApply">Open the form</button></p></div></main>`;return}
  const p=S.me,pg=pages(p);if(!pg.some(x=>x[0]===S.view))S.view=pg[0][0];
- const body={hubs,report,dash,people,up:upReport,meet:meetings,dept}[S.view]();
+ const body={hubs,report,dash,people,up:upReport,meet:meetings,dept,apps,dir:directory}[S.view]();
  $('#app').innerHTML=`<header><div class="logo">perception foundation.</div>
- <nav>${pg.map(x=>`<button class="${x[0]===S.view?'on':''}" data-act="go" data-arg="${x[0]}">${x[1]}${x[0]==='dash'&&inboxItems(p).length?`<span class="badge">${inboxItems(p).length}</span>`:''}</button>`).join('')}</nav>
+ <nav>${pg.map(x=>`<button class="${x[0]===S.view?'on':''}" data-act="go" data-arg="${x[0]}">${x[1]}${navCount(p,x[0])?`<span class="badge">${navCount(p,x[0])}</span>`:''}</button>`).join('')}</nav>
  <div class="who"><b>${esc(p.name)}</b><button class="link" data-act="logout">Switch account</button></div></header><main>${nextBar(p)}${body}</main>`}
 
 function hubs(){const p=S.me,mine=HUBS.filter(h=>h.ok(p)),hidden=HUBS.length-mine.length;
@@ -400,9 +425,9 @@ function dashData(m){const p=S.me,rows=CH.filter(c=>inScope(c,p)).map(c=>({c,r:R
 function dash(){const p=S.me,d=dashData(S.month),n=x=>x==null?'':Number(x).toLocaleString('en-US');
  const open=S.open&&d.rows.find(x=>x.c.id===S.open);
  return `<h1>Reports dashboard</h1><p class="sub">Showing ${esc(scopeLabel(p))}. Chapters outside your scope never reach this page.</p>
- ${inboxCard(p)}
+ ${inboxCard(p)}${p.level==='state_country'?welcomeCard(p):''}
  <div class="card"><div class="row"><label style="margin:0">Month</label>${monthSel()}<b>${d.sub} of ${d.rows.length} chapters have reported</b></div>
- <div class="bar"><i style="width:${d.rows.length?100*d.sub/d.rows.length:0}%"></i></div></div>
+ <div class="bar"><i style="width:${d.rows.length?100*d.sub/d.rows.length:0}%"></i></div>${freshNote(p)}</div>
  <div class="tiles"><div class="tile"><b>${n(d.t.totalMembers)}</b><span>Members</span></div><div class="tile"><b>${n(d.t.eventsHeld)}</b><span>Events held</span></div>
  <div class="tile"><b>${n(d.t.kitsDistributed)}</b><span>Sensory kits distributed</span></div><div class="tile"><b>${n(d.t.volunteerHours)}</b><span>Volunteer hours</span></div>
  <div class="tile"><b>$${n(d.t.fundsRaised)}</b><span>Funds raised</span></div></div>
@@ -596,6 +621,229 @@ document.addEventListener('change',function(e){const d=e.target.dataset||{};
  if(d.act==='pf'&&(d.f==='name'||d.f==='level')){S.pf[d.f]=String(e.target.value).slice(0,80);if(d.f==='level'){S.msg=null;render()}}
  if(d.act==='photo'){const f=e.target.files&&e.target.files[0];if(!f)return;if(!/^image\/(jpeg|png|gif|webp|heic|heif)$/.test(f.type)||f.size>15e6){toast('Choose a photo (JPEG or PNG) under 15 MB.');e.target.value='';return}const rd=new FileReader();
   rd.onload=function(){const im=new Image();im.onload=function(){const k=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.photo=cv.toDataURL('image/jpeg',0.8);const pv=$('#photoPrev');if(pv){pv.src=S.photo;pv.hidden=false}};im.onerror=function(){toast('That file could not be read as an image.')};im.src=rd.result};rd.readAsDataURL(f)}});
+// ---------- chapter applications: website form -> pending list -> interview with the regional director -> global directory ----------
+// Which region a state or country belongs to. This one table decides who interviews each applicant.
+const PL={US:{Northeast:['Connecticut','Maine','Massachusetts','New Hampshire','New Jersey','New York','Pennsylvania','Rhode Island','Vermont'],
+  Midwest:['Illinois','Indiana','Iowa','Kansas','Michigan','Minnesota','Missouri','Nebraska','North Dakota','Ohio','South Dakota','Wisconsin'],
+  Southern:['Alabama','Arkansas','Delaware','Florida','Georgia','Kentucky','Louisiana','Maryland','Mississippi','North Carolina','Oklahoma','South Carolina','Tennessee','Texas','Virginia','Washington D.C.','West Virginia'],
+  Western:['Alaska','Arizona','California','Colorado','Hawaii','Idaho','Montana','Nevada','New Mexico','Oregon','Utah','Washington','Wyoming']},
+ INTL:{Europe:['Albania','Austria','Belgium','Bosnia and Herzegovina','Bulgaria','Croatia','Czechia','Denmark','Finland','France','Germany','Greece','Hungary','Ireland','Italy','Netherlands','North Macedonia','Norway','Poland','Portugal','Romania','Serbia','Spain','Sweden','Switzerland','Ukraine','United Kingdom'],
+  MENA:['Bahrain','Egypt','Iraq','Jordan','Kuwait','Lebanon','Morocco','Oman','Qatar','Saudi Arabia','Tunisia','Türkiye','United Arab Emirates'],
+  Africa:['Algeria','Cameroon','Ethiopia','Ghana','Kenya','Nigeria','Rwanda','Senegal','South Africa','Tanzania','Uganda','Zambia','Zimbabwe'],
+  'Asia-Pacific':['Afghanistan','Australia','Bangladesh','China','India','Indonesia','Japan','Kazakhstan','Malaysia','Nepal','New Zealand','Pakistan','Philippines','Singapore','South Korea','Sri Lanka','Thailand','Vietnam'],
+  'Latin America & Caribbean':['Argentina','Brazil','Chile','Colombia','Dominican Republic','Ecuador','Jamaica','Peru','Trinidad and Tobago','Venezuela'],
+  'North America':['Canada','Mexico']}};
+const NOVP=['North America']; // no regional VP for these yet, so they go to the International President
+const DAY=864e5,NOW=Date.now(),ago=n=>new Date(NOW-n*DAY),sd=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,DATE=/^\d{4}-\d\d-\d\d$/,low=x=>String(x).trim().toLowerCase();
+const AROLE=['Chapter President','Chapter Co-President','Vice President','Secretary or Treasurer','Not sure yet'],ATYPE=['School','University','Community'],ASTAT=['new','scheduled','approved','declined','dup'];
+function longDate(s){const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+function placeRegion(track,unit){const t=PL[track]||{};for(const g in t)if(t[g].includes(unit))return g;return null}
+function trackPres(track){return track==='US'?'U.S. National President':'International President'}
+function ownerName(a){return NOVP.includes(a.region)?trackPres(a.track):'VP, '+a.region+' Region'}
+function ownerAcct(a){const reg=NOVP.includes(a.region)?'':a.region;return ACCOUNTS.find(x=>!x.added&&x.level==='regional'&&x.track===a.track&&(x.region||'')===reg)}
+function assigned(p,a){return !!p&&p.level==='regional'&&p.track===a.track&&(p.region||'')===(NOVP.includes(a.region)?'':a.region)}
+// the same checks the real site would run on the server
+function canApps(p){return !!p&&(p.level==='csuite'||p.level==='regional'||(p.level==='executive'&&p.department==='chapter_management'))}
+function appScope(p,a){return canApps(p)&&(p.level!=='regional'||(p.track===a.track&&(!p.region||p.region===a.region)))}
+function canDecide(p,a){return !!p&&(p.level==='csuite'||p.level==='regional')&&appScope(p,a)}
+function isOpen(a){return a.status==='new'||a.status==='scheduled'}
+function chapterTitle(a){return a.club||(a.school+' Perception Club')}
+function unitHasPres(a){return UNITS.some(u=>u.track===a.track&&u.unit===a.unit)}
+function welcomer(a){return unitHasPres(a)?(a.track==='US'?'State':'Country')+' President, '+a.unit:ownerName(a)}
+function canWelcome(p,a){return !!p&&a.status==='approved'&&((p.level==='state_country'&&p.track===a.track&&p.unit===a.unit)||(!unitHasPres(a)&&assigned(p,a)))}
+
+// sample applications, dated relative to today
+const WHY=['Two students at our school are autistic and there is nowhere for them to meet people who understand. I want to start that place.','Our school has no neurodiversity club. Five friends and a teacher are ready to begin this term.','I volunteer at a therapy centre nearby and want to bring sensory kits and awareness events to my school.','I found the foundation online and want my community to have a chapter of its own.'];
+function seedApp(n,days,track,unit,name,school,type,city,grade,x){return Object.assign({id:'A-'+n,at:ago(days),track,unit,region:placeRegion(track,unit),name,email:name.toLowerCase().replace(/[^a-z]+/g,'.')+'@example.org',phone:'',grade,role:'Chapter President',type,school,club:'',advisor:'',city,why:WHY[n%4],status:'new',interviewAt:'',notes:'',decidedBy:'',decidedAt:'',welcomedBy:'',welcomedAt:''},x||{})}
+let APPS=[
+ seedApp(1031,34,'US','Massachusetts','Priya Raman','Brookfield Academy','School','Worcester','11th grade',{advisor:'Ms. Alvarez',status:'approved',interviewAt:iso(ago(22)),notes:'Six committed members and a faculty advisor. Ready to start this term.',decidedBy:'VP, Northeast Region',decidedAt:sd(ago(20))}),
+ seedApp(1032,30,'INTL','France','Camille Laurent','Collège Jean Moulin','School','Lyon','Première',{status:'approved',interviewAt:iso(ago(21)),notes:'Strong plan for an awareness week. Advisor confirmed by email.',decidedBy:'VP, Europe Region',decidedAt:sd(ago(18)),welcomedBy:'Country President, France',welcomedAt:sd(ago(15))}),
+ seedApp(1033,27,'US','Texas','Jordan Whitfield','Cypress Lake High School','School','Houston','10th grade',{status:'declined',interviewAt:iso(ago(18)),notes:'No advisor and only one member so far. Invited to apply again next term.',decidedBy:'VP, Southern Region',decidedAt:sd(ago(16))}),
+ seedApp(1034,21,'INTL','Kenya','Amani Otieno','Mombasa Youth Centre','Community','Mombasa','University, 1st year',{club:'Mombasa Youth Chapter',status:'approved',interviewAt:iso(ago(11)),notes:'Already runs weekend sessions with twelve volunteers.',decidedBy:'VP, Africa Region',decidedAt:sd(ago(9))}),
+ seedApp(1035,12,'US','New York','Daniel Okafor','Queensbridge High School','School','New York City','11th grade',{advisor:'Mr. Rosen',status:'scheduled',interviewAt:iso(ago(-3))}),
+ seedApp(1036,10,'INTL','Poland','Zofia Nowak','Liceum im. Kopernika','School','Kraków','Klasa 2',{status:'scheduled',interviewAt:iso(ago(-2))}),
+ seedApp(1037,9,'US','Michigan','Marcus Bell','Grand River Central High','School','Grand Rapids','12th grade',{phone:'(616) 555-0142'}),
+ seedApp(1038,6,'INTL','India','Ananya Deshmukh','Sunrise Public School','School','Pune','Class 11'),
+ seedApp(1039,5,'US','New Jersey','Sofia Marino','Elmwood High School','School','Trenton','10th grade'),
+ seedApp(1040,4,'INTL','Canada','Liam Tremblay','Maple Ridge Collegiate','School','Ottawa','Grade 11'),
+ seedApp(1041,3,'US','New Jersey','Sofia Marino','Elmwood High School','School','Trenton','10th grade',{club:'Elmwood Perception Club'}),
+ seedApp(1042,1,'INTL','United Arab Emirates','Layla Haddad','Dune Crest International School','School','Dubai','Year 12'),
+ seedApp(1043,0,'US','California','Ethan Park','Redwood Shore University','University','San Jose','Sophomore',{role:'Chapter Co-President'})
+];
+const SEEDED=new Set(APPS.map(a=>a.id));
+// Saved applications are rebuilt field by field, like saved reports. A sample application can only have its progress changed.
+function cleanApp(id,r,base){const s=(x,n)=>typeof x==='string'?x.slice(0,n):'';if(!r||typeof r!=='object')return null;let o=base;
+ if(!o){const region=placeRegion(r.track,r.unit),at=new Date(r.at);if(!region||isNaN(at)||!s(r.name,80).trim()||!EMAIL.test(s(r.email,120))||!s(r.school,100).trim())return null;
+  o={id,at,track:r.track,unit:r.unit,region,name:s(r.name,80),email:s(r.email,120),phone:s(r.phone,30),grade:s(r.grade,40),role:AROLE.includes(r.role)?r.role:AROLE[0],type:ATYPE.includes(r.type)?r.type:ATYPE[0],school:s(r.school,100),club:s(r.club,100),advisor:s(r.advisor,80),city:s(r.city,80),why:s(r.why,2000)}}
+ o.status=ASTAT.includes(r.status)?r.status:'new';o.interviewAt=DATE.test(r.interviewAt)?r.interviewAt:'';o.notes=s(r.notes,2000);o.decidedBy=s(r.decidedBy,80);o.decidedAt=s(r.decidedAt,20);o.welcomedBy=s(r.welcomedBy,80);o.welcomedAt=s(r.welcomedAt,20);
+ if(isOpen(o)){o.decidedBy='';o.decidedAt=''}if(o.status!=='approved'){o.welcomedBy='';o.welcomedAt=''}return o}
+(function(){const saved=MINE.apps;let extra=0;Object.keys(saved).sort().forEach(id=>{const base=APPS.find(a=>a.id===id);let o=null;
+ if(/^A-\d{4,6}$/.test(id)&&(base||extra<50))o=cleanApp(id,saved[id],base);
+ if(!o){delete saved[id];return}
+ if(!base){APPS.push(o);extra++}saved[id]=o})})();
+function saveApp(a){MINE.apps[a.id]=a;persist()}
+function nextId(){return 'A-'+(Math.max(...APPS.map(a=>+a.id.slice(2)))+1)}
+function dupOf(a){const n=x=>+x.id.slice(2);return APPS.find(b=>n(b)<n(a)&&b.status!=='declined'&&(low(b.email)===low(a.email)||(b.track===a.track&&b.unit===a.unit&&low(b.school)===low(a.school))))||null}
+function dupNote(a){const d=dupOf(a);if(d)return 'same '+(low(d.email)===low(a.email)?'email':'school')+' as '+d.id+' ('+d.name+')';
+ const c=CH.find(c=>c.track===a.track&&c.unit===a.unit&&low(c.title)===low(chapterTitle(a)));return c?'"'+c.title+'" is already in the directory':''}
+// approved applications become directory rows
+function newChapters(){return APPS.filter(a=>a.status==='approved').map(a=>({id:a.id,title:chapterTitle(a),type:a.type,track:a.track,region:a.region,unit:a.unit,app:a}))}
+function unitCount(a){return CH.filter(c=>c.track===a.track&&c.unit===a.unit).length+APPS.filter(b=>b.status==='approved'&&b.track===a.track&&b.unit===a.unit).length}
+function navCount(p,view){if(view==='dash')return inboxItems(p).length;if(view==='apps')return APPS.filter(a=>isOpen(a)&&assigned(p,a)).length;return 0}
+function appStat(a){return{new:['Waiting for interview','p-late'],scheduled:['Interview booked','p-info'],approved:['Approved','p-ok'],declined:['Declined','p-flag'],dup:['Duplicate','p-miss']}[a.status]}
+function waitDays(a){return Math.floor((NOW-a.at)/DAY)}
+// every step an application has been through; the ones marked auto need nobody to do anything
+function appSteps(a){const dn=dupNote(a),n=unitCount(a),st=[[sd(a.at),'Form submitted on the website',0],['','Logged in the pending applications list as '+a.id,1],
+  ['',dn?'Duplicate check: '+dn:'Duplicate check: no earlier application or chapter matches',1],
+  ['','Sent to '+ownerName(a)+': '+(NOVP.includes(a.region)?a.region+' has no regional VP yet':a.unit+' is in the '+a.region+' region'),1]];
+ if(a.interviewAt)st.push(['','Interview booked for '+longDate(a.interviewAt),0]);
+ if(a.status==='approved'){st.push([a.decidedAt,'Approved by '+a.decidedBy,0],['','Added to the global directory: '+a.unit+' now has '+n+' chapter'+(n===1?'':'s'),1],
+   ['',welcomer(a)+' asked to welcome the new chapter'+(unitHasPres(a)?'':' ('+a.unit+' has no '+(a.track==='US'?'State':'Country')+' President yet)'),1]);
+  if(a.welcomedAt)st.push([a.welcomedAt,'Outreach logged by '+a.welcomedBy,0])}
+ if(a.status==='declined')st.push([a.decidedAt,'Declined by '+a.decidedBy,0]);
+ if(a.status==='dup')st.push([a.decidedAt,'Closed as a duplicate by '+a.decidedBy,0]);
+ return `<ul class="tl">${st.map(x=>`<li>${esc(x[1])}${x[2]?'<small>Automatic</small>':''}${x[0]?`<small class="d">${esc(x[0])}</small>`:''}</li>`).join('')}</ul>`}
+
+// ----- the public form (stands in for the join form on the website) -----
+const AFIELDS=['afName','afEmail','afPhone','afGrade','afRole','afType','afSchool','afClub','afAdvisor','afCity','afPlace','afWhy'];
+function applyPage(){const a=S.done&&APPS.find(x=>x.id===S.done);
+ if(a){const o=ownerAcct(a);return `<main><div class="sheet"><span class="tag">Application ${esc(a.id)}</span><h1>Application received</h1>
+  <p class="sub">The applicant sees a thank-you message. Behind it, the portal has already done the steps below, with nobody opening a spreadsheet.</p>
+  <div class="card">${appSteps(a)}</div>
+  <div class="card"><div class="row">${o?`<button class="btn" data-act="seeAs" data-arg="${esc(a.id)}">See it as ${esc(o.name)}</button>`:''}<button class="sbtn" data-act="applyAgain">Send another</button><button class="sbtn" data-act="applyBack">Back to sign-in</button></div></div></div></main>`}
+ const opt=arr=>arr.map(v=>`<option>${esc(v)}</option>`).join(''),og=(label,track,list)=>`<optgroup label="${esc(label)}">${list.slice().sort((x,y)=>x.localeCompare(y)).map(u=>`<option value="${esc(track+'|'+u)}">${esc(u)}</option>`).join('')}</optgroup>`,all=t=>[].concat(...Object.values(PL[t]));
+ return `<main><div class="sheet"><span class="tag">Public website · no account needed</span><h1>Start a Perception chapter</h1>
+ <p class="sub">This stands in for the join form on the foundation's website. In this demo, what you type stays in this browser tab.</p>
+ <div class="card"><h3>About you</h3><div class="form">
+  <div><label for="afName">Full name</label><input id="afName" maxlength="80" autocomplete="off"></div>
+  <div><label for="afEmail">Email</label><input id="afEmail" type="email" maxlength="120" autocomplete="off"></div>
+  <div><label for="afPhone">Phone (optional)</label><input id="afPhone" maxlength="30" autocomplete="off"></div>
+  <div><label for="afGrade">Grade or year</label><input id="afGrade" maxlength="40" placeholder="e.g. 11th grade"></div>
+  <div><label for="afRole">Position you are applying for</label><select id="afRole">${opt(AROLE)}</select></div></div></div>
+ <div class="card"><h3>Your chapter</h3><div class="form">
+  <div><label for="afType">Chapter type</label><select id="afType">${opt(ATYPE)}</select></div>
+  <div><label for="afSchool">School or organisation</label><input id="afSchool" maxlength="100"></div>
+  <div><label for="afClub">Chapter name (optional)</label><input id="afClub" maxlength="100"></div>
+  <div><label for="afAdvisor">Faculty advisor (optional)</label><input id="afAdvisor" maxlength="80"></div>
+  <div><label for="afCity">City</label><input id="afCity" maxlength="80"></div>
+  <div><label for="afPlace">State or country</label><select id="afPlace"><option value="">Choose one</option>${og('United States','US',all('US'))}${og('Outside the United States','INTL',all('INTL'))}</select></div>
+  <div class="wide"><label for="afWhy">Why do you want to start a chapter?</label><textarea id="afWhy" maxlength="2000"></textarea></div></div></div>
+ <div class="card"><label class="row" style="color:var(--ink)"><input type="checkbox" id="afTerms" style="width:auto"> I agree to the terms for chapter leaders</label>
+ <div class="row" style="margin-top:12px"><button class="btn" data-act="applySubmit">Send application</button><button class="sbtn" data-act="applySample">Fill in a sample</button><button class="sbtn" data-act="applyBack">Back to sign-in</button><span class="msg ${S.msg?S.msg[0]:''}">${S.msg?esc(S.msg[1]):''}</span></div></div></div></main>`}
+function applySample(){if(S.me||S.pick!=='apply'||S.done)return;const v={afName:'Hannah Kowalski',afEmail:'hannah.kowalski@example.org',afPhone:'',afGrade:'11th grade',afRole:AROLE[0],afType:'School',afSchool:'Lakeview Northern High',afClub:'',afAdvisor:'Mr. Dawson',afCity:'Ann Arbor',afPlace:'US|Michigan',afWhy:'My younger brother is autistic and our school has no club for neurodiversity. Eight of us want to run sensory-friendly events and build kits for the local library.'};
+ AFIELDS.forEach(k=>{$('#'+k).value=v[k]});$('#afTerms').checked=true}
+function applySubmit(){if(S.me||S.pick!=='apply'||S.done)return;const keep={};AFIELDS.forEach(k=>keep[k]=$('#'+k).value);const terms=$('#afTerms').checked,v=k=>keep[k].trim();
+ const fail=t=>{S.msg=['err',t];render();AFIELDS.forEach(k=>{$('#'+k).value=keep[k]});$('#afTerms').checked=terms};
+ const pl=v('afPlace').split('|'),region=placeRegion(pl[0],pl[1]);
+ if(!v('afName'))return fail('Enter your full name.');
+ if(!EMAIL.test(v('afEmail'))||v('afEmail').length>120)return fail('Enter a valid email address.');
+ if(!v('afGrade'))return fail('Enter your grade or year.');
+ if(!v('afSchool'))return fail('Enter the name of your school or organisation.');
+ if(!v('afCity'))return fail('Enter your city.');
+ if(!region)return fail('Choose your state or country.');
+ if(v('afWhy').length<20)return fail('Tell us in a sentence or two why you want to start a chapter.');
+ if(!terms)return fail('Tick the box to agree before sending.');
+ if(APPS.filter(a=>!SEEDED.has(a.id)).length>=50)return fail('This demo holds up to 50 new applications.');
+ const a={id:nextId(),at:new Date(),track:pl[0],unit:pl[1],region,name:v('afName').slice(0,80),email:v('afEmail'),phone:v('afPhone').slice(0,30),grade:v('afGrade').slice(0,40),role:AROLE.includes(keep.afRole)?keep.afRole:AROLE[0],type:ATYPE.includes(keep.afType)?keep.afType:ATYPE[0],
+  school:v('afSchool').slice(0,100),club:v('afClub').slice(0,100),advisor:v('afAdvisor').slice(0,80),city:v('afCity').slice(0,80),why:v('afWhy').slice(0,2000),status:'new',interviewAt:'',notes:'',decidedBy:'',decidedAt:'',welcomedBy:'',welcomedAt:''};
+ APPS.push(a);saveApp(a);S.done=a.id;S.msg=null;render();window.scrollTo(0,0)}
+function seeAs(id){const a=APPS.find(x=>x.id===id),o=a&&ownerAcct(a);if(S.me||!o)return;S.pick=null;S.done=null;S.me=o;go('apps');S.af='open';S.app=id;render()}
+
+// ----- the pending list, for the people who interview and the people who oversee -----
+function apps(){const p=S.me,L=APPS.filter(a=>appScope(p,a)).sort((x,y)=>y.at-x.at||y.id.localeCompare(x.id)),of=s=>L.filter(a=>s.includes(a.status));
+ const F={open:['Open',of(['new','scheduled'])],approved:['Approved',of(['approved'])],closed:['Declined or duplicate',of(['declined','dup'])],all:['All',L]},f=F[S.af]?S.af:'open',rows=F[f][1],wide=!p.region,top=p.level!=='regional',cur=S.app&&L.find(a=>a.id===S.app);
+ const week=L.filter(a=>NOW-a.at<7*DAY).length,nw=of(['new']).length,bk=of(['scheduled']).length,ok=of(['approved']).length;
+ const where=p.level==='regional'?(p.region?'the '+p.region+' region':(p.track==='US'?'the United States':'outside the United States')):'every state and country';
+ return `<h1>Chapter applications</h1><p class="sub">Every time someone sends the join form on the website, it lands here by itself and goes to the director who interviews for that state or country. Showing applications from ${esc(where)}.</p>
+ <div class="flow"><div><span class="tag">1 · Website form</span><b>${week} this week</b>Sent in by applicants. No account needed.</div>
+ <div><span class="tag">2 · Pending list</span><b>${nw+bk} open</b>Logged here and checked for duplicates.</div>
+ <div><span class="tag">3 · Interview</span><b>${bk} booked, ${nw} to book</b>Sent to the regional director for that place.</div>
+ <div><span class="tag">4 · Global directory</span><b>${ok} added</b>Approved chapters are filed with president and email.</div></div>
+ ${p.level==='regional'?welcomeCard(p):''}
+ <div class="row sec"><div class="chips">${Object.keys(F).map(k=>`<button class="sbtn${k===f?' dark':''}" data-act="appFilter" data-arg="${k}">${F[k][0]} · ${F[k][1].length}</button>`).join('')}</div></div>
+ <div class="card scroll tight"><table><thead><tr><th>Applicant</th><th>School or organisation</th><th>State / Country</th>${wide?'<th>Sent to</th>':''}<th>Received</th><th>Status</th><th></th></tr></thead><tbody>
+ ${rows.length?rows.map(a=>{const st=appStat(a),late=a.status==='new'&&waitDays(a)>=7,nk='a|'+a.id;
+  return `<tr class="click" tabindex="0" data-act="appOpen" data-arg="${esc(a.id)}"><td><b>${esc(a.name)}</b><div class="rid">${esc(a.id)}</div></td><td>${esc(a.school)}</td><td>${esc(a.unit)}</td>${wide?`<td>${esc(ownerName(a))}</td>`:''}<td>${sd(a.at)}</td>
+  <td><span class="pill ${st[1]}">${st[0]}</span>${isOpen(a)&&dupNote(a)?' <span class="pill p-miss">Possible duplicate</span>':''}${late?`<div class="streak">Waiting ${waitDays(a)} days</div>`:''}</td>
+  <td class="act">${late&&!assigned(p,a)?(MINE.remind[nk]?`<span class="lock" style="margin:0">Nudged ${esc(MINE.remind[nk])}</span>`:`<button class="sbtn" data-act="appNudge" data-arg="${esc(a.id)}">Nudge director</button>`):''}</td></tr>`}).join(''):`<tr><td colspan="${wide?7:6}" style="color:var(--mute)">Nothing here right now.</td></tr>`}
+ </tbody></table></div>
+ <p class="lock">Click an application to read it${top&&p.level!=='csuite'?'':' and record the interview'}.</p>
+ <div id="appDetail">${cur?appDetail(p,cur):''}</div>
+ ${top?routingCard()+sheetsCard():''}`}
+function appDetail(p,a){const st=appStat(a),open=isOpen(a),dn=dupNote(a),can=canDecide(p,a);
+ const info=[['Email',a.email],['Phone',a.phone||'Not given'],['Grade or year',a.grade],['Applying as',a.role],['Chapter type',a.type],['Chapter name',chapterTitle(a)],['Faculty advisor',a.advisor||'Not given'],['City',a.city]];
+ let act;
+ if(open&&can)act=`<div class="form"><div><label for="aDate">Interview date</label><input id="aDate" type="date" value="${esc(a.interviewAt)}"></div>
+  <div class="wide"><label for="aNotes">Interview notes</label><textarea id="aNotes" maxlength="2000">${esc(a.notes)}</textarea></div></div>
+  <div class="row" style="margin-top:20px"><button class="btn" data-act="appApprove" data-arg="${esc(a.id)}">Approve and add to directory</button><button class="sbtn" data-act="appBook" data-arg="${esc(a.id)}">Save interview date</button><button class="sbtn" data-act="appDecline" data-arg="${esc(a.id)}">Decline</button>${dn?`<button class="sbtn" data-act="appDup" data-arg="${esc(a.id)}">Close as duplicate</button>`:''}</div>
+  <p class="msg ${S.msg?S.msg[0]:''}" style="margin:14px 0 0">${S.msg?esc(S.msg[1]):''}</p>`;
+ else if(open)act=`<p class="sub">The interview is recorded by ${esc(ownerName(a))}. The ${esc(trackPres(a.track))} and the C-Suite can step in.</p>`;
+ else act=`${a.notes?`<p><span class="lock">Interview notes</span><br>${esc(a.notes)}</p>`:''}<div class="row" style="margin-top:14px">${a.status==='approved'?'<button class="sbtn" data-act="go" data-arg="dir">Open the directory</button>':(can?`<button class="sbtn" data-act="appReopen" data-arg="${esc(a.id)}">Reopen</button>`:'')}</div>`;
+ return `<div class="sheet"><div class="card"><span class="tag">${esc(a.id)} · received ${sd(a.at)}</span><h3>${esc(a.name)}</h3>
+ <p class="sub">${esc(a.school)} · ${esc(a.city)}, ${esc(a.unit)}</p>
+ <p><span class="pill ${st[1]}">${st[0]}</span>${open&&dn?` <span class="pill p-miss">Possible duplicate</span> <span class="lock">${esc(dn.charAt(0).toUpperCase()+dn.slice(1))}</span>`:''}</p>
+ <dl class="calc">${info.map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+ <p><span class="lock">Why they want to start a chapter</span><br>${esc(a.why)}</p></div>
+ <div class="card"><h3>What has happened so far</h3>${appSteps(a)}</div>
+ <div class="card"><h3>Interview and decision</h3>${act}</div></div>`}
+function appAct(act,id){const p=S.me,a=APPS.find(x=>x.id===id),show=()=>{render();const d=$('#appDetail');if(d)d.scrollIntoView({behavior:'smooth'})};
+ if(!p||!a||!appScope(p,a))return;
+ if(act==='appOpen'){S.app=id;S.msg=null;return show()}
+ if(act==='appNudge'){if(a.status!=='new'||waitDays(a)<7||assigned(p,a))return;remind('a|'+a.id);render();return toast('Nudge sent to the '+ownerName(a)+'. Simulated here: the demo sends no email.')}
+ if(!canDecide(p,a))return;
+ const today=sd(new Date());
+ if(act==='appReopen'){if(a.status!=='declined'&&a.status!=='dup')return;a.status=a.interviewAt?'scheduled':'new';a.decidedBy='';a.decidedAt='';saveApp(a);S.app=id;S.msg=null;return show()}
+ if(!isOpen(a)||S.app!==id||!$('#aNotes'))return;
+ const date=$('#aDate').value,raw=$('#aNotes').value,notes=raw.trim().slice(0,2000),fail=t=>{S.msg=['err',t];render();$('#aDate').value=date;$('#aNotes').value=raw};
+ if(date&&!DATE.test(date))return fail('Pick the interview date from the calendar.');
+ if(act==='appBook'){if(!date)return fail('Choose the interview date first.');a.interviewAt=date;a.notes=notes;a.status='scheduled';saveApp(a);S.msg=['good','Interview booked for '+longDate(date)+'.'];return render()}
+ if(act==='appDup'){if(!dupNote(a))return;a.status='dup';a.notes=notes||('Duplicate: '+dupNote(a));a.decidedBy=p.name;a.decidedAt=today;saveApp(a);S.msg=null;render();return toast('Closed as a duplicate. Nothing was added to the directory.')}
+ if(act!=='appApprove'&&act!=='appDecline')return;
+ if(!notes)return fail('Add a line of interview notes before deciding.');
+ a.notes=notes;if(date)a.interviewAt=date;a.decidedBy=p.name;a.decidedAt=today;S.msg=null;
+ if(act==='appDecline'){a.status='declined';saveApp(a);render();return toast('Declined. Nothing was added to the directory.')}
+ a.status='approved';saveApp(a);render();toast(chapterTitle(a)+' is now in the global directory, and the '+welcomer(a)+' has been asked to welcome them. Simulated here: the demo sends no email.')}
+function welcomeCard(p){const L=APPS.filter(a=>canWelcome(p,a));if(!L.length)return'';const todo=L.some(a=>!a.welcomedAt);
+ return `<div class="card"><h3>New chapters to welcome</h3><p class="sub">${todo?'Approved after their interview and already in the directory. Reach out, then log it so leadership can see the chapter has been contacted.':'Every newly approved chapter here has been contacted.'}</p>
+ ${L.map(a=>`<div class="inrow"><b>${esc(chapterTitle(a))}</b><span>${esc(a.name)}</span><span class="grow">${esc(a.email)} · approved ${esc(a.decidedAt)}</span>${a.welcomedAt?`<span class="lock" style="margin:0">Outreach logged ${esc(a.welcomedAt)}</span>`:`<button class="sbtn dark" data-act="welcome" data-arg="${esc(a.id)}">Log outreach</button>`}</div>`).join('')}</div>`}
+function welcome(id){const p=S.me,a=APPS.find(x=>x.id===id);if(!p||!a||a.welcomedAt||!canWelcome(p,a))return;a.welcomedBy=p.name;a.welcomedAt=sd(new Date());saveApp(a);render();toast('Logged. Leadership can now see that '+chapterTitle(a)+' has been contacted.')}
+function freshNote(p){const n=newChapters().filter(c=>inScope(c,p)).length;return n?`<p class="sub">${n} newly approved chapter${n===1?' is':'s are'} in the directory and will show up here with ${n===1?'its':'their'} first monthly report.</p>`:''}
+function routingCard(){const row=(track,g)=>`<tr><td><b>${esc(g)}</b></td><td>${track==='US'?'U.S.':'International'}</td><td>${esc(NOVP.includes(g)?trackPres(track)+' (no regional VP yet)':'VP, '+g+' Region')}</td><td>${esc(PL[track][g].join(', '))}</td></tr>`;
+ return `<div class="row sec"><div class="ctitle" style="margin:0">Who interviews whom</div></div><div class="card scroll tight"><table><thead><tr><th>Region</th><th>Track</th><th>Applications go to</th><th>States or countries covered</th></tr></thead><tbody>${['US','INTL'].map(t=>Object.keys(PL[t]).map(g=>row(t,g)).join('')).join('')}</tbody></table></div>
+ <p class="lock">The C-Suite sets this table once. Every new application follows it, and a region without a VP falls back to the National or International President.</p>`}
+function sheetsCard(){const m=[['Pf Total Chapters Counts, and the separate sheet of chapters to interview','This page: every application, its interviewer and its status'],['Regional Directors','The "Who interviews whom" table above'],['New School Chapter Applications','"New chapters to welcome", shown to each State or Country President'],['Global Internal Directory, Chapter Directory tab','The Directory page, which adds a chapter the moment it is approved']];
+ return `<div class="row sec"><div class="ctitle" style="margin:0">The sheets this takes over</div></div><div class="card scroll tight"><table><thead><tr><th>Sheet kept by hand today</th><th>In the portal</th></tr></thead><tbody>${m.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table></div>
+ <p class="lock">On the live site each step can also add a row to the Google Sheet you already use, so the sheets stay current while the team moves over.</p>`}
+
+// ----- the global directory: sample chapters plus every approved application -----
+const CONTACT={};(function(){const F=['Ava','Noah','Aisha','Lucas','Elena','Omar','Hannah','Mateo','Zara','Leo','Nadia','Ivan','Chloe','Samir','Grace','Tariq','Ines','Jonah','Mei','Diego','Amara','Felix','Sana','Kofi'],L=['Bennett','Ortiz','Haddad','Novak','Kim','Mensah','Rossi','Khan','Dubois','Nguyen','Okoye','Silva','Meyer','Tanaka','Ali','Garcia','Cohen','Patel','Larsen','Mwangi','Reyes','Fischer','Chen','Abbas'];
+ CH.forEach((c,i)=>{const f=F[i%F.length],l=L[(i*7+3)%L.length];CONTACT[c.id]=[f+' '+l,(f+'.'+l).toLowerCase()+'@example.org']})})();
+function directory(){const p=S.me,rows=CH.map(c=>({c,pres:CONTACT[c.id][0],email:CONTACT[c.id][1],app:null})).concat(newChapters().map(c=>({c,pres:c.app.name,email:c.app.email,app:c.app}))).filter(x=>inScope(x.c,p));
+ rows.sort((a,b)=>a.c.unit.localeCompare(b.c.unit)||a.c.title.localeCompare(b.c.title));
+ const uniq=t=>new Set(rows.filter(x=>x.c.track===t).map(x=>x.c.unit)).size,nUS=uniq('US'),nIN=uniq('INTL'),fresh=rows.filter(x=>x.app).length;
+ const bars=(title,key)=>{const G={};rows.forEach(x=>{const k=key(x.c),g=G[k]||(G[k]={k,n:0,f:0});g.n++;if(x.app)g.f++});const a=Object.values(G).sort((x,y)=>y.n-x.n||x.k.localeCompare(y.k)),max=Math.max(1,...a.map(g=>g.n));
+  return a.length<2?'':`<div class="chart"><div class="ctitle">${title}</div><div class="rb">${a.map(g=>`<div class="rn" title="${esc(g.k)}">${esc(g.k)}</div><div class="bt w mark" tabindex="0" data-tip="${esc(g.k)}: ${g.n} chapter${g.n===1?'':'s'}${g.f?', '+g.f+' added from applications':''}"><i style="width:${(100*g.n/max).toFixed(1)}%"></i><span>${g.n}${g.f?' · '+g.f+' new':''}</span></div>`).join('')}</div></div>`};
+ const where=p.level==='regional'?scopeLabel(p):'all chapters worldwide';
+ return `<h1>Global directory</h1><p class="sub">Every chapter with its president and contact, counted by state and country. A chapter is added here the moment its application is approved. Showing ${esc(where)}.</p>
+ <div class="tiles"><div class="tile"><b>${rows.length}</b><span>Chapters</span></div>${nIN?`<div class="tile"><b>${nIN}</b><span>Countries</span></div>`:''}${nUS?`<div class="tile"><b>${nUS}</b><span>U.S. states</span></div>`:''}<div class="tile"><b>${fresh}</b><span>Added from applications</span></div></div>
+ <div class="charts">${bars('Chapters by region',c=>c.region)}${bars('Chapters by state or country',c=>c.unit)}</div>
+ <div class="row sec"><div class="ctitle" style="margin:0">All chapters</div></div>
+ <div class="card scroll tight"><table><thead><tr><th>Chapter</th><th>Type</th><th>State / Country</th><th>Region</th><th>President</th><th>Email</th><th>Added</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr ${x.app?`class="click" tabindex="0" data-act="dirApp" data-arg="${esc(x.app.id)}"`:''}><td><b>${esc(x.c.title)}</b></td><td>${esc(x.c.type)}</td><td>${esc(x.c.unit)}</td><td>${esc(x.c.region)}</td><td>${esc(x.pres)}</td><td>${esc(x.email)}</td><td>${x.app?`<span class="pill p-ok">New · ${esc(x.app.decidedAt)}</span>`:''}</td></tr>`).join('')}
+ </tbody></table></div>
+ <p class="lock">Chapters marked New came in through the website form. Click one to see its application and interview notes.</p>`}
+document.addEventListener('click',function(e){const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.arg,top=()=>{render();window.scrollTo(0,0)};
+ if(a==='pickApply'){if(S.me)return;S.pick='apply';S.done=null;S.msg=null;top()}
+ else if(a==='applyBack'){if(S.me)return;S.pick=null;S.done=null;S.msg=null;top()}
+ else if(a==='applyAgain'){if(S.me)return;S.done=null;S.msg=null;top()}
+ else if(a==='applySample')applySample();
+ else if(a==='applySubmit')applySubmit();
+ else if(a==='seeAs')seeAs(v);
+ else if(a==='welcome')welcome(v);
+ else if(a==='appFilter'){if(S.me&&canApps(S.me)){S.af=v;S.app=null;S.msg=null;render()}}
+ else if(a==='dirApp'){if(S.me&&APPS.some(x=>x.id===v&&appScope(S.me,x))){go('apps');S.af='all';S.app=v;render();const d=$('#appDetail');if(d)d.scrollIntoView()}}
+ else if(/^app[A-Z]/.test(a))appAct(a,v)});
 (function(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('as')){S.me=ACCOUNTS.find(a=>a.id===h.get('as'))||null;S.view=h.get('view')||''}render()})();
 </script>
 </body>
